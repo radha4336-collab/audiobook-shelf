@@ -71,6 +71,7 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 #dock .in{padding-top:10px;padding-bottom:12px}
 #dm{margin:0 0 8px;font-weight:700;color:#ffe08a}#dr{border-color:#fff;margin:0 0 10px;width:100%}
 #dt{font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#hd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}#hd>div{flex:1;min-width:0}#ez{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;font-size:15px;color:#fff;border-color:#ffffff59}#ez[hidden]{display:none}#ez i{width:40px;height:24px;border-radius:12px;background:#ffffff40;position:relative}#ez i::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}#ez[aria-checked=true] i{background:#7ed08a}#ez[aria-checked=true] i::after{left:19px;background:#1f1613}
 #ds{font-size:14px;color:#dccdc5;margin:2px 0 10px}
 .k{display:flex;gap:8px;flex-wrap:wrap}.k>*{flex:1 1 20%;border-color:#ffffff59;padding:6px 8px;color:#fff}.k #mom,.k #fs,.k .sl{flex:1 1 28%;font-size:15px;line-height:1.15;min-height:52px}.k .m{background:#fff;color:#1f1613;border-color:#fff;flex-grow:1.6}
 #sk{flex:1 1 100%!important;padding:0!important;height:44px;margin:-8px 0 0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}#sk::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--d,#fff) var(--p,0%),#ffffff40 var(--p,0%))}#sk::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--d,#fff) var(--p,0%),#ffffff40 var(--p,0%))}#sk::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:0}#sk::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0}.sl{display:block;position:relative;border:2px solid #ffffff59;border-radius:10px;padding:0!important}.sl small{position:absolute;left:10px;top:5px;font-size:13px;color:#dccdc5;pointer-events:none}.sl select{font:inherit;font-size:16px;font-weight:700;color:#fff;background:none;border:0;width:100%;height:48px;padding:20px 4px 2px 6px}.sl option{color:#1f1613;background:#fff}
@@ -82,13 +83,13 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 <div id="tape" role="img" aria-label="Where the chosen sections sit in the recording"></div>
 <p id="tm"></p><p id="w"></p>
 <section id="own"><label for="file" id="fl"></label>
-<details id="mng"><summary>Add or remove audio files</summary><p id="fp"></p><input id="file" type="file" multiple><p id="mt"></p><button id="rm">Remove this book's audio</button></details><p id="msg" role="status"></p><details id="ear"><summary>Earphone button</summary><p>Press the middle button once to pause or play. Press it 2 times quickly to go back 15 seconds. Press it 3 times quickly to go forward 15 seconds.</p></details></section>
+<details id="mng"><summary>Add or remove audio files</summary><p id="fp"></p><input id="file" type="file" multiple><p id="mt"></p><button id="rm">Remove this book's audio</button></details><p id="msg" role="status"></p><details id="ezh"><summary>Easy listening</summary><p>The Easy switch is beside the title of the part that plays. When it is on, fast speakers are slowed down so that every book has about the same steady pace, and the pauses between phrases are longer. The voice and the words stay the same. Turn it off to hear the normal recording. If it is still too fast, choose a lower Speed too. Your own audios are not changed.</p></details><details id="ear"><summary>Earphone button</summary><p>Press the middle button once to pause or play. Press it 2 times quickly to go back 15 seconds. Press it 3 times quickly to go forward 15 seconds.</p></details></section>
 </div></header>
 <main class="in page"><details id="order"><summary>Listening order: all 24 books</summary><div id="seq"></div></details><div class="bar" id="bar" role="group" aria-label="Which list"><button id="all"></button><button id="short"></button></div>
 <div id="list"></div><p class="note" id="n"></p>
 <details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites and notes as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details></main>
 <audio id="au" preload="metadata"></audio>
-<footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="dt"></div><div id="ds"></div><div class="k" id="k"></div></div></footer>
+<footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="hd"><div><div id="dt"></div><div id="ds"></div></div><button id="ez" role="switch" aria-checked="true" aria-label="Easy listening">Easy<i></i></button></div><div class="k" id="k"></div></div></footer>
 <section id="nt" role="dialog" aria-label="Night mode" hidden><p id="n1"></p><p id="n2" role="status"></p><div><button id="np">Pause</button><button id="nn">Next part</button><button id="nx">Close</button></div></section>
 <script>{
 const B=[
@@ -603,12 +604,15 @@ const SHORT=self!==top&&(/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(
 const RATES=[.5,.6,.7,.8,.9,1,1.1,1.25,1.5,1.75,2],FAV='fav',NIGHT='night',MORN='morning',MINE='mine',SP={fav:1,night:1,morning:1,mine:1},AU=$('au'),VD=$('vd');
 let au=AU; // the element in use: sound, or the picture box for the person's own videos
 // st: view, book (last one opened), short, rate, night{min,off}, morn{day,salt,keys,last}, books{id:{done,sel,pos,at,h:{start:seconds heard}}}, favs{key:{b,x,t,note,at,del}}
-let st={view:B[0].id,book:B[0].id,night:{min:30,off:{}},daily:{},morn:{day:'',salt:0,keys:[],last:{}},short:false,rate:1,books:{},favs:{},favAt:0};
+let st={view:B[0].id,book:B[0].id,night:{min:30,off:{}},daily:{},morn:{day:'',salt:0,keys:[],last:{}},short:false,rate:1,easy:true,books:{},favs:{},favAt:0};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.books&&o.favs)st={...st,...o}}catch(e){}
 if(!SP[st.view]&&!by[st.view])st.view=B[0].id;
 if(by[st.view])st.book=st.view;else if(!by[st.book])st.book=B[0].id;
 if(!st.daily||typeof st.daily!=='object')st.daily={};if(!st.night||!st.night.off)st.night={min:30,off:{}};if(!st.morn||!st.morn.last||!Array.isArray(st.morn.keys))st.morn={day:'',salt:0,keys:[],last:{}};
 if(!RATES.includes(st.rate))st.rate=1;
+// Easy listening. WPM: words a minute of each speaker, counted from the captions. All are brought to about EASY words a minute, but never slower than 0.7x.
+const EASY=140,WPM={magic:188,lead:187,feeling:136,outworld:142,invisible:156,itworks:167,nightingale:161,habitforce:142,awareness:133,paradigm:171,tagr:151,subconscious:159,awakened:132,gameoflife:153,babylon:180,dynamic:151,getrich:169,barnum:170,lawfail:160,thinketh:153,pma:137,tenrules:131,acres:183,promote:164};
+const easy=id=>!!st.easy&&!!WPM[id],slow=id=>easy(id)?Math.round(Math.max(.7,Math.min(1,EASY/WPM[id]))*100)/100:1,pace=id=>Math.round(st.rate*slow(id)*100)/100;
 const bs=id=>st.books[id]||(st.books[id]={done:{},sel:null,pos:0,at:0,h:{}});
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const dirty=new Set();
@@ -668,7 +672,8 @@ function lost(id){
  tell('This device has lost the audio of '+by[id].t+'. Please add that file once more. It will now be saved in a safer way.');
 }
 let loaded=null,F=null,I=null,url=null,base=0,cued=null,want=false,P=null,saved=0,note='';
-const now=()=>base+au.currentTime;
+// G: the extra silences in the sound now loaded, as {m: when it starts in the player, d: how long}. now() leaves them out, so all times stay those of the recording.
+let G=[];const now=()=>{const c=au.currentTime;let x=0;for(const g of G){if(c<=g.m)break;x+=Math.min(g.d,c-g.m)}return base+c-x};
 const endOf=i=>i.e||(loaded===i.b&&(I?I.dur:Number.isFinite(au.duration)&&au.duration))||by[i.b].len;
 const key=i=>i.b+':'+i.x+(i.fav?'f'+i.id:'');
 const listOf=id=>by[id].L.filter(s=>!st.short||s.s);
@@ -716,7 +721,7 @@ async function prep(id,tellP){
 }
 function use(id,el){
  const {f,x}=pack[id];if(au!==el){au.pause();au.removeAttribute('src');au.load();au=el}
- F=f;I=x;loaded=id;cued=null;base=0;drop();if(!I){url=URL.createObjectURL(f);au.src=url;au.load()}
+ F=f;I=x;loaded=id;cued=null;base=0;G=[];drop();if(!I){url=URL.createObjectURL(f);au.src=url;au.load()}
 }
 function load(id){
  const el=elFor(id);
@@ -746,20 +751,64 @@ function ahead(){
 }
 let holding=null;
 async function holdAll(){const t=holding={};for(const i of [P,...ahead()]){if(holding!==t||!i||!has[i.b])return;await hold(i)}}
+// ---- easy listening: a little more silence where the speaker already stops ----
+// Reads the MP3 frames of a part, finds the quiet places between phrases, and says where silent frames can go in.
+// The words themselves are not changed. Returns {g:[{o: byte place, c: frames to add, n: frame number}], fd: seconds in a frame}.
+function quiet(u,wide){
+ const at=[],lv=[],R=[[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]],S=[44100,48000,32000];let p=0,fd=0,bad=0;
+ while(p+40<u.length){
+  const v=u[p+1]>>3&3,b=u[p+2]>>4,r=u[p+2]>>2&3;
+  if(u[p]!==255||(u[p+1]&224)!==224||v===1||(u[p+1]>>1&3)!==1||!b||b===15||r===3){p++;if(++bad>4096)return null;continue}
+  const m1=v===3,sr=S[r]/(m1?1:v===2?2:4),mono=u[p+3]>>6===3,ch=mono?1:2;fd=(m1?1152:576)/sr;
+  // side information: how loud each half of the frame is
+  let k=(p+4+(u[p+1]&1?0:2))*8+(m1?9+(mono?5:3)+4*ch:8+(mono?1:2)),hi=-120;const bits=n=>{let x=0;while(n--){x=x<<1|u[k>>3]>>7-(k&7)&1;k++}return x};
+  for(let g=0;g<(m1?2:1)*ch;g++){const len=bits(12),big=bits(9),gain=bits(8);k+=m1?30:34;hi=Math.max(hi,len?1.5*(gain-210)+8*len/Math.max(16,2*big)+4.3*Math.log(1+2*big):-120)}
+  at.push(p);lv.push(hi);p+=Math.floor((m1?144:72)*R[m1?0:1][b]*1000/sr)+(u[p+2]>>1&1);
+ }
+ const n=lv.length,g=[];if(n<40)return null;
+ const sm=lv.map((x,i)=>Math.max(x,i?lv[i-1]:x)),so=[...sm].sort((a,b)=>a-b),loud=so[Math.floor(n*.75)],low=Math.max(so[Math.floor(n*.04)],loud-45);
+ if(loud-low<9)return{g,fd,n}; // no clear quiet places, as with music behind the voice
+ const T=low+(loud-low)*.38,need=Math.ceil(.2/fd);let run=0,prev=-1e9;
+ for(let i=0;i<=n;i++){
+  if(i<n&&sm[i]<=T){run++;continue}
+  if(run>=need&&i<n&&i-run>2){const s=run*fd,add=s>1.4?0:s>=.42?.75*wide:.35*wide,mid=i-Math.ceil(run/2);if(add&&(mid-prev)*fd>=1.1){g.push({n:mid,o:at[mid],c:Math.round(add/fd),s});prev=mid}}
+  run=0}
+ return{g,fd,n,at};
+}
+// c silent frames to go in before frame i. An MP3 frame may keep part of its sound in the frames before it: its first bits say how many bytes.
+// Those bytes are copied to the end of the silence, and each silent frame says that they are waiting there, so the next word stays whole.
+function hush(u,at,i,c){
+ const h=at[i-1],m1=(u[h+1]>>3&3)===3,mono=u[h+3]>>6===3,side=m1?mono?17:32:mono?9:17,crc=a=>u[a+1]&1?0:2,head=4+side,L=at[i]-h,D=L-head,out=new Uint8Array(L*c),n=at[i]+4+crc(at[i]);
+ for(let k=0;k<c;k++)out.set([u[h],u[h+1]|1,u[h+2],u[h+3]],k*L);
+ let M=m1?u[n]<<1|u[n+1]>>7:u[n],j=i-1,e=at[i]-1,s=h+head+crc(h);if(D<1||M>D*c)return null;
+ for(let z=1;z<=M;z++){while(e<s){if(--j<0)return null;s=at[j]+head+crc(at[j]);e=at[j+1]-1}const w=D*c-z;out[Math.floor(w/D)*L+head+w%D]=u[e--]}
+ for(let k=0;k<c;k++){const b=Math.max(0,M-D*(c-k)),q=k*L+4;if(m1){out[q]=b>>1;out[q+1]=(b&1)<<7}else out[q]=b}
+ return out;
+}
+// The bytes from a to z of a held part, with the extra silences in them. Null when it cannot be done: then the part plays as it is.
+let plain=null; // a part that would not play with silences
+function airy(h,a,z){
+ try{
+  if(h.q===undefined)h.q=quiet(h.b,1);const q=h.q;if(!q||!q.g.length)return null;
+  const s=a.o-h.o,f=q.at.indexOf(s);if(f<0)return null;const out=[],g=[];let p=s,x=0;
+  for(const c of q.g){if(c.n-f<8||c.o>=z.o-h.o)continue;const w=hush(h.b,q.at,c.n,c.c);if(!w)continue;out.push(h.b.subarray(p,c.o),w);p=c.o;g.push({m:(c.n-f)*q.fd+x,d:c.c*q.fd});x+=c.c*q.fd}
+  out.push(h.b.subarray(p,z.o-h.o));return g.length?{out,g}:null;
+ }catch(e){return null}
+}
 // Puts the player exactly at time t (seconds in the whole recording) of the current section.
 let seen=null,turn=0;
 function place(t){
- if(!P||loaded!==P.b)return;const e=endOf(P);t=Math.min(Math.max(t,P.f),Math.max(P.f,e-1));cued=key(P);last=null;seen=t;still=0;
+ if(!P||loaded!==P.b)return;const e=endOf(P);t=Math.min(Math.max(t,P.f),Math.max(P.f,e-1));cued=key(P);last=null;raw=null;seen=t;still=0;
  if(I){
   const a=at(t),z=at(e,true),h=bufs.get(bk(P)),L=big&&big.k===bk(P)?big:null;
   if(!h&&!L&&F.saved){ // not in memory yet: read it, then come back here
    const i=P,n=++turn;cued=null;au.pause();drop();
    hold(i,true).then(()=>{if(P===i&&n===turn&&loaded===i.b){place(t);prog()}}).catch(e=>{if(P!==i||n!==turn)return;gone=e;if(e&&e.missing)lost(i.b);else if(want)recover(e)});return}
-  turn++;drop();
-  url=URL.createObjectURL(h?new Blob([h.b.subarray(a.o-h.o,z.o-h.o)],{type:'audio/mpeg'}):L?L.blob.slice(a.o-L.o,z.o-L.o,'audio/mpeg'):F.slice(a.o,z.o,'audio/mpeg'));base=a.t;au.src=url}
+  turn++;drop();const y=h&&easy(P.b)&&plain!==key(P)?airy(h,a,z):null;G=y?y.g:[];
+  url=URL.createObjectURL(y?new Blob(y.out,{type:'audio/mpeg'}):h?new Blob([h.b.subarray(a.o-h.o,z.o-h.o)],{type:'audio/mpeg'}):L?L.blob.slice(a.o-L.o,z.o-L.o,'audio/mpeg'):F.slice(a.o,z.o,'audio/mpeg'));base=a.t;au.src=url}
  else if(au.readyState<1){au.addEventListener('loadedmetadata',()=>{if(cued)au.currentTime=t},{once:true})}
  else au.currentTime=t;
- au.defaultPlaybackRate=au.playbackRate=st.rate;if(want){go();holdAll()}
+ au.defaultPlaybackRate=au.playbackRate=pace(P.b);if(want){go();holdAll()}
 }
 const tell=t=>{$('dm').textContent=t||'';$('dm').hidden=!t;$('dr').hidden=true};
 const go=()=>{const u=url,p=au.play();if(p)p.catch(e=>{
@@ -771,7 +820,7 @@ let tries=0,trying=false,still=0,wd=-2;
 async function recover(why){
  if(trying||!P||P.over||!has[P.b])return;if(why)gone=why;
  if(tries>=3){fail();return}
- trying=true;tries++;const i=P,t=seen!==null&&seen>=i.f&&seen<endOf(i)?seen:i.f;tell('The sound stopped. Starting it again.');
+ trying=true;tries++;if(tries>1)plain=key(P);const i=P,t=seen!==null&&seen>=i.f&&seen<endOf(i)?seen:i.f;tell('The sound stopped. Starting it again.');
  try{
   if(tries>1||!pack[i.b]||!bufs.has(bk(i))){delete mem[i.b];delete pack[i.b];big=null;lose();if(tries>1)await wait(500)}
   loaded=null;drop();const ok=await load(i.b);if(P!==i||!want)return;
@@ -818,11 +867,12 @@ const live=()=>P&&!P.over&&loaded===P.b&&cued===key(P);
 // Seconds heard of each part, never more than its length.
 const heard=(o,s,d)=>{const h=o.h||(o.h={}),l=endOf(s)-s.f;h[s.x]=Math.min(l,Math.round(((h[s.x]||0)+d)*10)/10)};
 const heardOf=(id,s)=>{const o=bs(id),h=o.h&&o.h[s.x];return o.done[s.x]?(h===undefined?endOf(s)-s.f:h):h||0};
-let hAt=0;
+let hAt=0,raw=null;
 function count(){
+ const c=au.currentTime,r=raw===null?0:c-raw;raw=c;if(N&&want&&r>0&&r<30)N.left-=r/(au.playbackRate||1);
  const t=now(),d=last===null?0:t-last;last=t;if(!want||d<=0||d>30)return;
  if(!by[P.b].mine){const s=by[P.b].L.find(s=>s.x===P.x)||by[P.b].L.find(s=>t>=s.f&&t<=endOf(s));if(s){heard(bs(P.b),s,d);if(extra(s)){const q=by[P.b].L.find(q=>!q.w&&t>=q.f&&t<=endOf(q));if(q)heard(bs(P.b),q,d)}if(P.fav&&Math.abs(t-hAt)>5){hAt=t;touch(P.b)}time()}}
- if(N){N.left-=d/(au.playbackRate||1);
+ if(N){
   if(N.left<=FADE&&N.vol)au.volume=Math.max(.02,Math.min(1,N.left/FADE));
   if(N.left<=(N.vol?0:-240))endNight();else night()}
 }
@@ -1024,6 +1074,7 @@ function dock(){
  const b=by[i.b],ok=has[i.b];d.style.setProperty('--d',b.c);
  $('dt').textContent=i.over?'You have heard all of these sections':i.m?'Moment from '+hms(i.f)+': '+i.t:i.t;
  $('ds').textContent=ok?'':b.s+(i.over?'':', stop at '+(i.e?hms(i.e):'the end'));
+ const z=$('ez');z.hidden=i.over||!ok||!WPM[i.b];z.setAttribute('aria-checked',!!st.easy);
  $('k').innerHTML=i.over?'':ok?`<input type="range" id="sk" min="0" max="1000" step="1" aria-label="Move forward or backward in this section"><button id="back">−15s</button><button id="pp" class="m">${want?'Pause':'Play'}</button><button id="fwd">+15s</button><button id="next">Next</button>${i.mine?au===VD&&by[i.b].v?'<button id="fs">Full screen</button>':'':'<button id="mom">Save moment</button>'}<label class="sl"><small>Repeat</small><select id="rp">${REP.map(([v,t])=>`<option value="${v}"${v===rep.n?' selected':''}>${t}</option>`).join('')}</select></label><label class="sl"><small>Speed</small><select id="rate">${RATES.map(r=>`<option value="${r}"${r===st.rate?' selected':''}>${r}x</option>`).join('')}</select></label>`:`<a class="btn m" href="${yt(i)}" target="_blank" rel="noopener">Open on YouTube</a>${i.fav?'':'<button id="next">Done, next</button>'}`;
  prog();
  try{if(ok&&'mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:i.t,artist:b.t});}}catch(e){}
@@ -1062,6 +1113,7 @@ document.addEventListener('click',e=>{
   let ok=false;try{restore(v);ok=true}catch(e){$('bm').textContent=e&&e.plain?e.message:'This backup could not be read. Copy it again and paste all of it.'}
   if(ok){$('bt').value='';if(!want)settle();draw();const f=favList().length,k=B.filter(b=>Object.keys(bs(b.id).done).length),n=k.reduce((n,b)=>n+b.L.filter(s=>bs(b.id).done[s.x]).length,0);
    added='Done. Here now: '+n+(n===1?' tick':' ticks')+(k.length?' in '+k.map(b=>b.s).slice(0,3).join(', ')+(k.length>3?' and '+(k.length-3)+' more':''):'')+', and '+f+(f===1?' favourite.':' favourites.');$('bm').textContent=added}}
+ else if(id==='ez'){st.easy=!st.easy;plain=null;keep();const t=live()?now():null;dock();if(t!==null){place(t);prog()}}
  else if(id==='gn')startNight();
  else if(id==='dr'){keep();try{location.reload()}catch(e){}}
  else if(id==='np')toggle();
@@ -1086,7 +1138,7 @@ let nmT=0;
 document.addEventListener('input',e=>{if(e.target.id==='sk'){drag=true;prog()}});
 document.addEventListener('change',e=>{if(e.target.id==='sk'){drag=false;if(live())jump(P.f+e.target.value/1000*(endOf(P)-P.f))}
  if(e.target.id==='rp'){rep={n:+e.target.value,c:1};prog()}
- if(e.target.id==='rate'){st.rate=+e.target.value;au.playbackRate=au.defaultPlaybackRate=st.rate;keep()}});
+ if(e.target.id==='rate'){st.rate=+e.target.value;au.playbackRate=au.defaultPlaybackRate=pace(P?P.b:'');keep()}});
 $('file').onchange=e=>{const f=[...e.target.files];if(f.length)(st.view===MINE?addMine:add)(f)};
 
 // ---- ticks and favourites follow the person to their other devices ----
@@ -1109,7 +1161,7 @@ function takeBook(id,j,at,add){
 // ---- backup as a line of text, to keep or to move to another page ----
 const CODE='SHELF1:';let added='';
 const backup=()=>{const k={};for(const b of B){const o=st.books[b.id];if(o&&(Object.keys(o.done).length||Object.keys(o.h||{}).length||o.pos))k[b.id]=o}
- let s='';for(const c of new TextEncoder().encode(JSON.stringify({books:k,favs:st.favs,short:st.short,rate:st.rate,night:st.night,daily:st.daily})))s+=String.fromCharCode(c);return CODE+btoa(s)};
+ let s='';for(const c of new TextEncoder().encode(JSON.stringify({books:k,favs:st.favs,short:st.short,rate:st.rate,easy:st.easy,night:st.night,daily:st.daily})))s+=String.fromCharCode(c);return CODE+btoa(s)};
 // Finds the backup inside pasted text, also when the phone added spaces, line breaks, hidden characters or other words around it.
 function readBackup(t){
  t=t.replace(/[^\x21-\x7e]/g,'');const say=m=>Object.assign(Error(m),{plain:true});
@@ -1123,7 +1175,7 @@ function readBackup(t){
 function restore(t){
  const j=readBackup(t);let n=0;
  for(const [id,o] of Object.entries(j.books||{}))if(takeBook(id,o,+o.at||0,true)){n++;touch(id)}
- mergeFavs(j.favs);touch(FAV);if(RATES.includes(j.rate))st.rate=j.rate;st.short=!!j.short;
+ mergeFavs(j.favs);touch(FAV);if(RATES.includes(j.rate))st.rate=j.rate;st.short=!!j.short;if(typeof j.easy==='boolean')st.easy=j.easy;
  if(j.night&&[15,30,45,60].includes(j.night.min)&&j.night.off)st.night={min:j.night.min,off:Object.fromEntries(Object.keys(j.night.off).slice(0,99).map(k=>[k,1]))};
  for(const b of B){const d=b.d&&j.daily&&j.daily[b.id];if(d&&+d.n>0&&/^\d{4}-\d\d-\d\d$/.test(d.last)&&+d.n>(st.daily[b.id]||{n:0}).n)st.daily[b.id]={n:Math.round(+d.n),last:d.last}}
  keep();return n;
