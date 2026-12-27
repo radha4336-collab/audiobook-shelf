@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audiobook shelf</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#2b1d17"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Audio shelf"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17120f);--ink:light-dark(#1f1613,#f8efe9);--soft:light-dark(#655550,#c6b5ac);--line:light-dark(#e6dbd5,#3d312b);--tint:light-dark(#f8f1ec,#261d18);--c:#f2704a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:260px}
+.in{max-width:820px;margin:auto;padding:0 18px}
+button,.btn{font:inherit;font-weight:700;color:inherit;background:none;border:2px solid var(--line);border-radius:10px;min-height:46px;padding:6px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html{scroll-padding-top:76px}
+#top{position:sticky;top:0;z-index:4;background:#2b1d17;color:#f8efe9}
+#top div{max-width:820px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px}
+#top button{border:0;border-radius:10px;min-height:56px;padding:5px 0;flex-direction:column;gap:2px;font-size:13px;line-height:1.1;white-space:nowrap}
+@media(max-width:389px){#top button{font-size:12px}}
+#top svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#top [aria-current]{background:#f8efe9;color:#2b1d17}
+#shelf{background:#2b1d17;padding:6px 0 0}
+#row{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;max-width:820px;margin:auto;padding:14px 18px 0;scrollbar-width:none;height:236px}
+#row::-webkit-scrollbar{display:none}
+#row button{flex:1 0 50px;text-align:left;height:186px;border:0;border-radius:5px 5px 0 0;background:var(--b);color:#1f1613;padding:12px 0 16px;writing-mode:vertical-rl;justify-content:flex-start;position:relative;font-size:16px;line-height:1.1;overflow:hidden;transition:height .2s;box-shadow:inset 5px 0 #ffffff40,inset -5px 0 #0000001f}
+#row button:nth-child(3n+1){height:172px}#row button:nth-child(4n){height:196px}
+#row button[aria-current]{height:220px;box-shadow:inset 5px 0 #ffffff40,inset -5px 0 #0000001f,0 0 0 3px #fff}
+#row i{position:absolute;left:0;bottom:0;height:7px;background:#1f1613}
+#row b.a{position:absolute;bottom:14px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#1f1613}
+#row u{writing-mode:horizontal-tb;text-decoration:none;font-size:14px;width:100%;text-align:center;margin-bottom:8px}
+#order{border-bottom:2px solid var(--line)}#order summary{cursor:pointer;font-weight:700;min-height:48px;padding:12px 0}#order h3{font-size:16px;line-height:1.3;margin:16px 0 4px}#seq{padding-bottom:16px}#seq button{border:0;border-radius:0;border-top:1px solid var(--line);width:100%;justify-content:flex-start;gap:12px;text-align:left;padding:8px 0;font-weight:500}#seq .dot{margin:0;flex:none}#seq b,#seq small{display:block;line-height:1.25}#seq small{color:var(--soft);font-size:14px}#seq [aria-current]{background:var(--tint)}
+#plank{height:16px;background:#7a4e35;border-top:3px solid #a36c4b}
+#head{background:var(--c);color:var(--hc,#1f1613);padding:22px 0 24px}
+h1{font-size:clamp(28px,7.4vw,42px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
+#head p{margin:0}
+#tape{position:relative;height:34px;margin:16px 0 12px;background:#1f161333;border-radius:6px;overflow:hidden}
+#tape i{position:absolute;top:0;bottom:0;min-width:3px;background:#fff}#tape i.d{background:#1f1613}
+#own{background:#ffffffc4;border-radius:12px;padding:14px 16px;margin-top:14px}
+#own label{display:block;font-weight:700;margin-bottom:4px}#own p{margin:0 0 10px;font-size:15px}
+#file{width:100%;font:inherit;font-size:16px;color:transparent}
+#file::file-selector-button{font:inherit;font-weight:700;min-height:46px;padding:6px 16px;margin-right:12px;border:0;border-radius:10px;background:#1f1613;color:#fff;cursor:pointer}
+#msg{white-space:pre-line;font-weight:700;margin-top:10px!important}#msg:empty{display:none}
+#own summary{cursor:pointer;min-height:36px;padding-top:6px;font-size:15px}#own .ask summary{display:none}#mt{margin:12px 0 0!important}#mt:empty{display:none}#own button{border-color:#1f1613;margin-top:8px}
+.bar{display:flex;gap:8px;padding-top:18px}.bar button{flex:1}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main h2{font-size:20px;margin:26px 0 4px}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) 48px;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+li.cur{background:var(--tint);box-shadow:-18px 0 var(--tint),18px 0 var(--tint)}
+.tick{width:44px;height:44px;min-height:0;padding:0;border-color:var(--soft);border-radius:50%;color:transparent}
+.done .tick{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.go{border:0;border-radius:0;text-align:left;font-weight:500;display:block;width:100%;padding:6px 0;min-height:44px}
+.go b{display:block;line-height:1.25}.go span{color:var(--soft);font-size:14px}.done .go b{color:var(--soft)}
+.star{border:0;padding:0;width:48px;min-height:48px;font-size:26px;line-height:1;color:var(--soft)}
+.star[aria-pressed=true]{color:light-dark(#b45f00,#f2b632)}
+li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:6px 0;min-height:40px}
+.dot{display:block;width:26px;height:36px;border-radius:3px;margin:auto;background:var(--b)}
+.big{min-height:60px!important;font-size:19px;background:var(--ink);color:var(--bg);border-color:var(--ink)}.big:disabled{opacity:.4}
+.tight{gap:6px;padding-top:6px}.tight button{padding:6px 2px}.sp{height:16px}
+.inn .tick{background:var(--ink);border-color:var(--ink);color:var(--bg)}.off .go{opacity:.6}
+.my .go{grid-column:2/4}.chips{grid-column:2/4;display:flex;gap:8px;flex-wrap:wrap}.chips button{min-height:44px;padding:4px 14px;font-size:15px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#bk{border-top:1px solid var(--line);margin-top:22px;font-size:15px}#bk summary{cursor:pointer;font-weight:700;min-height:48px;padding:12px 0}#bk p{margin:0 0 10px}#bk label{display:block;margin:18px 0 6px}#bk textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:var(--tint);border:2px solid var(--line);border-radius:10px;padding:8px;margin-bottom:10px}#bm{font-weight:700;padding-top:10px}
+#tm{font-weight:700;font-size:19px;margin-bottom:6px!important}
+#vd{display:block;width:100%;max-height:36vh;background:#000}
+#nt{position:fixed;inset:0;z-index:9;background:#000;color:#8d8580;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+#nt p{margin:0;max-width:22em}#n1{font-size:22px;font-weight:700;line-height:1.25}#nt div{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(320px,100%);margin-top:40px}#nt button{border-color:#3a3532;min-height:64px}#np{grid-column:1/3;min-height:110px!important;font-size:24px}.end #np,.end #nn{display:none}.end #nx{grid-column:1/3}
+.note{color:var(--soft);font-size:15px;margin:22px 0 0}.empty{padding:26px 0;font-size:18px}
+#dock{position:fixed;left:0;right:0;bottom:0;background:#1f1613;color:#fff;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+#dock .in{padding-top:10px;padding-bottom:12px}
+#dm{margin:0 0 8px;font-weight:700;color:#ffe08a}#dr{border-color:#fff;margin:0 0 10px;width:100%}
+#dt{font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#ds{font-size:14px;color:#dccdc5;margin:2px 0 10px}
+.k{display:flex;gap:8px;flex-wrap:wrap}.k>*{flex:1 1 20%;border-color:#ffffff59;padding:6px 8px;color:#fff}.k #mom,.k #fs,.k .sl{flex:1 1 28%;font-size:15px;line-height:1.15;min-height:52px}.k .m{background:#fff;color:#1f1613;border-color:#fff;flex-grow:1.6}
+#sk{flex:1 1 100%!important;padding:0!important;height:44px;margin:-8px 0 0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}#sk::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--d,#fff) var(--p,0%),#ffffff40 var(--p,0%))}#sk::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--d,#fff) var(--p,0%),#ffffff40 var(--p,0%))}#sk::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:0}#sk::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0}.sl{display:block;position:relative;border:2px solid #ffffff59;border-radius:10px;padding:0!important}.sl small{position:absolute;left:10px;top:5px;font-size:13px;color:#dccdc5;pointer-events:none}.sl select{font:inherit;font-size:16px;font-weight:700;color:#fff;background:none;border:0;width:100%;height:48px;padding:20px 4px 2px 6px}.sl option{color:#1f1613;background:#fff}
+</style></head><body>
+<nav id="top" class="page" aria-label="Pages"><div><button data-v="feeling"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 3 15-4 1z"/></svg>Books</button><button data-v="morning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 5v4M4 10l2 2M20 10l-2 2"/></svg>Morning</button><button data-v="night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 0 1 10 4a8.500 8.500 0 1 0 10 10z"/></svg>Night</button><button data-v="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18v3M5 11a7 7 0 0 0 14 0"/><rect x="8.500" y="3" width="7" height="12" rx="3.500"/></svg>My audios</button><button data-v="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg>Favourites</button></div></nav>
+<div id="shelf" class="page"><nav id="row" aria-label="Books"></nav><div id="plank"></div></div>
+<header id="head" class="page"><div class="in">
+<h1 id="h"></h1><p id="by"></p>
+<div id="tape" role="img" aria-label="Where the chosen sections sit in the recording"></div>
+<p id="tm"></p><p id="w"></p>
+<section id="own"><label for="file" id="fl"></label>
+<details id="mng"><summary>Add or remove audio files</summary><p id="fp"></p><input id="file" type="file" multiple><p id="mt"></p><button id="rm">Remove this book's audio</button></details><p id="msg" role="status"></p><details id="ear"><summary>Earphone button</summary><p>Press the middle button once to pause or play. Press it 2 times quickly to go back 15 seconds. Press it 3 times quickly to go forward 15 seconds.</p></details></section>
+</div></header>
+<main class="in page"><details id="order"><summary>Listening order: all 24 books</summary><div id="seq"></div></details><div class="bar" id="bar" role="group" aria-label="Which list"><button id="all"></button><button id="short"></button></div>
+<div id="list"></div><p class="note" id="n"></p>
+<details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites and notes as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details></main>
+<audio id="au" preload="metadata"></audio>
+<footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="dt"></div><div id="ds"></div><div class="k" id="k"></div></div></footer>
+<section id="nt" role="dialog" aria-label="Night mode" hidden><p id="n1"></p><p id="n2" role="status"></p><div><button id="np">Pause</button><button id="nn">Next part</button><button id="nx">Close</button></div></section>
+<script>{
+const B=[
+{id:'magic',yt:'z6lxIFXE48M',t:'The Magic Word',s:'The Magic Word',by:'Earl Nightingale, record 1 of Lead the Field',c:'#ff8a3d',len:853,w:'The magic word is attitude. This is the record Bob Proctor played again and again.',d:1,n:'He promises amazing results in 30 days. That is his belief, not a proven fact. He also says not to talk about bad health. Do tell a doctor when you need one.',S:[
+'For every day',
+['0:00','14:13','Summary','The whole talk, start to end',1,0,853],
+'The useful parts alone',
+['0:34','1:37','Idea','What the magic word is',0,34.2,97.2],
+['4:38','5:31','Idea','Your surroundings are a mirror',0,278.2,331.4],
+['6:18','7:40','Method and example','Act it first, and the feeling follows',1,378.2,460.3],
+['8:32','10:41','Method','The 30-day test: treat everyone as important',1,512.0,641.3],
+['10:56','11:24','Idea','First become that kind of person',0,656.2,684.3],
+['11:24','11:51','Method','When someone is rude to you',0,684.2,711.2],
+['12:08','13:50','Checklist','12 points to keep in mind',1,728.6,830.4]]},
+{id:'lead',yt:'rICXw1PggYA',t:'Lead the Field: all 12 talks',s:'Lead the Field',by:'Earl Nightingale, the official recording',c:'#d8c23a',len:9541,w:'The full series that starts with The Magic Word. 12 talks on goals, work, money and time.',n:'He often says things like "only 5% succeed" and "40% of worries never happen", without showing proof. Take them as his opinion. I left out his idea that fear comes from being paid too much. The cuts of talk 1 are in the book The Magic Word.',S:[
+'Talk 2: Acres of Diamonds',
+['17:02','18:47','Idea and example','The farmer who sold his diamonds',1,1022.7,1127.2],
+['19:19','20:36','Example','4 people who found it in their own work',1,1159.7,1236.2],
+['20:36','21:23','Idea','There are no bad jobs',0,1236.0,1283.5],
+['21:23','21:54','Idea and example','The pumpkin in the jug',1,1283.3,1314.9],
+['25:04','26:14','Method','An hour a day to become an expert in your work',1,1504.1,1574.4],
+['26:14','26:54','Method','The question to ask every morning',1,1574.2,1614.6],
+['27:55','29:22','Checklist','12 points to remember',0,1675.7,1762.6],
+'Talk 3: A Worthy Destination',
+['32:02','32:52','Idea','What success really means',1,1922.6,1972.2],
+['33:22','34:37','Idea and example','Ships with and without a rudder',1,2002.4,2077.5],
+['34:37','35:16','Idea','"Happiness" is not a goal',0,2077.3,2116.7],
+['36:13','37:15','Method','How to choose your 1 goal',1,2173.0,2235.2],
+['37:15','38:18','Method','Write it on a card, and be exact',1,2235.1,2298.4],
+['38:43','39:48','Idea','We become what we think about',1,2323.1,2388.2],
+['41:57','42:32','Method','30 days with your card',0,2517.5,2552.0],
+'Talk 4: Miracle of Your Mind',
+['44:46','45:19','Idea','Most worries are not worth it',1,2686.0,2719.4],
+['49:28','51:33','Method','20 ideas every morning',1,2968.0,3093.0],
+['53:01','54:01','Summary','Short recap of this talk',0,3181.2,3241.7],
+'Talk 5: Destiny in the Balance',
+['57:51','58:30','Idea','2 bowls: service and rewards',1,3471.4,3510.9],
+['1:03:58','1:04:44','Example','The farmer and the preacher',1,3838.0,3884.4],
+['1:05:23','1:06:11','Method','How to give better service',0,3923.3,3971.1],
+['1:06:33','1:06:59','Idea','Worried about income? Look at the other bowl',1,3993.1,4019.0],
+'Talk 6: Seed for Achievement',
+['1:09:33','1:10:32','Idea','What you really own',0,4173.5,4232.2],
+['1:13:46','1:14:19','Idea and example','The boomerang of a dishonest act',1,4426.4,4459.2],
+['1:14:49','1:15:04','Method','2 questions before you act',0,4489.2,4504.3],
+['1:15:56','1:16:36','Idea','Who loses when you waste time',0,4556.1,4596.0],
+['1:20:50','1:21:26','Idea','For a bad day',1,4850.0,4886.6],
+'Talk 7: It\'s Easier to Win',
+['1:28:49','1:29:58','Example','Where the free hours go',0,5329.5,5398.7],
+['1:31:51','1:32:14','Idea and example','The hedge: doing what everybody does',1,5511.4,5534.8],
+['1:32:14','1:33:12','Method','Questions to ask yourself',1,5534.6,5592.9],
+'Talk 8: How Much Are You Worth?',
+['1:35:53','1:36:19','Idea','You are a company, and your family holds the shares',1,5753.3,5779.0],
+['1:42:36','1:43:07','Method','Would a stranger invest in you?',1,6156.4,6187.3],
+['1:44:38','1:45:04','Idea','Each day is a new page',1,6278.4,6304.1],
+['1:45:03','1:45:33','Idea','One wasted hour a day',0,6303.9,6333.0],
+['1:46:22','1:47:23','Method','3 questions: study, work, people',0,6382.0,6443.8],
+'Talk 9: Let\'s Talk About Money',
+['1:48:33','1:49:04','Idea','Money is important: say it plainly',0,6513.8,6544.4],
+['1:49:44','1:51:05','Idea','3 things decide your pay',1,6584.9,6665.7],
+['1:53:24','1:54:03','Idea','If you do not like your income',0,6804.8,6843.2],
+['1:54:18','1:55:16','Method','3 money amounts to write on a card',1,6858.7,6916.1],
+['1:55:51','1:56:26','Method','Who already earns that? See what he does',0,6951.4,6986.2],
+['1:58:45','1:59:37','Idea','Money is a servant',1,7125.1,7177.2],
+['2:00:23','2:00:42','Method','Set money goals in small steps',1,7223.1,7242.2],
+'Talk 10: One Thing You Can\'t Hide',
+['2:04:35','2:05:05','Example','The word test, and 20 years later',0,7475.1,7505.0],
+['2:08:45','2:09:18','Method','15 minutes of reading a day',1,7725.6,7758.7],
+['2:11:08','2:11:34','Idea and example','Education can wait, but not the will',0,7868.7,7894.5],
+['2:11:47','2:13:18','Summary','Short recap of this talk',0,7907.2,7998.8],
+'Talk 11: Today\'s Greatest Adventure',
+['2:14:10','2:15:28','Idea and example','Live one day at a time',1,8050.5,8128.8],
+['2:15:36','2:16:44','Method','A good day is a few small acts done well',1,8136.0,8204.2],
+['2:18:53','2:21:15','Method and example','The $25,000 idea: 6 things, in order',1,8333.9,8475.4],
+['2:21:26','2:22:07','Method','Try it tonight: 6 things for tomorrow',1,8486.0,8527.9],
+['2:22:07','2:22:29','Idea','No need to worry about the end of the month',1,8527.7,8549.0],
+['2:25:17','2:25:42','Example','The bricklayer',0,8717.9,8742.8],
+'Talk 12: The Person on the White Horse',
+['2:27:19','2:29:53','Method and example','The man who got a job when nobody was hiring',1,8839.5,8993.7],
+['2:32:06','2:32:27','Idea','Build where you already stand',0,9126.3,9147.8],
+['2:32:27','2:33:50','Idea','Cargo or crew',0,9147.6,9230.4],
+['2:35:30','2:36:23','Idea','Who is a leader',0,9330.7,9383.3],
+['2:37:45','2:38:06','Idea','Look at what you sowed',1,9465.0,9486.4],
+['2:38:06','2:38:34','Method','How to use these talks',0,9486.2,9514.3],
+'Whole talks, start to end',
+['2:05','15:50','Whole talk','Talk 1: The Magic Word',0,125.0,950.2],
+['15:51','29:22','Whole talk','Talk 2: Acres of Diamonds',0,951.0,1762.8],
+['29:23','42:32','Whole talk','Talk 3: A Worthy Destination',0,1763.6,2552.2],
+['42:33','54:44','Whole talk','Talk 4: Miracle of Your Mind',0,2553.0,3284.2],
+['54:45','1:08:11','Whole talk','Talk 5: Destiny in the Balance',0,3285.0,4091.5],
+['1:08:12','1:21:26','Whole talk','Talk 6: Seed for Achievement',0,4092.3,4886.2],
+['1:21:27','1:35:07','Whole talk','Talk 7: It\'s Easier to Win',0,4887.0,5707.2],
+['1:35:08','1:47:52','Whole talk','Talk 8: How Much Are You Worth?',0,5708.0,6472.9],
+['1:47:53','2:01:30','Whole talk','Talk 9: Let\'s Talk About Money',0,6473.7,7290.4],
+['2:01:31','2:13:19','Whole talk','Talk 10: One Thing You Can\'t Hide',0,7291.2,7999.0],
+['2:13:19','2:25:43','Whole talk','Talk 11: Today\'s Greatest Adventure',0,7999.8,8743.5],
+['2:25:44','2:38:39','Whole talk','Talk 12: The Person on the White Horse',0,8744.3,9519.0]]},
+{id:'feeling',yt:'ffNWoefuwPM',t:'Feeling Is the Secret',s:'Feeling Is the Secret',by:'Neville Goddard, 1944',c:'#8fb8f0',len:2351,w:'The bedtime method: fall asleep remembering your goal as already done.',n:'He says feelings cause all illness. That is his belief, not medical advice.',S:[
+'How a feeling goes in',
+['5:29','5:51','Idea','Feeling is the only door to the deeper mind',0,329.3,351.2],
+['6:59','7:33','Idea and example','"I am" is stronger than "I will be"',1,419.2,453.3],
+['10:38','11:21','Method','Feel it done, and leave the difficulties out',0,638.2,681.2],
+'The bedtime method',
+['18:35','19:47','Method','Ask: how would I feel if it was already done?',1,1115.0,1187.6],
+['20:09','20:32','Method','How to lie down and let go',1,1209.7,1232.0],
+['22:12','22:43','Method','Never fall asleep in a feeling of failure',1,1332.5,1363.9],
+['27:10','27:54','Idea','Do not feed on past mistakes',0,1630.1,1674.6],
+['29:28','30:22','Idea','The last feeling of the day is the seed',0,1768.9,1822.0],
+'The same thing in a chair, by day',
+['33:27','35:08','Method','Get sleepy in a chair, then feel it done',1,2007.1,2108.6],
+['35:45','36:19','Idea','Stay calm afterwards',0,2145.5,2179.9]]},
+{id:'outworld',yt:'aO_XltYHGWc',t:'Out of This World',s:'Out of This World',by:'Neville Goddard, 1949',c:'#e8b0ff',len:3310,w:'It turns the bedtime method into 3 clear steps, and shows why you must be inside the scene, not watching it like a film.',S:[
+'The 3-step scene',
+['8:33','10:19','Method','Know it, build 1 scene, step into it',1,513.9,619.9],
+['10:19','12:05','Example','The handshake after a promotion, and the ladder test',1,619.9,725.1],
+['13:08','14:28','Method','Keep to 1 short action and repeat it',0,788.4,868.6],
+['14:48','15:12','Method','Say "Thank you" again and again, like a lullaby',1,888.4,912.8],
+'When it does not hold',
+['23:26','24:03','Method','If your mind keeps running away',0,1406.0,1443.0],
+['25:13','26:22','Method','Check yourself by the talks you imagine',0,1513.4,1582.9],
+['33:09','34:25','Summary','The 3 steps again, and his honest word on failing',1,1989.9,2065.6],
+['45:03','45:33','Idea and example','Why New Year promises die',0,2703.3,2733.2]]},
+{id:'invisible',yt:'9pVGhcKJk1A',t:'Your Invisible Power',s:'Your Invisible Power',by:'Genevieve Behrend, 1921',c:'#ffd36e',len:6942,w:'She needed one fixed sum of money. She tells how she pictured it every night, and what she did when a way opened.',n:'The stories are her own account. Nobody has checked them.',S:[
+'How she got the $20,000 she needed',
+['1:05:31','1:07:47','Method and example','She counted it in her mind every night',1,3931.5,4067.9],
+['1:10:41','1:11:13','Method and example','Then she acted on every opening',1,4241.1,4273.8],
+['1:14:50','1:15:04','Example','How long it took',0,4490.3,4504.1],
+'The way her teacher put it',
+['1:11:46','1:13:46','Method','See it, stay calm, then follow the first small sign',1,4306.6,4426.1],
+'Other people',
+['18:32','19:46','Method and example','A picture before breakfast, and his business doubled',1,1112.6,1186.9],
+['37:06','37:43','Example','Close to bankruptcy, then all debts paid',1,2226.4,2263.1],
+['8:20','9:11','Example','Selling a property',0,500.2,551.9],
+['28:10','29:32','Example','The family house that was about to be taken',0,1690.9,1772.4],
+['44:47','45:58','Example','From a poor street to her own fruit farm',1,2687.4,2758.8],
+['12:42','13:01','Example','The Wright brothers on a bad day',0,762.1,781.8],
+['1:36:57','1:38:59','Example','Tyson began with an idea and 3 shillings a day',0,5817.7,5939.3],
+'How to make the picture',
+['48:40','49:24','Method','Decide once, and use 2 fixed times of day',0,2920.3,2964.7],
+['51:02','52:30','Method','Walk through it, then write it down',1,3062.9,3150.6],
+['52:38','55:00','Summary','7 things to remember',0,3158.0,3300.6],
+['17:03','17:56','Idea','Hold it steady, like a slide projector',0,1023.0,1076.3],
+['41:00','42:50','Method and example','Why a picture fails: you keep changing it',1,2460.2,2570.8],
+['38:16','38:30','Idea','Do not talk your wish away',0,2296.0,2310.0],
+['1:51:30','1:52:28','Method','A small daily practice plan',0,6690.0,6748.8],
+['1:43:38','1:44:41','Method','1 month of 5 o\'clock mornings',1,6218.3,6281.6],
+['1:32:41','1:33:13','Method','Low on faith? Relive a time you did it',1,5561.8,5593.1],
+['1:53:04','1:53:14','Idea','An idea is worth nothing without action',0,6784.7,6794.5]]},
+{id:'itworks',yt:'kju5bfjuKvY',t:'It Works',s:'It Works',by:'RHJ, 1926',c:'#d9b98a',len:935,w:'A tiny book with one list and 3 rules.',S:[
+'The list and the rules',
+['4:16','4:59','Idea','First decide what you really want',0,255.9,274.2],
+['6:42','7:46','Method','Write your list, and follow 3 simple rules',1,402.1,465.8],
+['8:28','8:50','Method','What to do when doubt comes',0,507.7,529.8],
+['9:33','10:19','Method','Write exact details, amount and date',1,573.3,618.8],
+['11:29','12:54','Idea','Be careful what you ask for, and start small',0,688.7,773.9]]},
+{id:'nightingale',yt:'XdkfL3dqdRQ',t:'Pay the Price: the 30-Day Challenge',s:'The 30-Day Challenge',by:'Earl Nightingale, 1956',c:'#ff8f86',len:1008,w:'One goal, one card, 30 days.',S:[
+'The 30-day test',
+['2:48','3:16','Summary','The price: 5 points',0,167.5,197.9],
+['3:16','4:42','Method','Write one goal on a card',1,197.9,286.4],
+['4:42','5:42','Method','For 30 days, replace every fear',1,286.3,345.1],
+['8:03','8:53','Method','If you fail, start the 30 days again',0,492.4,538.6],
+'Earning more',
+['10:52','12:24','Example','The man who asked the stove for heat first',1,651.2,752.0],
+['14:24','15:33','Method','A doctor\'s 6 steps',0,873.6,929.5]]},
+{id:'habitforce',yt:'PGaMfYCMBHo',t:'Cosmic Habit Force',s:'Cosmic Habit Force',by:'Napoleon Hill, live lecture, 1963',c:'#5fc9e0',len:1385,w:'Short. It explains why you write and repeat your goal every day.',S:[
+'How habits get fixed',
+['3:53','4:42','Idea','What you repeat becomes permanent',0,233.1,282.6],
+['8:17','9:31','Idea','The habit of poverty and the habit of plenty',0,497.0,571.5],
+['11:27','12:12','Idea','You can choose your habits',1,687.0,732.1],
+['18:17','18:53','Idea','First a cobweb, then a cable',0,1097.1,1133.0],
+'Using it for your goal',
+['13:59','14:20','Method','Why you write and repeat your goal daily',1,839.8,860.3],
+['19:37','20:40','Method','4 conditions for a new habit',1,1177.6,1240.4],
+['21:01','22:27','Summary','Where to use it, in a list',0,1261.4,1347.5]]},
+{id:'awareness',yt:'aqj0T6ly7Lw',t:'The Power of Awareness',s:'The Power of Awareness',by:'Neville Goddard, 1952',c:'#9fdc9a',len:8991,w:'True-life stories, as he tells them, of the same bedtime method. One is a bank officer. It also says why the method fails.',n:'The chapter that says you need to do nothing is left out, and so is an illness story.',S:[
+'The method',
+['50:43','51:43','Method','A test: watch where your thoughts go',0,3043.7,3103.8],
+['1:05:47','1:06:08','Idea','A picture with no feeling is only a daydream',1,3947.1,3968.0],
+['40:39','40:58','Idea','Do not fight the bad, turn away from it',0,2439.3,2458.2],
+['1:17:35','1:21:26','Summary','The 3 things you need',1,4655.5,4886.6],
+['29:48','30:46','Method','Bedtime exercise: walk back through your day',1,1788.9,1846.7],
+['1:37:37','1:37:44','Idea','Once is not enough',0,5857.2,5864.7],
+'Stories',
+['35:07','38:47','Method and example','The dress designer and the rude boss',1,2107.8,2327.2],
+['2:03:57','2:07:33','Method and example','The bank executive who wanted better work',1,7437.1,7653.9],
+['1:44:08','1:51:06','Method and example','A family lost its business, then owned the big one',1,6248.2,6666.2],
+['1:39:26','1:44:08','Method and example','The soldier: refused, then sent home in 9 days',0,5966.4,6248.2],
+['1:51:06','1:55:40','Example','The boy who was told he could not have a dog',0,6666.1,6940.8],
+['1:58:04','2:00:32','Method and example','A flat rented out in 1 day',0,7084.1,7232.5],
+['2:07:33','2:12:51','Method and example','A couple who slept in their new home in their minds',0,7653.8,7971.2],
+'When it fails',
+['2:13:02','2:15:59','Method','It must feel natural to you',1,7982.9,8159.9]]},
+{id:'paradigm',yt:'EbSlR3WzM9w',t:'Change Your Paradigm, Change Your Life',s:'Change Your Paradigm',by:'Bob Proctor',c:'#f2704a',len:11210,w:'How habits run your life, and daily ways to change them.',S:[
+'What a paradigm is and how it changes',
+['3:24','5:06','Idea','A paradigm is a group of fixed habits',0,197.6,302.9],
+['20:00','21:20','Idea and example','The thermostat, and insurance agents with 2 new habits',1,1200.2,1288.5],
+['26:09','31:09','Method and example','Repetition: same recording, same book',0,1571.1,1874.7],
+'Setting the new picture',
+['32:42','34:10','Method','Write your vision 3 times every morning',1,1956.3,2051.1],
+['39:44','43:38','Method and example','3 types of goals, and his 1973 written goal',0,2379.5,2621.2],
+['46:20','46:56','Method','How to word your goal',0,2782.2,2809.9],
+['51:17','52:52','Method and example','His 5:30 AM routine, and finding your purpose',0,3079.3,3172.8],
+'Confidence, beliefs and self-control',
+['1:00:16','1:03:10','Example','Confidence comes from learning',0,3612.5,3797.1],
+['1:20:37','1:22:33','Example','Why diets fail: the old habit pulls you back',0,4842.4,4950.2],
+['1:35:47','1:37:37','Method and example','How he changed his belief about himself',0,5748.4,5859.9],
+['1:39:42','1:41:50','Idea','Why results come late',0,5982.9,6108.8],
+['1:50:14','1:54:14','Method','Think before you react, and solve a problem on paper',0,6597.6,6859.2],
+'Daily practice',
+['2:02:48','2:05:41','Method','Write your life script and record it in your voice',1,7369.5,7542.4],
+['2:06:59','2:08:01','Method and example','A partner who holds you to your word',1,7615.8,7686.2],
+['2:16:09','2:17:13','Method','A 60-day exercise to stop delaying things',0,8170.7,8234.1],
+['2:17:43','2:20:33','Method and example','The gratitude sheet he made for Sandy',1,8264.6,8440.9],
+['2:31:29','2:33:39','Method and example','Plan tomorrow tonight, and hand over work',0,9075.9,9222.5],
+['2:45:35','2:46:23','Method and example','Reading his $25,000 goal aloud',0,9937.5,9984.0],
+['2:54:36','2:57:29','Example','The film producer\'s story',0,10479.4,10659.0],
+['2:58:48','','Summary','All 8 principles',1,10728.1,0.0]]},
+{id:'tagr',yt:'dIgz7DKWx5s',t:'Think and Grow Rich',s:'Think and Grow Rich',by:'Napoleon Hill, 1937',c:'#4bb8b0',len:36449,w:'Clear goals, firm decisions and not giving up.',n:'Do not follow its health advice, such as forgetting symptoms or throwing away medicines. Ask a doctor.',S:[
+'Wanting it, and not quitting',
+['21:41','28:52','Example','Edwin Barnes: no money, only a clear goal',0,1310.1,1727.8],
+['29:00','33:03','Example','He quit 3 feet away from gold',1,1742.8,1983.8],
+['45:16','47:21','Example','Henry Ford and the engine they called impossible',0,2716.0,2841.8],
+['59:18','1:01:41','Example','Burn the ships, and the store rebuilt after the fire',0,3559.3,3701.2],
+['1:01:41','1:05:26','Method','6 steps to turn a wish into a goal',1,3701.2,3926.2],
+'Training your mind',
+['1:55:39','1:59:20','Method','The self-confidence formula',0,6934.3,7159.9],
+['2:39:26','2:42:04','Method','How to write and read your goal every day',1,9566.4,9724.5],
+['2:47:29','2:51:37','Example','Ford in court: know whom to ask',0,10049.5,10297.2],
+['3:37:14','3:44:01','Example','A preacher decides, and gets a million dollars',0,13034.5,13441.2],
+'Planning and leading people',
+['3:53:55','3:56:41','Method','Make a plan with a small group',1,14037.8,14201.0],
+['4:02:50','4:05:46','Method','11 qualities of a good leader',1,14573.1,14747.5],
+['4:08:28','4:13:30','Check yourself','10 reasons leaders fail',0,14908.4,15211.0],
+['4:36:38','4:39:57','Method','Quality, quantity and spirit of service',0,16601.9,16798.2],
+['4:42:06','4:54:57','Check yourself','30 causes of failure',0,16926.8,17697.2],
+['4:57:40','5:01:31','Check yourself','28 questions to ask yourself every year',0,17860.1,18091.5],
+'Deciding, persisting and getting help',
+['5:30:32','5:36:20','Method and example','Decide quickly, change slowly',1,19841.2,20183.3],
+['6:12:57','6:18:20','Check yourself','What builds persistence, and 16 signs of weakness',0,22378.4,22700.0],
+['6:18:22','6:21:48','Idea and example','Fear of what people will say',0,22703.8,22908.5],
+['6:24:37','6:25:34','Method','4 steps to build persistence',1,23079.3,23128.5],
+['6:42:30','6:46:04','Method and example','The Master Mind: people who help you',0,24153.1,24361.2],
+'Using your mind well',
+['7:08:50','7:11:51','Example','The inventor who sat in a quiet room for ideas',0,25730.6,25911.3],
+['7:32:28','7:33:57','Idea','Why the best years often come after 40',0,27149.8,27236.0],
+['7:38:39','7:39:20','Method','Replace a bad feeling by changing the thought',0,27520.2,27559.0],
+['7:58:24','8:02:08','Method','7 good emotions to use and 7 bad ones to avoid',0,28711.9,28930.0],
+['8:21:27','8:22:30','Method','Solve a problem with 3 people at a table',0,30087.7,30150.3],
+['8:26:58','8:29:43','Method and example','Imagine great people as your advisers',0,30416.1,30584.2],
+'Beating fear and worry',
+['8:50:10','8:51:23','Idea','The 6 basic fears',0,31812.2,31887.0],
+['9:01:48','9:05:01','Check yourself','Signs of the fear of poverty',0,32507.2,32700.8],
+['9:14:33','9:18:18','Check yourself','Harm done by criticism, and signs of this fear',0,33274.2,33498.8],
+['9:36:37','9:38:13','Idea','Worry comes from not deciding',0,34599.0,34694.8],
+['9:39:16','9:40:32','Method','Decide, and stop worrying',1,34757.8,34832.3],
+['9:46:35','9:47:31','Method','Protect your mind from negative people',1,35196.1,35252.1],
+['9:48:29','9:55:46','Check yourself','Questions to know yourself',0,35304.3,35746.9],
+['9:59:35','10:00:15','Method','Keep the mind busy with one clear aim',0,35976.1,36014.9],
+['10:00:16','10:04:22','Check yourself','The famous list of excuses',0,36014.9,36271.1],
+['10:05:41','10:06:50','Idea','Closing words: time will not wait',0,36342.5,36415.6]]},
+{id:'subconscious',yt:'Solb9uA-tgQ',t:'The Power of Your Subconscious Mind',s:'Subconscious Mind',by:'Joseph Murphy, 1963',c:'#c8b6a0',len:25933,w:'More ways to use the last minutes before sleep, and one for breaking a bad habit.',n:'Skip its healing chapters. They are not a replacement for a doctor.',S:[
+'Methods for the edge of sleep',
+['2:26:01','2:28:32','Method and example','The thank-you method: bills, no job, 3 weeks',1,8761.1,8912.4],
+['2:19:46','2:22:21','Method and example','The mental movie, also for selling a property',1,8386.9,8541.6],
+['2:22:53','2:24:47','Method and example','1 short sentence, like a lullaby',0,8573.6,8687.1],
+['2:24:49','2:25:59','Method','Breaking a bad habit',1,8689.1,8759.0],
+['4:37:12','4:38:41','Method','Words to fall asleep with, from toes to head',1,16632.9,16721.3],
+'Mornings and moods',
+['5:06:18','5:07:19','Method','What to say when you open your eyes',1,18378.3,18439.0],
+['5:07:21','5:08:03','Example','The farmer who made a habit of being happy',0,18441.4,18483.0],
+['51:41','52:28','Method','For a quick temper: 1 month of these lines',0,3101.3,3148.2],
+['4:58:15','4:59:32','Method','3 small steps for husband and wife',0,17895.9,17972.3],
+['5:55:41','5:57:05','Method','How to forgive someone, word by word',0,21341.2,21425.0],
+'Fear, and starting again after a loss',
+['5:14:11','5:15:20','Idea and example','The horse and the tree stump, and a man who failed in business',1,18851.2,18920.6],
+['6:08:06','6:10:10','Method and example','"A jinx is following me": deals that broke at the last minute',1,22086.4,22210.4],
+['49:18','50:50','Method and example','The singer who failed 3 times',1,2958.4,3050.6],
+['6:31:01','6:31:54','Method','Do the thing you fear in your mind first',0,23461.1,23514.4],
+['6:16:05','6:16:46','Idea','Want to stop a habit? You are 51% there',0,22565.1,22606.8],
+'Why trying harder does not work',
+['3:04:07','3:05:22','Idea and example','Walking on a plank, low and high',1,11047.6,11122.5],
+['2:59:58','3:00:14','Idea','6 directions to 1 taxi driver',0,10798.0,10814.4],
+'Money',
+['3:14:37','3:16:30','Method','Why "I am rich" fails, and what to say in its place',1,11677.1,11790.7],
+['3:57:16','3:58:03','Example','How he sold his own house: take the sign down',1,14236.3,14283.6],
+['3:20:08','3:20:58','Method','When someone else is richer',0,12008.1,12058.5],
+['3:42:38','3:45:22','Method','3 steps to success',0,13358.0,13522.4],
+['3:52:01','3:53:38','Method and example','Practice talks in the mind, and a stockbroker who used them',1,13921.4,14018.4],
+['3:49:24','3:51:58','Example','The actor, and the chemist who wanted his own shop',1,13764.7,13918.1],
+['3:32:33','3:34:36','Method and example','The boy with no money who became a doctor',0,12753.0,12876.1],
+['3:16:33','3:17:04','Idea','Do not sign blank cheques with your words',0,11793.0,11824.2],
+['3:17:42','3:18:15','Method and example','Why nothing happened',0,11862.3,11895.5],
+'Answers and escape',
+['4:33:46','4:34:34','Example','A nap that solved a machine fault and won $15,000',0,16426.7,16474.0],
+['4:15:30','4:17:34','Method and example','How to ask for guidance before a decision',0,15330.9,15454.0],
+['4:11:08','4:14:12','Example','The prisoner who walked in Los Angeles every night',0,15068.2,15252.1]]},
+{id:'awakened',yt:'w_Pkrmpr9M8',t:'Awakened Imagination',s:'Awakened Imagination',by:'Neville Goddard, 1954',c:'#ff9ec4',len:6756,w:'It teaches you to correct a bad moment before sleep, and to clean up the talk in your head.',S:[
+'Clean up the day at night',
+['40:02','41:00','Method','Fall asleep doing 1 small action in your mind',1,2402.8,2460.3],
+['50:34','51:30','Method and example','Live the day again as you wish it had gone',1,3034.4,3090.2],
+['54:11','54:27','Idea','Every small correction counts',0,3251.3,3267.3],
+'The talk in your head',
+['1:46:31','1:48:41','Method','Change what you feed your mind, and carry the feeling all day',1,6391.5,6521.4],
+['1:09:20','1:10:07','Method','Replace the old talk with 1 sentence',1,4160.0,4207.6],
+['1:11:01','1:11:49','Method','Does your inner talk match your goal?',0,4261.5,4309.3],
+['1:17:40','1:18:16','Idea and example','Everything must be an investment',1,4660.0,4696.4],
+['1:19:29','1:19:47','Idea','Are you spending or investing this moment?',1,4769.9,4787.6],
+'Stories',
+['22:22','23:13','Method and example','No money, and he wanted a winter in Barbados',1,1342.4,1393.1],
+['23:37','24:23','Method','Look from the end, not at the end',0,1417.0,1463.9],
+['25:43','26:13','Example','The trip to Barbados',0,1543.6,1573.6],
+['42:10','46:03','Method and example','The blind woman and the 2-hour bus ride',0,2530.3,2763.6]]},
+{id:'gameoflife',yt:'wJa5Ch0O4BI',t:'The Game of Life',s:'The Game of Life',by:'Florence Scovel Shinn, 1925',c:'#b8d8c0',len:8397,w:'It has a chapter on karma, with forgiveness as the way out. It also teaches you to prepare for a yes.',n:'She tells people to spend money to show faith. That is left out.',S:[
+'Karma and forgiveness',
+['52:11','53:13','Idea and example','Karma means comeback',1,3131.5,3193.6],
+['58:24','59:49','Example','Forgiveness can cancel a mistake',1,3504.2,3589.8],
+['59:58','1:00:50','Example','Put your house in order first',0,3598.6,3650.0],
+['40:50','42:36','Method and example','Call every event "Success"',1,2450.2,2556.9],
+['36:25','37:19','Example','The rival with a better machine',0,2185.0,2239.6],
+'Prepare for a yes',
+['17:12','17:36','Idea and example','Do not prepare for failure',1,1032.0,1056.8],
+['18:07','19:19','Example','She bought the blankets first',1,1087.4,1159.2],
+['22:14','24:11','Example','The $50,000 bank loan, with 15 minutes left',1,1334.3,1451.5],
+'When it looks as if it is going wrong',
+['1:43:43','1:46:16','Example','The lost $2,000 that came back another way',1,6223.3,6376.5],
+['1:09:53','1:10:43','Idea','Why it is darkest before dawn',0,4193.9,4243.7],
+['1:12:33','1:13:24','Idea and example','Small signs come first, like birds before land',1,4353.1,4404.9],
+['1:58:12','1:59:00','Example','Finish what you left half done',1,7092.6,7140.0],
+'How to ask',
+['49:15','49:41','Method','The first words of your morning',0,2955.7,2981.4],
+['50:20','51:20','Method and example','4 lines about work, service and pay',1,3020.7,3080.7],
+['25:49','26:09','Idea and example','"I always miss it" and "I always catch it"',0,1549.6,1569.2],
+['1:33:31','1:33:58','Method','Ask what to do next, then wait for a clear sign',0,5611.7,5638.2],
+['1:40:30','1:40:54','Method','A sentence for people who cannot decide',0,6030.7,6054.2],
+['2:04:06','2:04:32','Method and example','Word your wish with care',0,7446.4,7472.0],
+['2:05:20','2:06:23','Example','The poor man and the gold nugget',1,7520.0,7583.7],
+['2:07:43','2:08:32','Example','The pink paper knife',0,7663.1,7712.3]]},
+{id:'babylon',yt:'e6UTnwz39Z8',t:'The Richest Man in Babylon',s:'Richest Man in Babylon',by:'George S. Clason, 1926. First story only',c:'#f2b632',len:1354,w:'A story about saving one tenth of your income.',S:[
+'The story and its lessons',
+['8:25','10:51','Method','Pay yourself first: keep one tenth',1,505.0,651.1],
+['10:51','12:44','Example','He lost a year\'s savings on a brick maker\'s advice',1,651.1,772.5],
+['13:09','13:51','Idea','Do not spend what your savings earn',0,780.9,831.0],
+['14:16','14:38','Summary','The 3 lessons',0,862.2,878.5],
+['15:59','17:17','Method and example','The pebble test for will power',0,962.5,1043.2],
+'What to do now',
+['18:14','20:16','Method','Save first, avoid high-return traps, protect your family',1,1099.8,1216.3],
+['20:16','21:02','Method','Take advice from people who handle money, and enjoy life',0,1216.3,1256.7]]},
+{id:'dynamic',yt:'vOzAyCmnelM',t:'The Dynamic Laws of Prosperity',s:'Laws of Prosperity',by:'Catherine Ponder, 1962',c:'#ffb089',len:37882,w:'The best book here for clearing loans and making picture boards. She works with lists, dates and pictures.',n:'She also tells people to give away money they need for food. I left that out. Do not do it. Leave her healing stories too.',S:[
+'Loans and bills',
+['9:14:26','9:16:59','Method and example','List every loan with a date to be free of it',1,33266.7,33419.6],
+['1:57:29','1:58:47','Method and example','2 lists that cleared the bills in 2 months',1,7049.3,7127.7],
+['9:04:40','9:04:59','Method','A rule before you borrow',0,32680.0,32699.2],
+['9:09:39','9:10:19','Method and example','The family that stopped being angry at bills',0,32979.2,33019.4],
+['9:24:52','9:25:16','Idea','Keep quiet about your debts',0,33892.9,33916.6],
+['9:33:47','9:35:06','Example','Begin with cash for small things',0,34427.9,34506.4],
+['9:36:34','9:39:35','Method and example','At 40, with loans, he asked for 1 good idea',1,34594.4,34775.9],
+'Write it',
+['1:36:34','1:37:22','Method','Put your wish on paper, with a number',0,5794.2,5842.1],
+['1:42:47','1:43:23','Method and example','The 6-month list, month by month',1,6167.4,6203.3],
+['1:44:27','1:45:14','Method','How to work on your list: 15 minutes a day',1,6267.7,6314.2],
+['1:50:23','1:51:46','Method','Her morning list and evening thank-you notes',1,6623.5,6706.1],
+['1:46:33','1:47:56','Method and example','A letter to God at New Year',0,6393.8,6476.6],
+['3:07:27','3:10:39','Method and example','He wrote 1 sentence hundreds of times a night',0,11247.5,11439.9],
+['1:37:57','1:39:05','Example','He lost an election and wrote a new plan at once',1,5877.8,5945.5],
+['1:53:23','1:53:53','Example','Too big by the month? Write it by the week',0,6803.3,6833.4],
+['1:59:07','1:59:59','Example','Stop writing about your troubles',0,7147.3,7199.9],
+'See it',
+['2:12:37','2:15:46','Example','Truck driver to wealthy in 10 years, and the slow start',1,7957.9,8146.9],
+['2:19:34','2:24:50','Method and example','How to make a 4-part picture board',1,8374.1,8690.0],
+['2:27:49','2:28:33','Method','A small notebook of pictures, if you cannot hang a board',0,8869.1,8913.4],
+['2:33:07','2:33:44','Example','The mother who pictured her son calm',1,9187.5,9224.4],
+['7:45:43','7:46:53','Method','Before bed, run through tomorrow in your mind',1,27943.8,28013.8],
+'At work, with people',
+['3:20:19','3:22:00','Example','How a credit manager got an old unpaid bill cleared by being kind',1,12019.1,12120.6],
+['5:41:23','5:43:22','Method and example','What to do quietly about an angry customer',1,20483.9,20602.5],
+['6:02:04','6:02:54','Example','The man at the complaints counter',0,21724.3,21774.6],
+['4:54:00','4:55:34','Example','2 young lawyers, and why only 1 was kept',0,17640.4,17734.4],
+['4:37:58','4:40:33','Method','An engineer\'s little black book, morning to night',1,16678.3,16833.0],
+['4:56:36','4:58:19','Method','5 steps to better work',1,17796.3,17899.8],
+['3:31:38','3:32:02','Method','"Tell me every good thing that happened today"',1,12698.3,12722.5],
+'Patience',
+['3:38:08','3:39:13','Method','Do not hurry, and do not force it',1,13088.0,13153.5],
+['8:44:57','8:46:26','Example','Every article was refused, so she wrote a book',1,31497.5,31586.4],
+['8:57:48','8:58:39','Method','After a setback, do 1 small thing',0,32268.3,32319.7],
+'All together',
+['3:16:22','3:16:54','Summary','Write, picture, say: her 3 steps',1,11782.4,11814.9],
+['5:35:11','5:40:57','Summary','10 steps to financial freedom',1,20111.5,20457.4]]},
+{id:'getrich',yt:'epqr2LszCUk',t:'The Science of Getting Rich',s:'Science of Getting Rich',by:'Wallace D. Wattles, 1910',c:'#f08fb0',len:8164,w:'Good on clear aims, acting today and giving fair value.',n:'The book promises that its method always makes you rich. No method can promise that. It also tells you not to give to charity and that disease is not real. I left those parts out.',S:[
+'Know what you want',
+['53:13','54:35','Example','The poor man who planned his house room by room',1,3193.5,3274.7],
+['1:01:35','1:03:16','Method','Make a clear picture of it, like a clear message',1,3695.0,3795.8],
+['58:17','59:31','Idea','Why a thankful mind does better',0,3496.8,3571.2],
+'Work every day',
+['1:27:01','1:28:24','Idea','Thinking alone is not enough',0,5221.1,5303.8],
+['1:30:47','1:32:48','Method','Act now, where you are',1,5447.1,5568.4],
+['1:33:51','1:35:19','Method','Use your present job to reach a better one',0,5630.9,5719.1],
+['1:38:00','1:40:06','Method','Finish today\'s work, and do each task well',1,5880.3,6013.9],
+['1:48:23','1:50:53','Method','Do not hurry. When in doubt, wait',1,6503.3,6652.8],
+['2:10:01','2:11:02','Example','The deal that failed, and the better one after it',0,7801.9,7862.4],
+'Dealing with people',
+['45:32','47:34','Method and example','Give more value than the money you take',1,2732.1,2859.3],
+['1:52:54','1:54:23','Method','Make people feel they are growing with you',0,6774.5,6863.2],
+['1:55:42','1:57:19','Idea','Do not chase power over people',0,6941.9,7038.8],
+['2:01:16','2:02:24','Method','Grow bigger than your present post',0,7276.0,7343.4]]},
+{id:'barnum',yt:'gVr4sbNGZDU',t:'The Art of Money-Getting',s:'The Art of Money-Getting',by:'P. T. Barnum, 1882',c:'#6fa8ef',len:4986,w:'Plain rules on debt, business and keeping money.',S:[
+'Keep what you earn',
+['5:29','6:58','Method','Spend less than you earn, and write expenses in 2 columns',1,329.0,423.9],
+['14:46','15:57','Example','The sofa that cost $30,000',1,885.9,958.8],
+['30:12','34:42','Idea and example','Avoid debt: interest works while you sleep',1,1812.2,2082.2],
+'Choosing and doing your work',
+['23:46','26:17','Idea','Choose work that suits your nature',0,1425.9,1580.2],
+['26:17','30:12','Example','The good showman in the wrong place',0,1580.1,1812.2],
+['40:09','41:24','Idea','Learn your business yourself',0,2409.6,2484.7],
+['42:38','43:55','Idea','Careful in planning, bold in doing',1,2558.3,2636.4],
+['56:34','57:59','Method','Do one thing until it succeeds, with a fixed time for each job',1,3395.4,3478.8],
+'Not losing it',
+['47:11','48:35','Idea','Why money you did not earn goes away',0,2835.7,2922.6],
+['1:01:32','1:03:29','Idea','Do not put money in what you do not understand',1,3691.7,3808.7],
+['1:03:29','1:07:24','Example','Signing a guarantee for a friend',1,3808.6,4044.1],
+'Customers and your name',
+['1:12:18','1:14:12','Example','The hat seller who bought a $225 ticket',0,4338.9,4452.1],
+['1:14:45','1:16:54','Idea and example','Be polite, even to a rude customer',0,4485.3,4613.9],
+['1:17:59','1:20:30','Idea','Keep business secrets, and stay honest',0,4678.5,4828.4]]},
+{id:'lawfail',yt:'VeyM084EhTw',t:'Law of Success: The Last 3 Lessons',s:'Law of Success',by:'Napoleon Hill, 1928, lessons 14 to 16',c:'#f0a090',len:13438,w:'Hill lost one business after another, and tells what each loss gave him. Then how to deal with people, with a part for bankers.',n:'I left out his advice to move in the dark when you are not sure. That is wrong when money is at risk.',S:[
+'What failure is',
+['1:10','2:41','Idea','Failure and temporary defeat are different',1,70.5,161.8],
+'His own falls',
+['5:08','8:24','Example','A partner at the top, then all lost in 1907',1,308.7,504.4],
+['9:33','11:24','Example','The motor school and the friendly banker',0,573.9,684.0],
+['18:47','22:14','Example','The sweet shops, and partners who had him arrested',0,1127.8,1334.6],
+['28:14','28:53','Idea','He was not in the right work yet',0,1694.7,1733.1],
+'What it gave him',
+['44:26','45:43','Example','A sheet of rain, and 15 points on an envelope',0,2666.2,2743.0],
+['48:13','49:27','Summary','Why he is glad he was defeated',1,2893.8,2967.2],
+'More than you are paid for (lesson 14)',
+['34:49','37:29','Example','The coal miners and the red envelope',1,2089.3,2249.2],
+['1:03:02','1:04:00','Idea','The wheel always turns',0,3782.7,3840.3],
+'Winning people (lesson 15)',
+['1:45:05','1:46:39','Method and example','If I were a banker: start with the children',1,6305.8,6399.8],
+'The golden rule (lesson 16)',
+['2:37:17','2:40:53','Method','His 12 rules for dealing with people',1,9437.5,9653.0],
+['2:07:56','2:12:36','Example','The lawyer who came to take a house, and heard a prayer',0,7676.2,7956.9],
+['2:42:02','2:42:47','Idea','When your kindness is not returned',0,9722.2,9767.7],
+'Deciding (after lesson 16)',
+['3:29:34','3:29:49','Idea','You are playing against time',0,12574.1,12589.8],
+['3:32:55','3:35:03','Example','4 men who decided',1,12775.0,12903.5]]},
+{id:'thinketh',yt:'VeBX4WjhhXs',t:'As a Man Thinketh',s:'As a Man Thinketh',by:'James Allen, 1903',c:'#b39df0',len:2991,w:'How your thoughts become your habits and your life.',n:'The book says illness comes from thoughts. I left that part out. For health, ask a doctor.',S:[
+'Thoughts and results',
+['6:16','6:57','Idea','Your mind is like a garden',1,376.1,416.9],
+['13:28','15:20','Example','3 people who cause their own trouble',1,811.5,920.4],
+['21:04','23:05','Idea','Thoughts become habits, and habits become your life',0,1264.3,1385.0],
+'Purpose and calm',
+['29:40','31:28','Method','Choose one purpose, or do today\'s duty well',1,1779.9,1887.3],
+['41:43','43:14','Example','The poor boy in the workshop',0,2503.3,2594.4],
+['44:40','45:56','Idea','What people call luck',0,2680.0,2756.4],
+['46:19','47:56','Idea','A calm mind wins trust, even in trade',1,2780.4,2875.9]]},
+{id:'pma',yt:'VxhGyqLI-Nc',t:'Positive Mental Attitude',s:'Positive Mental Attitude',by:'Napoleon Hill, live talk, 1963',c:'#9bd0c0',len:1757,w:'Hill himself on failure, fear and what riches are.',S:[
+'From the talk',
+['3:29','4:04','Example','Why his prayers used to fail',0,208.8,243.8],
+['6:20','10:21','Idea','His favourite short sayings',0,379.2,621.0],
+['10:21','12:30','Method','How to use a failure',1,620.9,749.8],
+['13:50','14:36','Method','Talk to yourself in the mirror each night',0,829.1,876.5],
+['20:26','25:05','Check yourself','What kills a positive mind',1,1226.0,1504.5],
+['26:45','28:57','Summary','The 12 riches, with money last',1,1605.0,1727.8]]},
+{id:'tenrules',yt:'urFChdLN6nA',t:'Ten Basic Rules for Better Living',s:'Ten Basic Rules',by:'Manly P. Hall, 1953',c:'#7cc4ea',len:4119,w:'Worry, anger, family, rest and money in balance.',S:[
+'Start here',
+['0:58','11:08','Summary','All 10 rules in 10 minutes',1,63.8,668.6],
+'Calm at home and work',
+['13:21','15:45','Method and example','Worry does no good, so act early',0,800.9,945.2],
+['19:58','21:38','Method','Do not control family and friends',1,1197.8,1297.8],
+['36:53','39:16','Method','How to rest, and the 8-8-8 day',1,2211.1,2356.4],
+['1:00:08','1:01:25','Method','What to do when anger comes',0,3608.5,3689.2],
+'Money and growth',
+['23:02','25:32','Example','2 successful men who forgot to live',1,1382.0,1532.3],
+['28:58','30:29','Idea','What are you worth if you lose everything?',0,1744.0,1829.5],
+['47:56','50:30','Idea','Grow bigger than the problem',1,2876.2,3030.8],
+['1:06:31','1:08:07','Method','Learn from a mistake, then move on',1,3990.9,4086.8]]},
+{id:'acres',yt:'KEVk_Ztwzd0',t:'Acres of Diamonds',s:'Acres of Diamonds',by:'Russell H. Conwell, 1915',c:'#8cc665',len:5329,w:'Stories of people who missed the chance near home.',n:'The first story has a man who takes his own life. Some history in this talk is loosely told. Take the lesson, not the facts.',S:[
+'The chance near home',
+['5:54','13:29','Example','The farmer who left home to find diamonds',1,361.3,815.5],
+['15:56','19:11','Example','He sold the farm with oil on it',1,949.3,1157.8],
+['19:19','22:58','Example','The mining expert who missed the silver at home',0,1157.8,1384.5],
+'Find what people need',
+['39:12','40:39','Example','3 customers asked for a knife',1,2344.3,2444.9],
+['44:34','45:21','Idea','Why money that comes too early hurts',0,2667.0,2727.9],
+['51:02','52:27','Example','He lost money once, then asked people what they want',1,3061.8,3152.9],
+['54:12','56:45','Example','Astor and the hat shop',0,3248.3,3409.3],
+['57:56','1:00:01','Example','The jobless man who made toys',0,3475.9,3593.2],
+['1:00:01','1:02:00','Example','The button that made a fortune',0,3600.9,3720.3],
+'Doing great work',
+['1:07:51','1:08:56','Example','Lincoln\'s rule: full mind on one job',0,4066.0,4135.1],
+['1:27:20','1:28:25','Summary','Be great where you are now',1,5239.8,5311.6]]},
+{id:'promote',yt:'o0Exu8S7gQg',t:'How to Promote Yourself',s:'How to Promote Yourself',by:'Wallace D. Wattles, 1914',c:'#f79a3e',len:2959,w:'Growing in your job or your own business.',n:'The author is harsh about poor people. I left those parts out.',S:[
+'Know where you are going',
+['4:24','5:01','Method','Hear every advice, then decide yourself',0,273.5,310.2],
+['5:25','6:06','Method','Make a clear picture of what you want to be',0,330.9,366.8],
+'Growing at work',
+['10:16','11:20','Idea','Do your present job fully, and a little more',1,626.2,686.0],
+['11:56','13:40','Method','Grow for yourself, not to please the boss',1,718.9,820.0],
+['14:41','16:33','Example','A pound of sugar: make each customer feel they are growing',1,885.5,993.1],
+['47:22','48:22','Method','Stop telling your hard-luck stories',0,2844.3,2902.4]]}
+];
+const STEPS=[["Every day, and the series it comes from", ["magic", "lead"]], ["Start here: night and morning practice", ["feeling", "outworld", "invisible", "itworks", "nightingale", "habitforce", "awareness"]], ["Next: change the old habit", ["paradigm", "tagr", "subconscious", "awakened", "gameoflife"]], ["Then: loans, saving and money", ["babylon", "dynamic", "getrich", "barnum"]], ["After that: patience after a loss, and a balanced life", ["lawfail", "thinketh", "pma", "tenrules", "acres", "promote"]]];
+const $=i=>document.getElementById(i),KEY='audiobook-shelf';
+const sec=t=>t.split(':').reduce((n,v)=>n*60+ +v,0);
+const hms=n=>{n=Math.max(0,Math.round(n));const h=Math.floor(n/3600),m=Math.floor(n/60)%60,s=String(n%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
+const by={};
+for(const b of B){by[b.id]=b;let p='';b.L=[];for(const r of b.S)typeof r==='string'?p=r:b.L.push({b:b.id,p,x:sec(r[0]),y:r[1]?sec(r[1]):0,k:r[2],t:r[3],s:!!r[4],f:r[5],e:r[6]});for(const s of b.L)if(s.k==='Whole talk')s.w=1;if(b.d)b.L[0].w=1}
+// w: a whole talk that holds other parts. In a book for every day (b.d) it counts as the book; in a series it is extra, and hearing it ticks its parts.
+const extra=s=>!!s.w&&!by[s.b].d;
+// iPhone and iPad (WebKit) keep the files of a page inside another page only until the app that shows it is closed.
+const SHORT=self!==top&&(/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)?'Safari or the Claude app':'';
+const RATES=[.5,.6,.7,.8,.9,1,1.1,1.25,1.5,1.75,2],FAV='fav',NIGHT='night',MORN='morning',MINE='mine',SP={fav:1,night:1,morning:1,mine:1},AU=$('au'),VD=$('vd');
+let au=AU; // the element in use: sound, or the picture box for the person's own videos
+// st: view, book (last one opened), short, rate, night{min,off}, morn{day,salt,keys,last}, books{id:{done,sel,pos,at,h:{start:seconds heard}}}, favs{key:{b,x,t,note,at,del}}
+let st={view:B[0].id,book:B[0].id,night:{min:30,off:{}},daily:{},morn:{day:'',salt:0,keys:[],last:{}},short:false,rate:1,books:{},favs:{},favAt:0};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.books&&o.favs)st={...st,...o}}catch(e){}
+if(!SP[st.view]&&!by[st.view])st.view=B[0].id;
+if(by[st.view])st.book=st.view;else if(!by[st.book])st.book=B[0].id;
+if(!st.daily||typeof st.daily!=='object')st.daily={};if(!st.night||!st.night.off)st.night={min:30,off:{}};if(!st.morn||!st.morn.last||!Array.isArray(st.morn.keys))st.morn={day:'',salt:0,keys:[],last:{}};
+if(!RATES.includes(st.rate))st.rate=1;
+const bs=id=>st.books[id]||(st.books[id]={done:{},sel:null,pos:0,at:0,h:{}});
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const dirty=new Set();
+const touch=id=>{if(id===FAV)st.favAt=Date.now();else bs(id).at=Date.now();dirty.add(id);keep();push()};
+
+// ---- audio files, kept in this browser ----
+// Phones can cut a page off from its saved files after a pause or a locked screen. So: the connection is opened
+// again when it is lost, and the sound of this part and the next ones is held in memory (see hold and recover).
+const has={};let opening=null;
+const openDb=()=>opening||(opening=new Promise((r,no)=>{
+ let done=false;const bad=e=>{if(done)return;done=true;opening=null;no(e||Error('no storage'))};
+ try{const q=indexedDB.open(KEY,1);setTimeout(()=>bad(Error('storage did not open')),8000);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>{const d=q.result;if(done){d.close();return}done=true;d.onclose=()=>{opening=null};r(d)};q.onerror=()=>bad(q.error)}catch(e){bad(e)}}));
+const lose=()=>{const o=opening;opening=null;if(o)o.then(d=>d.close()).catch(()=>{})};
+const once=(mode,f)=>openDb().then(d=>new Promise((ok,no)=>{const t=d.transaction('f',mode),q=f(t.objectStore('f'));t.oncomplete=()=>ok(q.result);t.onabort=t.onerror=()=>no(t.error||q.error||Error('storage failed'));if(mode==='readonly')setTimeout(()=>no(Error('storage did not answer')),8000)}));
+const wait=n=>new Promise(r=>setTimeout(r,n));
+const run=(mode,f)=>once(mode,f).catch(async e=>{if(e&&e.name==='QuotaExceededError')throw e;lose();await wait(200);return once(mode,f)});
+const mem={},pack={},bufs=new Map(); // file, file with its index, and the bytes of single parts
+const forget=id=>{delete mem[id];delete pack[id];for(const k of [...bufs.keys()])if(k.startsWith(id+'|'))bufs.delete(k)};
+// A phone can lose a file that was saved as a file. So each file is saved as plain bytes in pieces of 4 MB:
+// 'z:'+id says what was saved, 'c:'+id+':'+time+':'+n holds piece n. Files saved the old way sit under the id alone, and are changed over by moveOld.
+const CH=1<<22,under=p=>IDBKeyRange.bound(p,p+'\uffff'),missing=t=>Object.assign(Error(t),{missing:true});
+async function bytes(m,a,b){
+ a=Math.max(0,a);b=Math.min(b,m.size);const o=new Uint8Array(Math.max(0,b-a));
+ for(let k=Math.floor(a/CH);k*CH<b;k++){
+  const c=await run('readonly',s=>s.get(m.k+k)),s=k*CH;if(!c||c.byteLength!==Math.min(CH,m.size-s))throw missing('piece '+k+' missing');
+  const p=Math.max(a,s),q=Math.min(b,s+CH);o.set(new Uint8Array(c,p-s,q-p),p-a)}
+ return o.buffer;
+}
+const asBlob=async(f,a,b,type)=>{const L=[];for(let p=a;p<b;p+=CH)L.push(new Blob([await f.slice(p,Math.min(p+CH,b)).arrayBuffer()]));return new Blob(L,{type})};
+const stored=m=>({size:m.size,type:m.type,saved:true,slice:(a,b)=>({arrayBuffer:()=>bytes(m,a,b)})});
+let line=Promise.resolve();const inLine=f=>{const p=line.then(f);line=p.catch(()=>{});return p}; // one save, change or removal at a time
+async function put(id,f,tellP){
+ const k='c:'+id+':'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36)+':',m={size:f.size,type:f.type||'',k};
+ try{
+  for(let n=0;n*CH<f.size;n++){const b=await f.slice(n*CH,Math.min((n+1)*CH,f.size)).arrayBuffer();if(b.byteLength!==Math.min(CH,f.size-n*CH))throw Error('file changed');await run('readwrite',s=>s.put(b,k+n));tellP&&tellP(Math.min(1,(n+1)*CH/f.size))}
+  await bytes(m,Math.max(0,f.size-9),f.size);await run('readwrite',s=>s.put(m,'z:'+id));
+ }catch(e){await run('readwrite',s=>s.delete(under(k))).catch(()=>{});throw e}
+ const old=(await run('readonly',s=>s.getAllKeys(under('c:'+id+':'))).catch(()=>[])).filter(x=>!x.startsWith(k));
+ await run('readwrite',s=>{for(const x of old)s.delete(x);return s.delete(id)}).catch(()=>{});
+ return stored(m);
+}
+const save=(id,f,p)=>inLine(()=>put(id,f,p));
+const wipe=id=>inLine(()=>run('readwrite',s=>{s.delete('i:'+id);s.delete('z:'+id);s.delete(under('c:'+id+':'));return s.delete(id)}));
+const fileOf=async id=>{if(mem[id])return mem[id];const m=await run('readonly',s=>s.get('z:'+id));return mem[id]=m?stored(m):await run('readonly',s=>s.get(id))};
+async function moveOld(ids){
+ for(const id of ids)await inLine(async()=>{
+  if(!has[id]||await run('readonly',s=>s.get('z:'+id)))return;
+  for(let n=0;n<2;n++){
+   const f=await run('readonly',s=>s.get(id));if(!f)return;
+   try{await f.slice(0,4).arrayBuffer()}catch(e){if(!n){lose();await wait(500);continue}lost(id);return}
+   const g=await put(id,f);mem[id]=g;if(pack[id]&&pack[id].x)pack[id].f=g;if(loaded===id&&I)F=g;return;
+  }
+ }).catch(()=>{});
+}
+function lost(id){
+ if(P&&P.b===id){want=false;au.pause();if(N)endNight()}if(loaded===id){loaded=null;drop()}forget(id);has[id]=false;draw();
+ tell('This device has lost the audio of '+by[id].t+'. Please add that file once more. It will now be saved in a safer way.');
+}
+let loaded=null,F=null,I=null,url=null,base=0,cued=null,want=false,P=null,saved=0,note='';
+const now=()=>base+au.currentTime;
+const endOf=i=>i.e||(loaded===i.b&&(I?I.dur:Number.isFinite(au.duration)&&au.duration))||by[i.b].len;
+const key=i=>i.b+':'+i.x+(i.fav?'f'+i.id:'');
+const listOf=id=>by[id].L.filter(s=>!st.short||s.s);
+const favList=()=>Object.values(st.favs).filter(f=>!f.del&&by[f.b]).sort((a,c)=>B.indexOf(by[a.b])-B.indexOf(by[c.b])||a.x-c.x).map(f=>{const s=by[f.b].L.find(s=>f.m?f.x>=s.f-1&&f.x<endOf(s):f.x===s.x)||{f:f.x,e:f.x+180,k:'',t:''};return{b:f.b,x:f.x,f:f.m?Math.max(f.x,s.f):s.f,e:s.e,k:s.k,t:s.t,m:f.m,note:f.note||'',fav:true,id:(f.m?'m':'s')+f.b+f.x}});
+const nextIn=id=>{const o=bs(id),L=listOf(id);return L.find(s=>s.x===o.sel&&!o.done[s.x])||L.find(s=>!o.done[s.x]&&!extra(s))||null};
+
+// ---- exact times in MP3 files ----
+// Browsers only guess where a time sits inside a long MP3, and can land many seconds away.
+// So the page reads the file once, notes where each moment is, and plays each section as its own small piece.
+const BR=[[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]],SR=[44100,48000,32000],EV=4;
+async function scan(f,prog){
+ const N=1<<22;let s=0,u=new Uint8Array(await f.slice(0,N).arrayBuffer());
+ const need=async p=>{if(p<s||p+4>s+u.length){s=p;u=new Uint8Array(await f.slice(p,p+N).arrayBuffer());prog&&prog(p/f.size)}return u.length>=4};
+ const head=p=>{const i=p-s;if(u[i]!==255||(u[i+1]&224)!==224)return 0;const v=u[i+1]>>3&3,l=u[i+1]>>1&3,b=u[i+2]>>4,r=u[i+2]>>2&3;if(v===1||l!==1||!b||b===15||r===3)return 0;
+  const sr=SR[r]/(v===3?1:v===2?2:4);return{sr,n:v===3?1152:576,l:Math.floor((v===3?144:72)*BR[v===3?0:1][b]*1000/sr)+(u[i+2]>>1&1),v}};
+ let p=0;if(u[0]===73&&u[1]===68&&u[2]===51)p=10+(u[6]<<21|u[7]<<14|u[8]<<7|u[9])+(u[5]&16?10:0);
+ else if(u[4]===102&&u[5]===116&&u[6]===121&&u[7]===112)return null;
+ let h0=null,cap=1<<16,o=new Uint32Array(cap),n=0,lost=0,q=p;
+ while(p+4<=f.size){
+  if(!await need(p))break;const h=head(p);
+  if(!h||h0&&(h.sr!==h0.sr||h.v!==h0.v)){p++;if(++lost>(h0?1<<20:1<<17))break;continue}
+  if(!h0){const nx=p+h.l;if(nx+4<=f.size){const z=p;await need(nx);const h2=head(nx);await need(z);if(!h2||h2.sr!==h.sr){p++;lost++;continue}}
+   h0=h;const i=p-s,t=String.fromCharCode(...u.slice(i,i+200));if(/Xing|Info|VBRI/.test(t)){p+=h.l;continue}}
+  lost=0;if(n%EV===0){const k=n/EV;if(k===cap){const w=new Uint32Array(cap*=2);w.set(o);o=w}o[k]=p}
+  n++;p+=h.l;q=p;
+ }
+ if(!h0||n<50)return null;
+ return{size:f.size,k:EV*h0.n/h0.sr,o:o.slice(0,Math.ceil(n/EV)),dur:n*h0.n/h0.sr,end:q};
+}
+const at=(t,up,x=I)=>{const k=Math.max(0,(up?Math.ceil:Math.floor)(t/x.k));return k<x.o.length?{t:k*x.k,o:x.o[k]}:{t:x.dur,o:x.end}};
+async function index(id,f,tell){
+ let x=await run('readonly',s=>s.get('i:'+id)).catch(()=>null);
+ if(x&&x.size===f.size)return x.o?x:null;
+ x=await scan(f,tell);await run('readwrite',s=>s.put(x||{size:f.size},'i:'+id)).catch(()=>{});return x;
+}
+const drop=()=>{if(url)URL.revokeObjectURL(url);url=null};
+let busyLoad=null;
+// A video shows its picture, except at night, when only its sound plays.
+const elFor=id=>by[id].v&&!N?VD:AU;
+let gone=null; // the last error, in the browser's own words
+async function prep(id,tellP){
+ if(pack[id])return pack[id];const f=await fileOf(id);if(!f){const e=Error('file missing');e.missing=true;throw e}
+ const x=await index(id,f,tellP);if(!x)for(const k in pack)if(!pack[k].x&&k!==loaded)delete pack[k];
+ return pack[id]={f:x||!f.saved?f:await asBlob(f,0,f.size,f.type),x};
+}
+function use(id,el){
+ const {f,x}=pack[id];if(au!==el){au.pause();au.removeAttribute('src');au.load();au=el}
+ F=f;I=x;loaded=id;cued=null;base=0;drop();if(!I){url=URL.createObjectURL(f);au.src=url;au.load()}
+}
+function load(id){
+ const el=elFor(id);
+ if(loaded===id&&au===el)return Promise.resolve(true);
+ if(busyLoad&&busyLoad.id===id&&busyLoad.el===el)return busyLoad.p;
+ const p=prep(id,q=>{if(P&&P.b===id)$('ds').textContent='Getting this book ready, once only: '+Math.round(q*100)+'%'}).then(()=>{
+  if(busyLoad&&busyLoad.p!==p)return false;use(id,el);return true}).catch(e=>{
+  forget(id);gone=e;if(e&&e.missing)lost(id);return false}).finally(()=>{if(busyLoad&&busyLoad.p===p)busyLoad=null});
+ busyLoad={id,p,el};return p;
+}
+// ---- parts held in memory, so a pause, a locked screen or a lost connection cannot stop them ----
+const bk=i=>i.b+'|'+i.f+'-'+(i.e||0),MAXB=60*1048576;
+let big=null; // a part too long to hold as bytes, put together from the saved pieces
+async function hold(i,must){
+ try{
+  if(!must&&by[i.b].v)return;const {f,x}=await prep(i.b);if(!x||bufs.has(bk(i)))return;const o=at(i.f,false,x).o,z=at(i.e||x.dur,true,x).o;if(z-o>MAXB/2){if(must&&!(big&&big.k===bk(i)))big={k:bk(i),o,z,blob:await asBlob(f,o,z,'audio/mpeg')};return}
+  const b=new Uint8Array(await f.slice(o,z).arrayBuffer());if(b.length!==z-o)throw Error('file too short');bufs.set(bk(i),{b,o});
+  let n=0;for(const v of bufs.values())n+=v.b.length;const keepK=new Set([P,...ahead()].filter(Boolean).map(bk));
+  for(const [k,v] of [...bufs])if(n>MAXB||bufs.size>8)if(!keepK.has(k)){bufs.delete(k);n-=v.b.length}
+ }catch(e){if(must)throw e}
+}
+function ahead(){
+ const i=P;if(!i||i.over)return[];let L,k;
+ if(i.fav){L=(i.q?Q:favList()).filter(f=>has[f.b]);k=L.findIndex(f=>f.id===i.id);if(N)L=L.concat(L)}
+ else{const o=bs(i.b);L=listOf(i.b).filter(s=>s.x===i.x||!o.done[s.x]&&!s.w===!i.w);k=L.findIndex(s=>s.x===i.x)}
+ return L.slice(k+1,k+4);
+}
+let holding=null;
+async function holdAll(){const t=holding={};for(const i of [P,...ahead()]){if(holding!==t||!i||!has[i.b])return;await hold(i)}}
+// Puts the player exactly at time t (seconds in the whole recording) of the current section.
+let seen=null,turn=0;
+function place(t){
+ if(!P||loaded!==P.b)return;const e=endOf(P);t=Math.min(Math.max(t,P.f),Math.max(P.f,e-1));cued=key(P);last=null;seen=t;still=0;
+ if(I){
+  const a=at(t),z=at(e,true),h=bufs.get(bk(P)),L=big&&big.k===bk(P)?big:null;
+  if(!h&&!L&&F.saved){ // not in memory yet: read it, then come back here
+   const i=P,n=++turn;cued=null;au.pause();drop();
+   hold(i,true).then(()=>{if(P===i&&n===turn&&loaded===i.b){place(t);prog()}}).catch(e=>{if(P!==i||n!==turn)return;gone=e;if(e&&e.missing)lost(i.b);else if(want)recover(e)});return}
+  turn++;drop();
+  url=URL.createObjectURL(h?new Blob([h.b.subarray(a.o-h.o,z.o-h.o)],{type:'audio/mpeg'}):L?L.blob.slice(a.o-L.o,z.o-L.o,'audio/mpeg'):F.slice(a.o,z.o,'audio/mpeg'));base=a.t;au.src=url}
+ else if(au.readyState<1){au.addEventListener('loadedmetadata',()=>{if(cued)au.currentTime=t},{once:true})}
+ else au.currentTime=t;
+ au.defaultPlaybackRate=au.playbackRate=st.rate;if(want){go();holdAll()}
+}
+const tell=t=>{$('dm').textContent=t||'';$('dm').hidden=!t;$('dr').hidden=true};
+const go=()=>{const u=url,p=au.play();if(p)p.catch(e=>{
+ if(e&&e.name==='AbortError'||u!==url||!want)return;
+ if(e&&e.name==='NotAllowedError'){want=false;tell('Tap Play once more to go on.');dock();night();return}
+ recover(e)})};
+// When the sound does not start or stops moving: try again from the same place, first from memory, then from the saved file.
+let tries=0,trying=false,still=0,wd=-2;
+async function recover(why){
+ if(trying||!P||P.over||!has[P.b])return;if(why)gone=why;
+ if(tries>=3){fail();return}
+ trying=true;tries++;const i=P,t=seen!==null&&seen>=i.f&&seen<endOf(i)?seen:i.f;tell('The sound stopped. Starting it again.');
+ try{
+  if(tries>1||!pack[i.b]||!bufs.has(bk(i))){delete mem[i.b];delete pack[i.b];big=null;lose();if(tries>1)await wait(500)}
+  loaded=null;drop();const ok=await load(i.b);if(P!==i||!want)return;
+  if(ok)place(t);else if(has[i.b]){trying=false;setTimeout(()=>{if(P===i&&want)recover()},700)}else{want=false;draw()}
+ }finally{trying=false}
+}
+function fail(){
+ const i=P,m=(gone&&(gone.message||gone.name)||'no sound').toString().slice(0,90);if(!i.fav&&seen!==null)bs(i.b).pos=seen;keep();
+ want=false;tries=0;loaded=null;drop();if(N)endNight();
+ tell('This part could not start. Your files are still saved. Tap Restart, then Play. (Message: '+m+')');$('dr').hidden=false;dock();
+}
+setInterval(()=>{
+ if(!want||trying||busyLoad||!P||P.over||!has[P.b]){still=0;return}
+ const t=live()?au.currentTime:-1;if(t!==wd){wd=t;still=0;return}
+ if(++still>=3){still=0;recover(au.error||Error(live()?'sound not moving':'not ready'))}
+},2000);
+let last=null,rep={n:0,c:1},Q=[],N=null;
+function setItem(i,play,fresh){
+ if(!i||!P||key(i)!==key(P)){rep={n:0,c:1};tries=0}
+ P=i;want=!!play;cued=null;saved=0;seen=null;if(!i)return;if(play)tell('');
+ if(!i.fav){const o=bs(i.b);if(o.sel!==i.x||fresh){o.sel=i.x;o.pos=0;if(play)touch(i.b)}}
+ if(!has[i.b])return;
+ const go=()=>{const p=i.fav||fresh?0:bs(i.b).pos;place(p>i.f&&p<endOf(i)-2?p:i.f)},el=elFor(i.b);
+ if(loaded===i.b&&au===el)go();
+ else if(pack[i.b]){use(i.b,el);go()}
+ else{au.pause();load(i.b).then(ok=>{if(P!==i)return;if(ok)go();else if(has[i.b]&&want){recover();return}else want=false;draw()})}
+}
+// nat: the part played to its end by itself. Repeat works only then, so Next always moves on.
+function finish(nat){
+ const i=P;if(!i||i.over)return;let n;
+ if(nat&&i.w&&by[i.b].d){const d=st.daily[i.b]||{n:0,last:''};if(d.last!==today()){st.daily[i.b]={n:d.n+1,last:today()};keep()}}
+ if(!i.fav&&has[i.b])heard(bs(i.b),i,nat?1e9:0);
+ if(N&&N.left<=0){endNight();return}
+ if(nat&&rep.n&&!N){if(rep.n<0||rep.c<rep.n){rep.c++;place(i.f);prog();return}}
+ rep={n:0,c:1};
+ if(i.fav){
+  const L=(i.q?Q:favList()).filter(f=>has[f.b]),k=L.findIndex(f=>f.id===i.id);n=L[k+1]||(N?L[0]:null);
+  if(!n){want=false;au.pause()}else setItem(n,want,true)}
+ else{const o=bs(i.b);o.done[i.x]=1;o.pos=0;const L=listOf(i.b),k=L.findIndex(s=>s.x===i.x);if(nat&&extra(i))for(const s of by[i.b].L)if(!s.w&&s.f>=i.f-1&&endOf(s)<=endOf(i)+1){o.done[s.x]=1;heard(o,s,1e9)}
+  n=L.slice(k+1).find(s=>!o.done[s.x]&&!s.w===!i.w)||null;o.sel=n?n.x:null;touch(i.b);if(n)setItem(n,want,true);else{want=false;au.pause();P=nextIn(i.b);if(P)setItem(P,false);else P={...i,over:true}}}
+ draw();
+}
+const live=()=>P&&!P.over&&loaded===P.b&&cued===key(P);
+// Seconds heard of each part, never more than its length.
+const heard=(o,s,d)=>{const h=o.h||(o.h={}),l=endOf(s)-s.f;h[s.x]=Math.min(l,Math.round(((h[s.x]||0)+d)*10)/10)};
+const heardOf=(id,s)=>{const o=bs(id),h=o.h&&o.h[s.x];return o.done[s.x]?(h===undefined?endOf(s)-s.f:h):h||0};
+let hAt=0;
+function count(){
+ const t=now(),d=last===null?0:t-last;last=t;if(!want||d<=0||d>30)return;
+ if(!by[P.b].mine){const s=by[P.b].L.find(s=>s.x===P.x)||by[P.b].L.find(s=>t>=s.f&&t<=endOf(s));if(s){heard(bs(P.b),s,d);if(extra(s)){const q=by[P.b].L.find(q=>!q.w&&t>=q.f&&t<=endOf(q));if(q)heard(bs(P.b),q,d)}if(P.fav&&Math.abs(t-hAt)>5){hAt=t;touch(P.b)}time()}}
+ if(N){N.left-=d/(au.playbackRate||1);
+  if(N.left<=FADE&&N.vol)au.volume=Math.max(.02,Math.min(1,N.left/FADE));
+  if(N.left<=(N.vol?0:-240))endNight();else night()}
+}
+for(const el of [AU,VD]){
+ const on=(n,f)=>el.addEventListener(n,()=>{if(el===au)f()});
+ on('loadedmetadata',prog);
+ on('timeupdate',()=>{
+  if(!live()||au.seeking)return;if(want&&seen!==null&&now()>seen+.05){still=0;if(now()-base>1.5&&tries){tries=0;tell('')}}
+  if(want||!au.paused)seen=now();count();if(!live())return;
+  if(!I&&P.e&&au.currentTime>=P.e){finish(true);return}
+  prog();if(!P.fav&&want&&Math.abs(now()-saved)>5){saved=bs(P.b).pos=now();touch(P.b)}
+ });
+ on('ended',()=>{if(live()){count();if(live())finish(true)}});
+ on('play',()=>{if(P&&!want){want=true;dock()}});
+ on('pause',()=>{if(want&&!au.ended&&live()&&au.currentTime>0&&au.readyState>1){want=false;mark();dock()}});
+ on('error',()=>{if(!url||!loaded)return;const e=au.error;if(want)recover(Error('player '+(e?e.code+' '+(e.message||''):'')));else{cued=null;loaded=null;drop()}});
+}
+const mark=()=>{if(!live())return;if(!P.fav)bs(P.b).pos=seen!==null?Math.max(seen,P.f):now();if(!by[P.b].mine)touch(P.b)};
+// Play after a pause builds the sound again from memory, because phones often drop the old one while it waits.
+const toggle=()=>{if(!P)return;want=!want;if(want){tries=0;tell('');if(live()&&au===elFor(P.b)){if(I)place(seen!==null?seen:now());else{still=0;go()}}else setItem(P,true)}else{mark();au.pause()}dock();night()};
+const jump=t=>{if(!live())return;place(t);if(!P.fav){saved=bs(P.b).pos=Math.max(P.f,t);touch(P.b)}prog()};
+// Earphone button and lock screen. iPhone sends 2 quick presses as "next track" and 3 as "previous track", so here they mean back 15 and forward 15 seconds.
+// It drops buttons that were set before the sound became the one playing, so they are set again each time sound starts.
+const step=d=>()=>{if(P&&live())jump(Math.min(now()+d,Math.max(P.f,endOf(P)-1)))};
+const keys=()=>{if('mediaSession' in navigator)for(const [n,f] of [['play',()=>{if(!want)toggle()}],['pause',()=>{if(want)toggle()}],['nexttrack',step(-15)],['previoustrack',step(15)],['seekbackward',step(-15)],['seekforward',step(15)]])try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};
+keys();for(const el of [AU,VD])el.addEventListener('playing',keys);
+
+// ---- adding files ----
+// ---- night, morning and the person's own files ----
+const FADE=90,part=k=>{const [b,x]=k.split(':'),s=by[b]&&by[b].L.find(s=>s.x===+x);return s||null};
+const NL=['dynamic:27943','awakened:3034','awareness:1788','feeling:1768','feeling:1332','feeling:1115','feeling:1209','feeling:2007','awakened:2402','subconscious:8761','subconscious:8573','outworld:888','subconscious:16632'];
+const ML=['subconscious:18378','gameoflife:2955','gameoflife:3020','invisible:1112','invisible:6218','dynamic:12698','dynamic:6623','paradigm:1962','habitforce:839','nightingale:196','itworks:573'];
+const qi=(s,q)=>({...s,fav:true,q,id:q+s.b+s.x});
+let mine=[],ready=false; // mine: {id,t,v,len,size,m,n,tmp}
+const lenM=n=>n<=0?'0 min':n<60?'under 1 min':n<3570?Math.round(n/60)+' min':Math.floor(Math.round(n/60)/60)+' h'+(Math.round(n/60)%60?' '+Math.round(n/60)%60+' min':'');
+const myItem=(r,q)=>({b:r.id,x:0,f:0,e:0,k:'',t:r.t,p:'',mine:true,fav:true,q,id:q+r.id});
+const myList=()=>mine.map(r=>myItem(r,'o'));
+const nightAll=()=>NL.map(part).map(s=>qi(s,'n')).concat(mine.filter(r=>r.n).map(r=>myItem(r,'n')));
+const nightList=()=>nightAll().filter(i=>has[i.b]&&!st.night.off[i.b+':'+i.x]);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1540483477);return(h^h>>>15)>>>0};
+const dur=i=>endOf(i)-i.f;
+// A new mix each day: 1 morning part first, then the best parts not used for the longest time, each from another book.
+function mix(again){
+ const m=st.morn,d=today(),ok=k=>{const s=part(k);return s&&has[s.b]},tot=()=>m.keys.reduce((n,k)=>n+dur(part(k)),0),n=B.filter(b=>has[b.id]).length;
+ if(!ready)return;
+ if(!again&&m.day===d&&m.keys.length&&m.keys.every(ok)&&(tot()>=480||m.n===n))return;
+ m.salt=m.day===d?m.salt+1:0;const tag=d+'#'+String(m.salt).padStart(3,'0'),rank=L=>L.filter(ok).sort((a,c)=>(m.last[a]||'').localeCompare(m.last[c]||'')||hash(tag+a)-hash(tag+c));
+ const pool=rank(B.flatMap(b=>b.L).filter(s=>s.s&&!/^(Summary|Checklist)/.test(s.k)&&dur(s)<=200).map(s=>s.b+':'+s.x).filter(k=>!NL.includes(k)&&!ML.includes(k)));
+ const out=rank(ML).slice(0,1),used=new Set(out.map(k=>part(k).b));let t=out.reduce((n,k)=>n+dur(part(k)),0);
+ for(const pass of [0,1])for(const k of pool.concat(pass?rank(ML):[])){if(t>=540)break;const s=part(k);if(out.includes(k)||!pass&&used.has(s.b)||t+dur(s)>660)continue;out.push(k);used.add(s.b);t+=dur(s)}
+ m.day=d;m.keys=out;m.n=n;for(const k of out)m.last[k]=tag;keep();
+}
+const mornList=()=>{mix();return mine.filter(r=>r.m).map(r=>myItem(r,'m')).concat(st.morn.keys.map(part).filter(s=>s&&has[s.b]).map(s=>qi(s,'m')))};
+const dailyList=()=>B.filter(b=>b.d).map(b=>({...qi(b.L[0],'d'),t:b.t}));
+const dayText=id=>{const d=st.daily[id];return d&&d.n?(d.last===today()?', heard today':', not heard today yet')+', '+d.n+(d.n>1?' days':' day')+' so far':', not heard today yet'};
+const LIST={fav:favList,night:nightList,morning:mornList,mine:myList,na:nightAll};
+function playQ(i,list){Q=list;setItem(i,true,true);draw()}
+function startNight(){
+ const L=nightList();if(!L.length)return;
+ AU.volume=.5;const vol=Math.abs(AU.volume-.5)<.01;AU.volume=1;
+ N={left:st.night.min*60,vol};Q=L;setItem(L[0],true,true);draw();
+ $('nt').hidden=false;$('nt').className='';for(const e of document.querySelectorAll('.page'))e.inert=true;night();$('np').focus({preventScroll:true});
+ try{const p=$('nt').requestFullscreen&&$('nt').requestFullscreen({navigationUI:'hide'});if(p)p.catch(()=>{})}catch(e){}
+}
+function night(){
+ if(!N)return;$('n1').textContent=P?P.t:'';$('n2').textContent=(N.left>0?lenM(N.left)+' left':'Stopping after this part')+(want?'':', paused');$('np').textContent=want?'Pause':'Play';
+}
+function endNight(){want=false;au.pause();N=null;AU.volume=1;$('n1').textContent='Good night';$('n2').textContent='';$('nt').className='end';dock()}
+function closeNight(){if(N)endNight();$('nt').hidden=true;for(const e of document.querySelectorAll('.page'))e.inert=false;try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}P=null;settle();draw()}
+
+const reg=r=>{by[r.id]={id:r.id,t:r.t,s:r.v?'My video':'My audio',c:'#8ecfc0',len:r.len,L:[],mine:true,v:r.v};has[r.id]=true};
+const saveMine=()=>run('readwrite',s=>s.put(mine.filter(r=>!r.tmp).map(({tmp,...r})=>r),'mine'));
+const probe=f=>new Promise(ok=>{
+ const v=document.createElement('video'),u=URL.createObjectURL(f);let done=false;
+ const end=()=>{if(done)return;done=true;const o={d:Number.isFinite(v.duration)?v.duration:0,v:v.videoWidth>0,ok:v.readyState>0};URL.revokeObjectURL(u);v.removeAttribute('src');ok(o)};
+ v.preload='metadata';v.muted=true;v.playsInline=true;v.onerror=end;v.onloadedmetadata=()=>{if(Number.isFinite(v.duration))end();else{v.ondurationchange=()=>{if(Number.isFinite(v.duration))end()};v.currentTime=1e7;setTimeout(end,5000)}};setTimeout(end,20000);v.src=u;v.load()});
+async function addMine(files){
+ const out=[];
+ for(const f of files){
+  say(out.concat('Saving '+f.name+'. Keep this page open.').join('\n'));
+  if(mine.some(r=>r.name===f.name&&r.size===f.size)){out.push(f.name+': is already here.');continue}
+  let x=null;try{x=await scan(f)}catch(e){}
+  const p=x?{d:x.dur,ok:true}:await probe(f);
+  if(!p.ok){out.push(f.name+': this device cannot open it. Choose an audio or video file.');continue}
+  let id;do id='m:'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);while(by[id]);
+  const r={id,t:f.name.replace(/\.[a-z0-9]{2,4}$/i,'').replace(/_+/g,' ').trim()||f.name,name:f.name,v:!!p.v,len:p.d,size:f.size};
+  forget(id);mem[id]=f;
+  try{
+   if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
+   const g=await save(id,f,q=>say(out.concat('Saving '+f.name+': '+Math.round(q*100)+'%. Keep this page open.').join('\n')));await run('readwrite',s=>s.put(x||{size:f.size},'i:'+id));forget(id);mem[id]=g;mine.push(r);reg(r);await saveMine();
+   out.push(r.t+': saved.');
+  }catch(e){r.tmp=1;if(!mine.includes(r))mine.push(r);reg(r);wipe(id).catch(()=>{});out.push(r.t+': ready to play now, but this device had no room to keep it. You will need to choose it again next time.')}
+ }
+ say(out.join('\n'));$('file').value='';if(!want){P=null;settle()}draw();
+}
+
+const say=t=>{note=t;$('msg').textContent=t};
+const lenOf=f=>new Promise(r=>{const a=document.createElement('audio'),u=URL.createObjectURL(f),d=v=>{URL.revokeObjectURL(u);a.removeAttribute('src');r(v)};a.preload='metadata';a.onloadedmetadata=()=>d(a.duration);a.onerror=()=>d(0);setTimeout(()=>d(0),20000);a.src=u});
+async function add(files){
+ const out=[],view=st.view;let first=null;
+ for(const f of files){
+  say(out.concat('Saving '+f.name+'. Keep this page open.').join('\n'));
+  let x=null;try{x=await scan(f,q=>say(out.concat('Reading '+f.name+': '+Math.round(q*100)+'%. Keep this page open.').join('\n')))}catch(e){}
+  const d=x?x.dur:await lenOf(f);
+  if(!d){out.push(f.name+': could not be opened. Choose an audio or video file.');continue}
+  let b=B.filter(b=>Math.abs(b.len-d)<=90).sort((a,c)=>Math.abs(a.len-d)-Math.abs(c.len-d))[0],off=false;
+  if(!b&&files.length===1&&by[view]&&!has[view]){b=by[view];off=true}
+  if(!b){out.push(f.name+': its length ('+hms(d)+') does not match any book here. To keep your own audio or video, open My audios at the top.');continue}
+  forget(b.id);mem[b.id]=f;has[b.id]=true;tell('');if(loaded===b.id){want=false;au.pause();loaded=null;drop()}first=first||b.id;
+  try{
+   if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
+   const g=await save(b.id,f,q=>say(out.concat('Saving '+f.name+': '+Math.round(q*100)+'%. Keep this page open.').join('\n')));await run('readwrite',s=>s.put(x||{size:f.size},'i:'+b.id));forget(b.id);mem[b.id]=g;
+   out.push(b.t+': saved'+(SHORT?' until you close '+SHORT+'. An iPhone does not keep files longer for a page inside Claude.':'. You will not need to choose it again here.'));
+  }catch(e){out.push(b.t+': ready to play now, but this device had no room to keep it. You will need to choose it again next time.')}
+  if(off)out.push('This file is '+hms(d)+' long and the video is '+hms(b.len)+', so sections may start at the wrong place.');
+ }
+ say(out.join('\n'));$('file').value='';
+ if(first&&by[view]&&!has[view])st.view=st.book=first;
+ if(!want){P=null;settle()}draw();
+}
+
+// ---- drawing ----
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const yt=i=>'https://youtu.be/'+by[i.b].yt+'?t='+Math.floor(i.f);
+const total=l=>{l=l.filter(s=>!extra(s));const w=l.find(s=>s.w);return w?endOf(w)-w.f:l.reduce((n,s)=>n+endOf(s)-s.f,0)};
+const heardAll=(id,l)=>{l=l.filter(s=>!extra(s));const w=l.find(s=>s.w),p=l.reduce((n,s)=>n+(s.w?0:heardOf(id,s)),0);return w?Math.min(total(l),Math.max(heardOf(id,w),p)):p};
+const mins=l=>Math.round(total(l)/60);
+const favKey=(b,x)=>'s'+b+x;
+const isFav=(b,x)=>{const f=st.favs[favKey(b,x)];return !!f&&!f.del};
+const same=i=>P&&!P.over&&key(P)===key(i);
+function settle(){if(SP[st.view]){Q=st.view===NIGHT?[]:LIST[st.view]();P=Q[0]||null}else P=nextIn(st.view);if(P)setItem(P,false)}
+function shelf(){
+ for(const t of document.querySelectorAll('#top button')){const v=t.dataset.v;if((SP[v]?v:'')===(SP[st.view]?st.view:''))t.setAttribute('aria-current','true');else t.removeAttribute('aria-current');if(!SP[v])t.dataset.v=st.book}
+ $('row').innerHTML=B.map(b=>{const o=bs(b.id),l=b.L.filter(s=>!extra(s)),n=l.filter(s=>o.done[s.x]).length;return`<button data-v="${b.id}" style="--b:${b.c}"${st.view===b.id?' aria-current="true"':''} aria-label="${B.indexOf(b)+1}. ${esc(b.t)}${has[b.id]?', audio saved':''}"><u>${B.indexOf(b)+1}</u>${esc(b.s)}${has[b.id]?'<b class="a"></b>':''}<i style="width:${n/l.length*100}%"></i></button>`}).join('');
+}
+const tickN=i=>{const k=i.b+':'+i.x,on=!st.night.off[k];return`<button class="tick" data-nt="${k}" aria-pressed="${on}" aria-label="Play at night: ${esc(i.t)}">✓</button>`};
+let editing=null,sure=null;
+function myRow(i){
+ const r=mine.find(r=>r.id===i.b),q=i.q==='o',sub=(r.v?'My video':'My audio')+(r.len?', '+hms(r.len):'')+(r.tmp?', not kept on this device':'');
+ return`<li class="${i.q==='n'?(st.night.off[r.id+':0']?'off ':'inn '):''}${same(i)?'cur':''} my">${i.q==='n'?tickN(i):`<i class="dot" style="--b:#8ecfc0"></i>`}<button class="go" data-go="${i.id}"><b>${esc(r.t)}</b><span>${sub}</span></button>${q?`<div class="chips"><button data-mm="${r.id}" aria-pressed="${!!r.m}">Morning</button><button data-mn="${r.id}" aria-pressed="${!!r.n}">Night</button><button data-ed="${r.id}" aria-expanded="${editing===r.id}">Edit</button></div>${editing===r.id?`<input data-nm="${r.id}" id="nm" aria-label="Name" maxlength="80" value="${esc(r.t)}"><div class="chips"><button data-ed="${r.id}">Done</button><button data-del="${r.id}">${sure===r.id?'Tap again to remove':'Remove'}</button></div>`:''}`:''}</li>`;
+}
+// Time heard of the time in the list on show.
+function time(){
+ if(SP[st.view])return;const L=listOf(st.view),h=heardAll(st.view,L),t=total(L);
+ $('tm').textContent='Listened '+lenM(h>=t-1?t:h)+' of '+lenM(t);
+}
+function row(i){
+ const d=!i.fav&&bs(i.b).done[i.x],e=i.e?hms(i.e):'end';
+ const t=i.m?'Moment from '+hms(i.f):i.t,fk=i.fav&&!i.q?i.id:favKey(i.b,i.x),on=i.fav&&!i.q||isFav(i.b,i.x);
+ const sub=i.q?(i.q==='d'?by[i.b].by.split(',')[0]:by[i.b].s)+', '+hms(dur(i))+(i.q==='d'?dayText(i.b):''):i.fav?by[i.b].s+', '+hms(i.f)+(i.m?', in: '+i.t:''):`${hms(i.f)} to ${e}, ${i.k.toLowerCase()}`;
+ if(i.mine)return myRow(i);
+ return`<li class="${d?'done ':''}${i.q==='n'?(st.night.off[i.b+':'+i.x]?'off ':'inn '):''}${same(i)?'cur':''}">${i.q==='n'?tickN(i):i.fav?`<i class="dot" style="--b:${by[i.b].c}"></i>`:`<button class="tick" data-tick="${i.x}" aria-pressed="${!!d}" aria-label="Done: ${esc(t)}">✓</button>`}<button class="go" data-go="${i.fav?i.id:i.x}"><b>${esc(t)}</b><span>${esc(sub)}</span></button><button class="star" data-star="${fk}" data-b="${i.b}" data-x="${i.x}" aria-pressed="${on}" aria-label="Favourite: ${esc(t)}">${on?'★':'☆'}</button>${i.fav&&!i.q?`<input data-note="${i.id}" id="nt-${i.id}" aria-label="Your note" placeholder="Add a note" maxlength="300" value="${esc(i.note)}">`:''}</li>`;
+}
+const HEAD={fav:['Favourites','From every book, in one list','#ffe08a'],night:['Night','A dark screen that stops by itself','#171c33'],morning:['Morning 10 minutes','','#ff9e7a'],mine:['My audios','Your own audio and video files','#8ecfc0']};
+function draw(){
+ const V=st.view,sp=SP[V],F=V===FAV,b=by[V],R=document.documentElement.style;shelf();
+ R.setProperty('--c',sp?HEAD[V][2]:b.c);R.setProperty('--hc',V===NIGHT?'#f3efff':'#1f1613');R.colorScheme=V===NIGHT?'dark':'';
+ $('h').textContent=sp?HEAD[V][0]:b.t;$('shelf').hidden=$('order').hidden=$('tape').hidden=$('tm').hidden=$('bar').hidden=!!sp;$('own').hidden=V===NIGHT||V===MORN;
+ $('by').textContent=V===MORN?new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long'})+', a new mix every day':sp?HEAD[V][1]:b.by+'. Book '+(B.indexOf(b)+1)+' of '+B.length;
+ $('seq').innerHTML=STEPS.map(([h,L])=>`<h3>${esc(h)}</h3>`+L.map(id=>{const x=by[id],hd=heardAll(id,x.L);return`<button data-v="${id}"${V===id?' aria-current="true"':''}><i class="dot" style="--b:${x.c}"></i><span><b>${B.indexOf(x)+1}. ${esc(x.t)}</b><small>${hd?'Listened '+lenM(hd)+' of ':''}${lenM(total(x.L))}${has[id]?', audio saved':''}</small></span></button>`}).join('')).join('');
+ const ol=L=>`<ol>${L.map(row).join('')}</ol>`,noAudio='<p class="empty">Add the audio of at least 1 book first. Tap Books, open a book and choose its file.</p>';
+ if(F){
+  const L=favList();$('w').textContent='';
+  $('list').innerHTML=L.length?`<div class="bar"><button id="pf">Play all my favourites</button></div><h2>${L.length} saved</h2>${ol(L)}`:`<p class="empty">Nothing here yet. Tap the star beside a section, or tap Save moment while a book is playing.</p>`;
+  $('n').textContent='A saved moment starts 10 seconds before you tapped. Play all moves only through books whose audio is saved here.';
+ }else if(V===NIGHT){
+  const L=nightAll().filter(i=>has[i.b]),on=nightList(),miss=[...new Set(NL.map(k=>part(k).b))].filter(id=>!has[id]);
+  $('w').textContent='Plays only bedtime parts. In the last 1½ minutes the sound goes down slowly, then it stops.';
+  $('list').innerHTML=L.length?`<h2>Stop after</h2><div class="bar tight" role="group" aria-label="Stop after">${[15,30,45,60].map(m=>`<button data-min="${m}" aria-pressed="${st.night.min===m}">${m} min</button>`).join('')}</div><div class="bar"><button id="gn" class="big"${on.length?'':' disabled'}>Start night mode</button></div><h2>What plays: ${lenM(on.reduce((n,i)=>n+dur(i),0))}, then again from the top</h2>${ol(L)}`:'<p class="empty">Add the audio of a book with bedtime parts first. Feeling Is the Secret has the most.</p>';
+  $('n').textContent=(L.length?'Untick a part to leave it out. ':'')+'To hear your own affirmations here, open My audios and tap Night beside each one.'+(miss.length?' More bedtime parts are ready in: '+miss.map(id=>by[id].s).join(', ')+'. Add their audio to use them.':'');
+ }else if(V===MORN){
+  const L=mornList(),D=dailyList();$('w').textContent=L.length?'The mix: '+L.length+' parts, '+lenM(L.reduce((n,i)=>n+dur(i),0)):'';
+  $('list').innerHTML=(ready?'<h2>Every day</h2>'+D.map(i=>has[i.b]?ol([i]):`<p>${esc(i.t)}, ${lenM(dur(i))}. Add its audio once, then play it here every day.</p><button data-v="${i.b}">Open ${esc(i.t)}</button>`).join('')+'<h2>Today\'s mix</h2>':'')+(L.length?`<div class="bar"><button id="gm" class="big">Play this morning</button></div><div class="sp"></div>${ol(L)}<div class="bar"><button id="mx">Give me another mix</button></div>`:ready?noAudio:'');
+  $('n').textContent='The mix uses only books whose audio is saved here, so it gets better as you add more. To start with your own affirmation, open My audios and tap Morning beside it.';
+ }else if(V===MINE){
+  const L=myList();$('w').textContent=L.length?L.length+(L.length>1?' files, ':' file, ')+lenM(mine.reduce((n,r)=>n+r.len,0)):'';
+  $('list').innerHTML=L.length?`<div class="bar"><button id="gp">Play all</button></div><div class="sp"></div>${ol(L)}`:`<p class="empty">Nothing here yet. Choose your affirmation audios or videos above. You can add more any time.</p>`;
+  $('n').textContent='Tap Morning or Night to add a file to that list too. Files stay on this device only, so add them once on your phone and once on your computer. Keep your original files as well.';
+ }else{
+  const o=bs(b.id),L=listOf(b.id),A=b.L.filter(s=>!extra(s)),H=A.filter(s=>s.s);
+  $('w').textContent=b.w;time();
+  $('tape').innerHTML=L.filter(s=>!extra(s)).map(s=>`<i class="${o.done[s.x]?'d':''}" style="left:${s.f/b.len*100}%;width:${(endOf(s)-s.f)/b.len*100}%"></i>`).join('');
+  $('all').textContent='All '+A.length+', '+mins(A)+' min';$('short').textContent='Best '+H.length+', '+mins(H)+' min';
+  $('all').setAttribute('aria-pressed',!st.short);$('short').setAttribute('aria-pressed',st.short);
+  let h='',p=null;for(const s of L){if(s.p!==p){h+=(p===null?'':'</ol>')+`<h2>${esc(s.p)}</h2><ol>`;p=s.p}h+=row(s)}
+  $('list').innerHTML=h+'</ol>'+(Object.keys(o.done).length||Object.keys(o.h||{}).length?'<p><button id="reset">Clear my ticks and time for this book</button></p>':'');
+  $('n').textContent='The full recording is '+lenM(b.len)+'. '+(b.n||'')+(has[b.id]?'':' Add this book\'s audio file above, then tap any section to play it. Until then, the button below opens the section on YouTube, which will not stop by itself.');
+ }
+ const S=B.filter(b=>has[b.id]),ask=V===MINE||(F?!S.length:!has[V]),g=$('mng');
+ $('fl').textContent=V===MINE?'Add an audio or video':F?(S.length?S.length+' of '+B.length+' books have audio here':'Add my audio files'):ask?'Add the audio file':'Audio is saved on this device';
+ $('fp').textContent=V===MINE?'Choose one or many files together. They stay here until you remove them.':'Choose one or many files together. The page finds the right book by its length, and keeps the file on this device.';
+ g.className=ask?'ask':'';const k=V+ask;if(g.dataset.k!==k){g.dataset.k=k;g.open=ask}
+ $('rm').hidden=sp||ask;$('mt').textContent=sp||ask?'':b.t+(mem[b.id]?', '+Math.max(1,Math.round(mem[b.id].size/1048576))+' MB':'')+', is saved here'+(SHORT?' until you close '+SHORT:'')+'.';
+ dock();
+}
+function dock(){
+ const i=P,d=$('dock');d.hidden=!i;VD.hidden=!(i&&au===VD&&loaded===i.b);if(!i)return;
+ const b=by[i.b],ok=has[i.b];d.style.setProperty('--d',b.c);
+ $('dt').textContent=i.over?'You have heard all of these sections':i.m?'Moment from '+hms(i.f)+': '+i.t:i.t;
+ $('ds').textContent=ok?'':b.s+(i.over?'':', stop at '+(i.e?hms(i.e):'the end'));
+ $('k').innerHTML=i.over?'':ok?`<input type="range" id="sk" min="0" max="1000" step="1" aria-label="Move forward or backward in this section"><button id="back">−15s</button><button id="pp" class="m">${want?'Pause':'Play'}</button><button id="fwd">+15s</button><button id="next">Next</button>${i.mine?au===VD&&by[i.b].v?'<button id="fs">Full screen</button>':'':'<button id="mom">Save moment</button>'}<label class="sl"><small>Repeat</small><select id="rp">${REP.map(([v,t])=>`<option value="${v}"${v===rep.n?' selected':''}>${t}</option>`).join('')}</select></label><label class="sl"><small>Speed</small><select id="rate">${RATES.map(r=>`<option value="${r}"${r===st.rate?' selected':''}>${r}x</option>`).join('')}</select></label>`:`<a class="btn m" href="${yt(i)}" target="_blank" rel="noopener">Open on YouTube</a>${i.fav?'':'<button id="next">Done, next</button>'}`;
+ prog();
+ try{if(ok&&'mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:i.t,artist:b.t});}}catch(e){}
+}
+const REP=[[0,'Off'],[3,'3 times'],[5,'5 times'],[10,'10 times'],[21,'21 times'],[-1,'Non-stop']];
+let drag=false;
+function prog(){
+ if(!P||!has[P.b]||P.over)return;const sk=$('sk'),e=endOf(P),len=e-P.f,on=live();if(!sk||busyLoad&&!on)return;
+ if(!drag)sk.value=on?Math.min(1000,(now()-P.f)/len*1000):0;
+ const t=Math.max(0,sk.value/1000*len);sk.style.setProperty('--p',sk.value/10+'%');sk.setAttribute('aria-valuetext',hms(t)+' of '+hms(len));
+ const qn=P.q&&Q.length>1?Q.findIndex(q=>q.id===P.id)+1:0;
+ $('ds').textContent=by[P.b].s+', '+hms(t)+' of '+hms(len)+(rep.n?', repeat '+rep.c+(rep.n>0?' of '+rep.n:''):qn?', part '+qn+' of '+Q.length:'');
+}
+function star(id,b,x,m){const f=st.favs[id];if(f&&!f.del)st.favs[id]={...f,del:1,at:Date.now()};else st.favs[id]={b,x,m:m?1:0,note:f?.note||'',at:Date.now()};touch(FAV)}
+document.addEventListener('click',e=>{
+ const q=s=>e.target.closest(s),id=e.target.closest('button')?.id;let a;
+ if(a=q('[data-v]')){const sq=!!a.closest('#seq');st.view=a.dataset.v;if(by[st.view])st.book=st.view;editing=sure=null;if(note&&!/Saving|Reading/.test(note))say('');keep();if(!want)settle();const x=$('row').scrollLeft;draw();$('row').scrollLeft=x;const tp=!!a.closest('#top,#list'),c=document.querySelector(a.closest('#top')?'#top [aria-current]':'#row [aria-current]');if(tp){scrollTo(0,0);$('row').querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'})}if(sq){$('order').open=false;c.scrollIntoView({inline:'center',block:'nearest'});scrollTo(0,0)}c.focus({preventScroll:true})}
+ else if(a=q('[data-go]')){
+  const i=SP[st.view]?LIST[st.view===NIGHT?'na':st.view]().concat(st.view===MORN?dailyList():[]).find(f=>f.id===a.dataset.go):by[st.view].L.find(s=>s.x===+a.dataset.go);if(!i)return;
+  if(has[i.b]&&i.q)playQ(i,st.view===NIGHT||i.q==='d'?[i]:LIST[st.view]());
+  else if(has[i.b]){if(!i.fav){const o=bs(i.b);if(o.done[i.x]){if(!o.h||o.h[i.x]===undefined)heard(o,i,1e9);delete o.done[i.x]}}setItem(i,true,true);draw()}
+  else{if(!want)setItem(i,false);draw();say('Add the audio file for '+by[i.b].t+' first. Then tap the section again.');$('own').scrollIntoView({block:'center',behavior:'smooth'})}
+ }
+ else if(a=q('[data-star]')){star(a.dataset.star,a.dataset.b,+a.dataset.x,a.dataset.star[0]==='m');const k=a.dataset.star;draw();[...document.querySelectorAll('[data-star]')].find(s=>s.dataset.star===k)?.focus({preventScroll:true})}
+ else if(a=q('[data-tick]')){const o=bs(st.view),x=+a.dataset.tick;const s=by[st.view].L.find(s=>s.x===x);if(o.done[x]){delete o.done[x];if(o.h)delete o.h[x]}else{o.done[x]=1;heard(o,s,1e9)}touch(st.view);if(!want)settle();draw();document.querySelector(`[data-tick="${x}"]`)?.focus({preventScroll:true})}
+ else if(a=q('[data-nt]')){const k=a.dataset.nt;if(st.night.off[k])delete st.night.off[k];else st.night.off[k]=1;keep();draw();document.querySelector(`[data-nt="${k}"]`)?.focus({preventScroll:true})}
+ else if(a=q('[data-min]')){st.night.min=+a.dataset.min;keep();draw();document.querySelector(`[data-min="${st.night.min}"]`).focus({preventScroll:true})}
+ else if(a=q('[data-mm],[data-mn]')){const w=a.dataset.mm?'mm':'mn',r=mine.find(r=>r.id===a.dataset[w]),f=w==='mm'?'m':'n';r[f]=r[f]?0:1;saveMine().catch(()=>{});draw();document.querySelector(`[data-${w}="${r.id}"]`).focus({preventScroll:true})}
+ else if(a=q('[data-ed]')){editing=editing===a.dataset.ed?null:a.dataset.ed;sure=null;draw();document.querySelector(`[data-ed="${a.dataset.ed}"]`).focus({preventScroll:true})}
+ else if(a=q('[data-del]')){const v=a.dataset.del;if(sure!==v){sure=v;draw();document.querySelector('[data-del]').focus({preventScroll:true});return}
+  if(loaded===v){want=false;au.pause();loaded=null;drop();au.removeAttribute('src')}const nm=by[v].t;mine=mine.filter(r=>r.id!==v);if(P&&P.b===v){want=false;P=null}forget(v);delete has[v];editing=sure=null;
+  saveMine().then(()=>wipe(v)).then(()=>say(nm+': removed from this page.')).catch(()=>{});if(!want)settle();draw()}
+ else if(id==='bc'){const t=backup(),ok=()=>$('bm').textContent='Copied. Paste it in a message to yourself, or in the box on your other page.',no=()=>{$('bt').value=t;$('bt').select();$('bm').textContent='Copy the text in the box above.'};try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}
+ else if(id==='br'){try{restore($('bt').value);$('bt').value='';if(!want)settle();draw();$('bm').textContent='Done. '+favList().length+' favourites, and ticks in '+B.filter(b=>Object.keys(bs(b.id).done).length).length+' books are here now.'}catch(e){$('bm').textContent='This is not a full backup text. Copy it again and paste all of it.'}}
+ else if(id==='gn')startNight();
+ else if(id==='dr'){keep();try{location.reload()}catch(e){}}
+ else if(id==='np')toggle();
+ else if(id==='nn'){finish();night()}
+ else if(id==='nx')closeNight();
+ else if(id==='gm'||id==='gp'){const L=LIST[st.view]();if(L[0])playQ(L[0],L)}
+ else if(id==='mx'){if(P&&P.q==='m'){want=false;au.pause()}mix(true);if(!want)settle();draw();scrollTo(0,0)}
+ else if(id==='fs'){try{const f=VD.requestFullscreen||VD.webkitEnterFullscreen;const p=f&&f.call(VD);if(p)p.catch(()=>{})}catch(e){}}
+ else if(id==='pp')toggle();
+ else if(id==='next'){finish();$('next')?.focus({preventScroll:true})}
+ else if(id==='back')jump(now()-15);
+ else if(id==='fwd')jump(now()+15);
+ else if(id==='mom'){const x=Math.round(Math.max(P.f,(live()?now():P.f)-10));const k='m'+P.b+x;if(!st.favs[k]||st.favs[k].del)star(k,P.b,x,true);$('mom').textContent='Saved ★';setTimeout(()=>{if($('mom'))$('mom').textContent='Save moment'},1600);if(st.view===FAV)draw()}
+ else if(id==='all'||id==='short'){st.short=id==='short';keep();if(!want)settle();draw()}
+ else if(id==='reset'){st.books[st.view]={done:{},sel:null,pos:0,at:0,h:{}};touch(st.view);if(P?.b===st.view||!want){want=false;au.pause();settle()}draw()}
+ else if(id==='pf'){const f=favList().find(f=>has[f.b]);if(f)setItem(f,true);else say('Add the audio file of a favourite book first.');draw()}
+ else if(id==='rm'){const v=st.view;if(loaded===v){want=false;au.pause();loaded=null;drop();au.removeAttribute('src')}forget(v);has[v]=false;wipe(v).then(()=>say(by[v].t+': audio removed from this device.')).catch(()=>{});draw()}
+});
+document.addEventListener('input',e=>{const k=e.target.dataset?.note;if(k&&st.favs[k]){st.favs[k].note=e.target.value;st.favs[k].at=Date.now();touch(FAV)}});
+document.addEventListener('input',e=>{const v=e.target.dataset?.nm,r=v&&mine.find(r=>r.id===v);if(r){r.t=e.target.value.trim()||r.name;by[v].t=r.t;const g=e.target.closest('li').querySelector('.go b');if(g)g.textContent=r.t;clearTimeout(nmT);nmT=setTimeout(()=>saveMine().catch(()=>{}),400)}});
+let nmT=0;
+document.addEventListener('input',e=>{if(e.target.id==='sk'){drag=true;prog()}});
+document.addEventListener('change',e=>{if(e.target.id==='sk'){drag=false;if(live())jump(P.f+e.target.value/1000*(endOf(P)-P.f))}
+ if(e.target.id==='rp'){rep={n:+e.target.value,c:1};prog()}
+ if(e.target.id==='rate'){st.rate=+e.target.value;au.playbackRate=au.defaultPlaybackRate=st.rate;keep()}});
+$('file').onchange=e=>{const f=[...e.target.files];if(f.length)(st.view===MINE?addMine:add)(f)};
+
+// ---- ticks and favourites follow the person to their other devices ----
+let root=null,timer=0,busy=false;
+function push(){if(root&&!timer)timer=setTimeout(flush,4000)}
+async function flush(){
+ timer=0;if(busy||!root)return;busy=true;
+ for(const id of [...dirty]){dirty.delete(id);try{await root.doc(id).set(id===FAV?{at:st.favAt,json:JSON.stringify(st.favs)}:{at:bs(id).at,json:JSON.stringify(bs(id))})}catch(e){dirty.add(id);break}}
+ busy=false;
+}
+function mergeFavs(o){let ch=false;for(const [k,f] of Object.entries(o||{})){if(!f||!by[f.b]||!Number.isFinite(f.x)||!/^[ms][a-z]+\d+$/.test(k))continue;const m=st.favs[k];if(!m||(+f.at||0)>m.at){st.favs[k]={b:f.b,x:f.x,m:f.m?1:0,note:String(f.note||'').slice(0,300),at:+f.at||0,...(f.del?{del:1}:{})};ch=true}}return ch}
+// Takes in one book's saved state after checking it. add: join it with what is here, else the newer one wins.
+function takeBook(id,j,at,add){
+ const b=B.find(b=>b.id===id);if(!b||!j||typeof j.done!=='object'||!j.done)return false;const o=bs(id);if(!add&&at<=o.at)return false;
+ const n={done:add?{...o.done}:{},h:add?{...o.h}:{},sel:Number.isFinite(j.sel)?j.sel:null,pos:+j.pos||0,at:add?Date.now():at};
+ if(add&&at<=o.at){n.sel=o.sel;n.pos=o.pos}
+ for(const s of b.L){if(j.done[s.x])n.done[s.x]=1;const q=j.h&&+j.h[s.x];if(q>0)n.h[s.x]=Math.max(n.h[s.x]||0,Math.min(q,endOf(s)-s.f))}
+ st.books[id]=n;return true;
+}
+// ---- backup as a line of text, to keep or to move to another page ----
+const CODE='SHELF1:';
+const backup=()=>{const k={};for(const b of B){const o=st.books[b.id];if(o&&(Object.keys(o.done).length||Object.keys(o.h||{}).length||o.pos))k[b.id]=o}
+ let s='';for(const c of new TextEncoder().encode(JSON.stringify({books:k,favs:st.favs,short:st.short,rate:st.rate,night:st.night,daily:st.daily})))s+=String.fromCharCode(c);return CODE+btoa(s)};
+function restore(t){
+ const m=/SHELF1:([A-Za-z0-9+/=\s]+)/.exec(t);if(!m)throw 0;
+ const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/\s/g,'')),c=>c.charCodeAt(0))));let n=0;
+ for(const [id,o] of Object.entries(j.books||{}))if(takeBook(id,o,+o.at||0,true)){n++;touch(id)}
+ mergeFavs(j.favs);touch(FAV);if(RATES.includes(j.rate))st.rate=j.rate;st.short=!!j.short;
+ if(j.night&&[15,30,45,60].includes(j.night.min)&&j.night.off)st.night={min:j.night.min,off:Object.fromEntries(Object.keys(j.night.off).slice(0,99).map(k=>[k,1]))};
+ for(const b of B){const d=b.d&&j.daily&&j.daily[b.id];if(d&&+d.n>0&&/^\d{4}-\d\d-\d\d$/.test(d.last)&&+d.n>(st.daily[b.id]||{n:0}).n)st.daily[b.id]={n:Math.round(+d.n),last:d.last}}
+ keep();return n;
+}
+async function sync(){
+ try{
+  const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!user)return;
+  const uid=await user.id();if(!uid)return;const c=db.collection('data/users/'+uid);
+  const got=await c.get();if(got.metadata?.fromCache)return;let ch=false;const seen={};
+  for(const d of got.docs){const v=d.data();seen[d.id]=+v.at||0;let j;try{j=JSON.parse(v.json)}catch(e){continue}
+   if(d.id===FAV)ch=mergeFavs(j)||ch;
+   else ch=takeBook(d.id,j,+v.at||0)||ch}
+  for(const b of B)if(bs(b.id).at>(seen[b.id]||0))dirty.add(b.id);
+  if(st.favAt>(seen[FAV]||0))dirty.add(FAV);
+  root=c;keep();if(dirty.size)push();
+  if(ch&&!want&&!(document.activeElement&&(document.activeElement.dataset.note||document.activeElement.dataset.nm))){settle();draw()}
+ }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){mark();if(root)flush()}else if(st.view===MORN&&!want&&ready&&st.morn.day!==today()){settle();draw()}});
+new ResizeObserver(()=>{document.body.style.paddingBottom=($('dock').hidden?40:$('dock').offsetHeight+30)+'px'}).observe($('dock'));
+
+settle();draw();
+$('row').querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
+run('readonly',s=>s.get('mine')).catch(()=>null).then(m=>{if(Array.isArray(m)){mine=m;mine.forEach(reg)}return run('readonly',s=>s.getAllKeys())}).then(k=>{const old=[];for(const i of k){if(by[i]){has[i]=true;old.push(i)}else if(i.startsWith('z:')&&by[i.slice(2)])has[i.slice(2)]=true}ready=true;if(!want){P=null;settle()}draw();moveOld(old)}).catch(e=>{ready=true;draw();gone=e;tell('The page could not open your saved audio. Your files should still be there. Tap Restart. (Message: '+String(e&&(e.message||e.name)).slice(0,90)+')');$('dock').hidden=false;$('dr').hidden=false});
+sync();
+}</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
