@@ -1057,7 +1057,11 @@ document.addEventListener('click',e=>{
   if(loaded===v){want=false;au.pause();loaded=null;drop();au.removeAttribute('src')}const nm=by[v].t;mine=mine.filter(r=>r.id!==v);if(P&&P.b===v){want=false;P=null}forget(v);delete has[v];editing=sure=null;
   saveMine().then(()=>wipe(v)).then(()=>say(nm+': removed from this page.')).catch(()=>{});if(!want)settle();draw()}
  else if(id==='bc'){const t=backup(),ok=()=>$('bm').textContent='Copied. Paste it in a message to yourself, or in the box on your other page.',no=()=>{$('bt').value=t;$('bt').select();$('bm').textContent='Copy the text in the box above.'};try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}
- else if(id==='br'){try{restore($('bt').value);$('bt').value='';if(!want)settle();draw();$('bm').textContent='Done. '+favList().length+' favourites, and ticks in '+B.filter(b=>Object.keys(bs(b.id).done).length).length+' books are here now.'}catch(e){$('bm').textContent='This is not a full backup text. Copy it again and paste all of it.'}}
+ else if(id==='br'){
+  const v=$('bt').value;if(!v.trim()&&added){$('bm').textContent=added+' It is already added, so you do not need to add it again.';return}
+  let ok=false;try{restore(v);ok=true}catch(e){$('bm').textContent=e&&e.plain?e.message:'This backup could not be read. Copy it again and paste all of it.'}
+  if(ok){$('bt').value='';if(!want)settle();draw();const f=favList().length,k=B.filter(b=>Object.keys(bs(b.id).done).length),n=k.reduce((n,b)=>n+b.L.filter(s=>bs(b.id).done[s.x]).length,0);
+   added='Done. Here now: '+n+(n===1?' tick':' ticks')+(k.length?' in '+k.map(b=>b.s).slice(0,3).join(', ')+(k.length>3?' and '+(k.length-3)+' more':''):'')+', and '+f+(f===1?' favourite.':' favourites.');$('bm').textContent=added}}
  else if(id==='gn')startNight();
  else if(id==='dr'){keep();try{location.reload()}catch(e){}}
  else if(id==='np')toggle();
@@ -1103,12 +1107,21 @@ function takeBook(id,j,at,add){
  st.books[id]=n;return true;
 }
 // ---- backup as a line of text, to keep or to move to another page ----
-const CODE='SHELF1:';
+const CODE='SHELF1:';let added='';
 const backup=()=>{const k={};for(const b of B){const o=st.books[b.id];if(o&&(Object.keys(o.done).length||Object.keys(o.h||{}).length||o.pos))k[b.id]=o}
  let s='';for(const c of new TextEncoder().encode(JSON.stringify({books:k,favs:st.favs,short:st.short,rate:st.rate,night:st.night,daily:st.daily})))s+=String.fromCharCode(c);return CODE+btoa(s)};
+// Finds the backup inside pasted text, also when the phone added spaces, line breaks, hidden characters or other words around it.
+function readBackup(t){
+ t=t.replace(/[^\x21-\x7e]/g,'');const say=m=>Object.assign(Error(m),{plain:true});
+ if(!t)throw say('The box is empty. Paste your backup in it first.');
+ const m=/eyJ[A-Za-z0-9+/]*/.exec(t);if(!m)throw say('No backup was found in this text ('+t.length+' characters). A backup starts with '+CODE);
+ const c=m[0].slice(0,m[0].length-(m[0].length%4===1?1:0)),s=new TextDecoder().decode(Uint8Array.from(atob(c),x=>x.charCodeAt(0)));
+ let d=0,q=false;
+ for(let i=0;i<s.length;i++){const x=s[i];if(q){if(x==='\\')i++;else if(x==='"')q=false}else if(x==='"')q=true;else if(x==='{')d++;else if(x==='}'&&!--d){const j=JSON.parse(s.slice(0,i+1));if(!j||typeof j.books!=='object')break;return j}}
+ throw say('Only a part of the backup is here ('+t.length+' characters). Tap Copy my backup on the other page again, then paste.');
+}
 function restore(t){
- const m=/SHELF1:([A-Za-z0-9+/=\s]+)/.exec(t);if(!m)throw 0;
- const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/\s/g,'')),c=>c.charCodeAt(0))));let n=0;
+ const j=readBackup(t);let n=0;
  for(const [id,o] of Object.entries(j.books||{}))if(takeBook(id,o,+o.at||0,true)){n++;touch(id)}
  mergeFavs(j.favs);touch(FAV);if(RATES.includes(j.rate))st.rate=j.rate;st.short=!!j.short;
  if(j.night&&[15,30,45,60].includes(j.night.min)&&j.night.off)st.night={min:j.night.min,off:Object.fromEntries(Object.keys(j.night.off).slice(0,99).map(k=>[k,1]))};
