@@ -673,8 +673,10 @@ function lost(id){
 }
 let loaded=null,F=null,I=null,url=null,base=0,cued=null,want=false,P=null,saved=0,note='';
 // G: the extra silences in the sound now loaded, as {m: when it starts in the player, d: how long}. now() leaves them out, so all times stay those of the recording.
-let G=[];const now=()=>{const c=au.currentTime;let x=0;for(const g of G){if(c<=g.m)break;x+=Math.min(g.d,c-g.m)}return base+c-x};
-const endOf=i=>i.e||(loaded===i.b&&(I?I.dur:Number.isFinite(au.duration)&&au.duration))||by[i.b].len;
+// sil: while paused, the player holds a silent sound instead of the part, as {d: length of the real sound, at: when it was paused}. Then the place is in seen.
+let sil=null;
+let G=[];const now=()=>{if(sil)return seen===null?P?P.f:0:seen;const c=au.currentTime;let x=0;for(const g of G){if(c<=g.m)break;x+=Math.min(g.d,c-g.m)}return base+c-x};
+const endOf=i=>i.e||(loaded===i.b&&(I?I.dur:sil?sil.d:Number.isFinite(au.duration)&&au.duration))||by[i.b].len;
 const key=i=>i.b+':'+i.x+(i.fav?'f'+i.id:'');
 const listOf=id=>by[id].L.filter(s=>!st.short||s.s);
 const favList=()=>Object.values(st.favs).filter(f=>!f.del&&by[f.b]).sort((a,c)=>B.indexOf(by[a.b])-B.indexOf(by[c.b])||a.x-c.x).map(f=>{const s=by[f.b].L.find(s=>f.m?f.x>=s.f-1&&f.x<endOf(s):f.x===s.x)||{f:f.x,e:f.x+180,k:'',t:''};return{b:f.b,x:f.x,f:f.m?Math.max(f.x,s.f):s.f,e:s.e,k:s.k,t:s.t,m:f.m,note:f.note||'',fav:true,id:(f.m?'m':'s')+f.b+f.x}});
@@ -720,8 +722,8 @@ async function prep(id,tellP){
  return pack[id]={f:x||!f.saved?f:await asBlob(f,0,f.size,f.type),x};
 }
 function use(id,el){
- const {f,x}=pack[id];if(au!==el){au.pause();au.removeAttribute('src');au.load();au=el}
- F=f;I=x;loaded=id;cued=null;base=0;G=[];drop();if(!I){url=URL.createObjectURL(f);au.src=url;au.load()}
+ const {f,x}=pack[id];if(au!==el){au.pause();unsil();au.removeAttribute('src');au.load();au=el}
+ F=f;I=x;loaded=id;cued=null;base=0;G=[];drop();if(!I){url=URL.createObjectURL(f);if(!sil||want){unsil();au.src=url;au.load()}}
 }
 function load(id){
  const el=elFor(id);
@@ -797,19 +799,38 @@ function airy(h,a,z){
 }
 // Puts the player exactly at time t (seconds in the whole recording) of the current section.
 let seen=null,turn=0;
-function place(t){
+function place(t,real){
  if(!P||loaded!==P.b)return;const e=endOf(P);t=Math.min(Math.max(t,P.f),Math.max(P.f,e-1));cued=key(P);last=null;raw=null;seen=t;still=0;
+ if(sil&&!want&&!real){spot();return} // still paused: only the place changes
  if(I){
   const a=at(t),z=at(e,true),h=bufs.get(bk(P)),L=big&&big.k===bk(P)?big:null;
   if(!h&&!L&&F.saved){ // not in memory yet: read it, then come back here
-   const i=P,n=++turn;cued=null;au.pause();drop();
+   const i=P,n=++turn;cued=null;if(!sil)au.pause();drop();
    hold(i,true).then(()=>{if(P===i&&n===turn&&loaded===i.b){place(t);prog()}}).catch(e=>{if(P!==i||n!==turn)return;gone=e;if(e&&e.missing)lost(i.b);else if(want)recover(e)});return}
   turn++;drop();const y=h&&easy(P.b)&&plain!==key(P)?airy(h,a,z):null;G=y?y.g:[];
-  url=URL.createObjectURL(y?new Blob(y.out,{type:'audio/mpeg'}):h?new Blob([h.b.subarray(a.o-h.o,z.o-h.o)],{type:'audio/mpeg'}):L?L.blob.slice(a.o-L.o,z.o-L.o,'audio/mpeg'):F.slice(a.o,z.o,'audio/mpeg'));base=a.t;au.src=url}
- else if(au.readyState<1){au.addEventListener('loadedmetadata',()=>{if(cued)au.currentTime=t},{once:true})}
- else au.currentTime=t;
+  url=URL.createObjectURL(y?new Blob(y.out,{type:'audio/mpeg'}):h?new Blob([h.b.subarray(a.o-h.o,z.o-h.o)],{type:'audio/mpeg'}):L?L.blob.slice(a.o-L.o,z.o-L.o,'audio/mpeg'):F.slice(a.o,z.o,'audio/mpeg'));base=a.t;unsil();au.src=url}
+ else{
+  if(sil){unsil();au.src=url}
+  if(au.readyState<1)au.addEventListener('loadedmetadata',()=>{if(cued)au.currentTime=t},{once:true});else au.currentTime=t}
  au.defaultPlaybackRate=au.playbackRate=pace(P.b);if(want){go();holdAll()}
 }
+// An iPhone stops the whole page about 30 seconds after the sound stops on a locked screen, and then the Play button there reaches nobody.
+// So a pause plays silence, which keeps the page awake, for up to REST. Play puts the real sound back at the same place.
+const REST=36e5,MS=navigator.mediaSession;let hushUrl=null;
+function silence(){
+ if(hushUrl)return hushUrl;const n=8000*60,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
+ w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+ return hushUrl=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+}
+function rest(){
+ if(sil)return;
+ if(!live()||au.readyState<1||au===VD&&!document.hidden){au.pause();return} // a video on the screen keeps its picture
+ if(seen===null)seen=Math.max(P.f,now());sil={d:Number.isFinite(au.duration)?au.duration:0,at:Date.now()};
+ if(I)drop();au.loop=true;au.src=silence();const p=au.play();if(p)p.catch(()=>{});
+}
+function unsil(){if(!sil)return;sil=null;au.loop=false;try{MS.setPositionState();MS.playbackState='none'}catch(e){}}
+// Shows on the lock screen where the part was paused.
+function spot(){if(!sil||!P||P.over)return;try{const d=Math.max(1,endOf(P)-P.f);MS.playbackState='paused';MS.setPositionState({duration:d,position:Math.min(d,Math.max(0,now()-P.f)),playbackRate:1})}catch(e){}}
 const tell=t=>{$('dm').textContent=t||'';$('dm').hidden=!t;$('dr').hidden=true};
 const go=()=>{const u=url,p=au.play();if(p)p.catch(e=>{
  if(e&&e.name==='AbortError'||u!==url||!want)return;
@@ -833,6 +854,7 @@ function fail(){
  tell('This part could not start. Your files are still saved. Tap Restart, then Play. (Message: '+m+')');$('dr').hidden=false;dock();
 }
 setInterval(()=>{
+ if(sil&&!au.paused&&Date.now()-sil.at>REST)au.pause();
  if(!want||trying||busyLoad||!P||P.over||!has[P.b]){still=0;return}
  const t=live()?au.currentTime:-1;if(t!==wd){wd=t;still=0;return}
  if(++still>=3){still=0;recover(au.error||Error(live()?'sound not moving':'not ready'))}
@@ -878,26 +900,29 @@ function count(){
 }
 for(const el of [AU,VD]){
  const on=(n,f)=>el.addEventListener(n,()=>{if(el===au)f()});
- on('loadedmetadata',prog);
+ on('loadedmetadata',()=>{if(!sil)prog()});on('playing',spot);
  on('timeupdate',()=>{
-  if(!live()||au.seeking)return;if(want&&seen!==null&&now()>seen+.05){still=0;if(now()-base>1.5&&tries){tries=0;tell('')}}
+  if(sil||!live()||au.seeking)return;if(want&&seen!==null&&now()>seen+.05){still=0;if(now()-base>1.5&&tries){tries=0;tell('')}}
   if(want||!au.paused)seen=now();count();if(!live())return;
   if(!I&&P.e&&au.currentTime>=P.e){finish(true);return}
   prog();if(!P.fav&&want&&Math.abs(now()-saved)>5){saved=bs(P.b).pos=now();touch(P.b)}
  });
- on('ended',()=>{if(live()){count();if(live())finish(true)}});
- on('play',()=>{if(P&&!want){want=true;dock()}});
- on('pause',()=>{if(want&&!au.ended&&live()&&au.currentTime>0&&au.readyState>1){want=false;mark();dock()}});
- on('error',()=>{if(!url||!loaded)return;const e=au.error;if(want)recover(Error('player '+(e?e.code+' '+(e.message||''):'')));else{cued=null;loaded=null;drop()}});
+ on('ended',()=>{if(!sil&&live()){count();if(live())finish(true)}});
+ on('play',()=>{if(!sil&&P&&!want){want=true;dock()}});
+ on('pause',()=>{if(!sil&&want&&!au.ended&&live()&&au.currentTime>0&&au.readyState>1){want=false;mark();dock()}});
+ on('error',()=>{if(sil||!url||!loaded)return;const e=au.error;if(want)recover(Error('player '+(e?e.code+' '+(e.message||''):'')));else{cued=null;loaded=null;drop()}});
 }
 const mark=()=>{if(!live())return;if(!P.fav)bs(P.b).pos=seen!==null?Math.max(seen,P.f):now();if(!by[P.b].mine)touch(P.b)};
 // Play after a pause builds the sound again from memory, because phones often drop the old one while it waits.
-const toggle=()=>{if(!P)return;want=!want;if(want){tries=0;tell('');if(live()&&au===elFor(P.b)){if(I)place(seen!==null?seen:now());else{still=0;go()}}else setItem(P,true)}else{mark();au.pause()}dock();night()};
+const toggle=()=>{if(!P)return;want=!want;if(want){tries=0;tell('');if(live()&&au===elFor(P.b)){if(I||sil)place(seen!==null?seen:now());else{still=0;go()}}else setItem(P,true)}else{mark();rest()}dock();night()};
 const jump=t=>{if(!live())return;place(t);if(!P.fav){saved=bs(P.b).pos=Math.max(P.f,t);touch(P.b)}prog()};
 // Earphone button and lock screen. iPhone sends 2 quick presses as "next track" and 3 as "previous track", so here they mean back 15 and forward 15 seconds.
+// While paused with silence, iPhone thinks sound is playing, so one press of the button comes as "pause" and here means play.
 // It drops buttons that were set before the sound became the one playing, so they are set again each time sound starts.
 const step=d=>()=>{if(P&&live())jump(Math.min(now()+d,Math.max(P.f,endOf(P)-1)))};
-const keys=()=>{if('mediaSession' in navigator)for(const [n,f] of [['play',()=>{if(!want)toggle()}],['pause',()=>{if(want)toggle()}],['nexttrack',step(-15)],['previoustrack',step(15)],['seekbackward',step(-15)],['seekforward',step(15)]])try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};
+// A phone call or earphones pulled out can send "pause" too, but those also stop the silence. So wait a moment, and play only if the silence still runs.
+const goOn=()=>{const q=sil;if(q&&!au.paused&&Date.now()-q.at>500)setTimeout(()=>{if(sil===q&&!want&&!au.paused)toggle()},300)};
+const keys=()=>{if('mediaSession' in navigator)for(const [n,f] of [['play',()=>{if(!want)toggle()}],['pause',()=>{if(want)toggle();else goOn()}],['nexttrack',step(-15)],['previoustrack',step(15)],['seekbackward',step(-15)],['seekforward',step(15)]])try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};
 keys();for(const el of [AU,VD])el.addEventListener('playing',keys);
 
 // ---- adding files ----
@@ -1077,7 +1102,7 @@ function dock(){
  const z=$('ez');z.hidden=i.over||!ok||!WPM[i.b];z.setAttribute('aria-checked',!!st.easy);
  $('k').innerHTML=i.over?'':ok?`<input type="range" id="sk" min="0" max="1000" step="1" aria-label="Move forward or backward in this section"><button id="back">−15s</button><button id="pp" class="m">${want?'Pause':'Play'}</button><button id="fwd">+15s</button><button id="next">Next</button>${i.mine?au===VD&&by[i.b].v?'<button id="fs">Full screen</button>':'':'<button id="mom">Save moment</button>'}<label class="sl"><small>Repeat</small><select id="rp">${REP.map(([v,t])=>`<option value="${v}"${v===rep.n?' selected':''}>${t}</option>`).join('')}</select></label><label class="sl"><small>Speed</small><select id="rate">${RATES.map(r=>`<option value="${r}"${r===st.rate?' selected':''}>${r}x</option>`).join('')}</select></label>`:`<a class="btn m" href="${yt(i)}" target="_blank" rel="noopener">Open on YouTube</a>${i.fav?'':'<button id="next">Done, next</button>'}`;
  prog();
- try{if(ok&&'mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:i.t,artist:b.t});}}catch(e){}
+ try{if(ok&&'mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:i.t,artist:sil&&!au.paused?'Paused. Press the button to go on.':b.t});}}catch(e){}
 }
 const REP=[[0,'Off'],[3,'3 times'],[5,'5 times'],[10,'10 times'],[21,'21 times'],[-1,'Non-stop']];
 let drag=false;
@@ -1194,7 +1219,7 @@ async function sync(){
   if(ch&&!want&&!(document.activeElement&&(document.activeElement.dataset.note||document.activeElement.dataset.nm))){settle();draw()}
  }catch(e){}
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden){mark();if(root)flush()}else if(st.view===MORN&&!want&&ready&&st.morn.day!==today()){settle();draw()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){mark();if(root)flush()}else if(sil&&au===VD&&!want&&live())place(now(),true);else if(st.view===MORN&&!want&&ready&&st.morn.day!==today()){settle();draw()}});
 new ResizeObserver(()=>{document.body.style.paddingBottom=($('dock').hidden?40:$('dock').offsetHeight+30)+'px'}).observe($('dock'));
 
 settle();draw();
