@@ -62,6 +62,7 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 .inn .tick{background:var(--ink);border-color:var(--ink);color:var(--bg)}.off .go{opacity:.6}
 .my .go{grid-column:2/4}.chips{grid-column:2/4;display:flex;gap:8px;flex-wrap:wrap}.chips button{min-height:44px;padding:4px 14px;font-size:15px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #bk{border-top:1px solid var(--line);margin-top:22px;font-size:15px}#bk summary{cursor:pointer;font-weight:700;min-height:48px;padding:12px 0}#bk p{margin:0 0 10px}#bk label{display:block;margin:18px 0 6px}#bk textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:var(--tint);border:2px solid var(--line);border-radius:10px;padding:8px;margin-bottom:10px}#bm{font-weight:700;padding-top:10px}
+#gh{border-top:1px solid var(--line);margin-top:22px;font-size:15px}#gh summary{cursor:pointer;font-weight:700;min-height:48px;padding:12px 0}#gh p{margin:0 0 10px}#gs{font-weight:700}#gs:empty{display:none}#gh label{display:block;margin:18px 0 6px}#gk{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:var(--tint);border:2px solid var(--line);border-radius:10px;padding:8px;min-height:48px;margin-bottom:10px}#gh+#bk{margin-top:0}#gw{width:100%;margin-top:18px;font-size:16px}#gw[hidden]{display:none}
 #tm{font-weight:700;font-size:19px;margin-bottom:6px!important}
 #vd{cursor:pointer;display:block;width:100%;max-height:36vh;background:#000}
 #nt{position:fixed;inset:0;z-index:9;background:#000;color:#8d8580;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
@@ -86,9 +87,14 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 <details id="mng"><summary>Add or remove audio files</summary><p id="fp"></p><input id="file" type="file" multiple><p id="mt"></p><button id="rm">Remove this book's audio</button></details><p id="msg" role="status"></p><details id="ezh"><summary>Easy listening</summary><p>The Easy switch is beside the title of the part that plays. When it is on, fast speakers are slowed down so that every book has about the same steady pace, and the pauses between phrases are longer. The voice and the words stay the same. Turn it off to hear the normal recording. If it is still too fast, choose a lower Speed too. Your own audios are not changed.</p></details><details id="ear"><summary>Earphone button</summary><p>Press the middle button once to pause or play. Press it 2 times quickly to go back 15 seconds. Press it 3 times quickly to go forward 15 seconds.</p></details></section>
 </div></header>
 <main class="in page"><details id="order"><summary>Listening order: all 24 books</summary><div id="seq"></div></details><div class="bar" id="bar" role="group" aria-label="Which list"><button id="all"></button><button id="short"></button></div>
-<div id="list"></div><p class="note" id="n"></p>
+<button id="gw" hidden></button><div id="list"></div><p class="note" id="n"></p>
+<details id="gh" hidden><summary>Automatic backup to GitHub</summary><p id="gs" role="status"></p>
+<form id="gf"><p>Your ticks, time listened, favourites and notes can save by themselves in your private GitHub repository. If the icon is ever removed, do these steps again and everything comes back. Audio and video files are not included.</p>
+<p><b>Step 1.</b> Tap the button. On the GitHub page, under Repository access, choose <b>Only select repositories</b> and pick <b id="gr"></b>. Then tap Generate token and copy the key.</p><a class="btn" id="gl" target="_blank" rel="noopener">Get my key from GitHub</a>
+<label for="gk"><b>Step 2.</b> Paste the key here.</label><input id="gu" type="text" autocomplete="username" value="audiobook-shelf" hidden><input id="gk" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button id="gc" type="submit">Turn on automatic backup</button></form>
+<button id="gn1" type="button">Save now</button> <button id="gx" type="button">Turn off on this phone</button></details>
 <details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites and notes as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details>
-<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, 11 AM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
+<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, 6 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
 <audio id="au" preload="metadata"></audio>
 <footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="hd"><div><div id="dt"></div><div id="ds"></div></div><button id="ez" role="switch" aria-checked="true" aria-label="Easy listening">Easy<i></i></button></div><div class="k" id="k"></div></div></footer>
 <section id="nt" role="dialog" aria-label="Night mode" hidden><p id="n1"></p><p id="n2" role="status"></p><div><button id="np">Pause</button><button id="nn">Next part</button><button id="nx">Close</button></div></section>
@@ -615,8 +621,8 @@ if(!RATES.includes(st.rate))st.rate=1;
 const EASY=140,WPM={magic:188,lead:187,feeling:136,outworld:142,invisible:156,itworks:167,nightingale:161,habitforce:142,awareness:133,paradigm:171,tagr:151,subconscious:159,awakened:132,gameoflife:153,babylon:180,dynamic:151,getrich:169,barnum:170,lawfail:160,thinketh:153,pma:137,tenrules:131,acres:183,promote:164};
 const easy=id=>!!st.easy&&!!WPM[id],slow=id=>easy(id)?Math.round(Math.max(.7,Math.min(1,EASY/WPM[id]))*100)/100:1,pace=id=>Math.round(st.rate*slow(id)*100)/100;
 const bs=id=>st.books[id]||(st.books[id]={done:{},sel:null,pos:0,at:0,h:{}});
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const dirty=new Set();
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},keep=()=>{store();ghSoon()};
+let ghT=0,ghFast=false,ghBusy=false,ghMsg='';const dirty=new Set();
 const touch=id=>{if(id===FAV)st.favAt=Date.now();else bs(id).at=Date.now();dirty.add(id);keep();push()};
 
 // ---- audio files, kept in this browser ----
@@ -1214,8 +1220,10 @@ function takeBook(id,j,at,add){
 }
 // ---- backup as a line of text, to keep or to move to another page ----
 const CODE='SHELF1:';let added='';
-const backup=()=>{const k={};for(const b of B){const o=st.books[b.id];if(o&&(Object.keys(o.done).length||Object.keys(o.h||{}).length||o.pos))k[b.id]=o}
- let s='';for(const c of new TextEncoder().encode(JSON.stringify({books:k,favs:st.favs,short:st.short,rate:st.rate,easy:st.easy,night:st.night,daily:st.daily})))s+=String.fromCharCode(c);return CODE+btoa(s)};
+const pick=()=>{const k={};for(const b of B){const o=st.books[b.id];if(o&&(Object.keys(o.done).length||Object.keys(o.h||{}).length||o.pos))k[b.id]=o}
+ return {books:k,favs:st.favs,short:st.short,rate:st.rate,easy:st.easy,night:st.night,daily:st.daily}};
+const b64=t=>{let s='';for(const c of new TextEncoder().encode(t))s+=String.fromCharCode(c);return btoa(s)};
+const backup=()=>CODE+b64(JSON.stringify(pick()));
 // Finds the backup inside pasted text, also when the phone added spaces, line breaks, hidden characters or other words around it.
 function readBackup(t){
  t=t.replace(/[^\x21-\x7e]/g,'');const say=m=>Object.assign(Error(m),{plain:true});
@@ -1226,13 +1234,81 @@ function readBackup(t){
  for(let i=0;i<s.length;i++){const x=s[i];if(q){if(x==='\\')i++;else if(x==='"')q=false}else if(x==='"')q=true;else if(x==='{')d++;else if(x==='}'&&!--d){const j=JSON.parse(s.slice(0,i+1));if(!j||typeof j.books!=='object')break;return j}}
  throw say('Only a part of the backup is here ('+t.length+' characters). Tap Copy my backup on the other page again, then paste.');
 }
-function restore(t){
- const j=readBackup(t);let n=0;
+const restore=t=>takeIn(readBackup(t));
+function takeIn(j){
+ let n=0;
  for(const [id,o] of Object.entries(j.books||{}))if(takeBook(id,o,+o.at||0,true)){n++;touch(id)}
  mergeFavs(j.favs);touch(FAV);if(RATES.includes(j.rate))st.rate=j.rate;st.short=!!j.short;if(typeof j.easy==='boolean')st.easy=j.easy;
  if(j.night&&[15,30,45,60].includes(j.night.min)&&j.night.off)st.night={min:j.night.min,off:Object.fromEntries(Object.keys(j.night.off).slice(0,99).map(k=>[k,1]))};
  for(const b of B){const d=b.d&&j.daily&&j.daily[b.id];if(d&&+d.n>0&&/^\d{4}-\d\d-\d\d$/.test(d.last)&&+d.n>(st.daily[b.id]||{n:0}).n)st.daily[b.id]={n:Math.round(+d.n),last:d.last}}
  keep();return n;
+}
+// ---- automatic backup to the person's own private GitHub repository ----
+// st.gh{key,sha,quick,all,at,bad}: it sits inside st on purpose. When a phone loses the saved ticks it loses the key with them,
+// so an empty shelf can never save over a good backup. A new key always reads the backup and joins it with this phone before it saves.
+const GHO=/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname)?.[1],GHR='audiobook-shelf-backup',GHF='shelf.json';
+const ghUrl='https://api.github.com/repos/'+GHO+'/'+GHR,ghErr=(m,o)=>Object.assign(Error(m),{plain:true,...o});
+const ghHash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)+t.length};
+// quick: what the person did by hand, saved within seconds. all: with listening time and place too, saved every 15 minutes.
+const ghQuick=()=>ghHash(JSON.stringify([Object.entries(st.books).map(([k,o])=>[k,Object.keys(o.done)]).filter(x=>x[1].length),st.favs,st.short,st.rate,st.easy,st.night]));
+const ghAll=()=>ghHash(JSON.stringify(pick()));
+function ghSoon(){
+ if(!GHO||!st.gh||st.gh.bad)return;const fast=ghQuick()!==st.gh.quick;if(ghT&&(!fast||ghFast))return;
+ clearTimeout(ghT);ghFast=fast;ghT=setTimeout(()=>{ghT=0;ghSave()},fast?6000:Math.max(6000,st.gh.at+9e5-Date.now()));
+}
+async function ghCall(path,key,o={}){
+ let r;try{r=await fetch(ghUrl+path,{...o,cache:'no-store',headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json'}})}catch(e){throw ghErr('No internet, or GitHub did not answer.',{net:true})}
+ if(r.status===401)throw ghErr('GitHub no longer accepts this key. Get a new key below.',{bad:true});
+ if(r.status===429||r.status>=500||r.status===403&&r.headers.get('x-ratelimit-remaining')==='0')throw ghErr('GitHub is busy. It will try again later.',{net:true});
+ return r;
+}
+async function ghRead(key){
+ const r=await ghCall('/contents/'+GHF,key);
+ if(r.status===404){const q=await ghCall('',key);if(q.ok)return null;throw ghErr('This key cannot open '+GHR+'. Get a new key, choose Only select repositories, and pick '+GHR+'.',{bad:true})}
+ if(!r.ok)throw ghErr('This key cannot read the backup (GitHub said '+r.status+'). Get a new key below.',{bad:r.status===403});
+ const v=await r.json();let j;try{j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(v.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}catch(e){}
+ if(!j||!j.books||typeof j.books!=='object')throw ghErr('The backup on GitHub could not be read, so nothing was changed.');
+ return {sha:v.sha,j};
+}
+// Another device saved in between: for each book and favourite, the newer one wins.
+const ghJoin=j=>{let ch=mergeFavs(j.favs);for(const [id,o] of Object.entries(j.books))ch=takeBook(id,o,+o?.at||0)||ch;return ch};
+async function ghWrite(g){
+ for(let n=0;;n++){
+  const quick=ghQuick(),all=ghAll(),body=JSON.stringify({message:'Shelf backup',content:b64(JSON.stringify(pick(),null,1)),...(g.sha?{sha:g.sha}:{})});
+  const r=await ghCall('/contents/'+GHF,g.key,{method:'PUT',body,keepalive:body.length<6e4});
+  if(r.ok){g.sha=(await r.json()).content.sha;g.quick=quick;g.all=all;g.at=Date.now();delete g.bad;return}
+  if((r.status===409||r.status===422)&&n<3){const v=await ghRead(g.key);g.sha=v?v.sha:'';if(v&&ghJoin(v.j))ghShow();continue}
+  throw ghErr(r.status===403||r.status===404?'This key is not allowed to save in '+GHR+'. Get a new key below.':'GitHub did not save it (error '+r.status+').',{bad:r.status===403||r.status===404});
+ }
+}
+const ghShow=()=>{if(!want&&!(document.activeElement&&(document.activeElement.dataset.note||document.activeElement.dataset.nm))){settle();draw()}};
+async function ghSave(now){
+ const g=st.gh;if(!GHO||!g||ghBusy||!now&&(g.bad||ghAll()===g.all))return;
+ ghBusy=true;ghMsg='';if(now)ghDraw('Saving…');
+ try{await ghWrite(g)}catch(e){ghMsg=e.plain?e.message:'It could not save now.';if(e.bad)g.bad=1}
+ ghBusy=false;if(st.gh===g){store();if(!ghMsg)ghSoon()}ghDraw();
+}
+const ghCount=()=>{const t=Object.values(st.books).reduce((n,o)=>n+Object.keys(o.done).length,0),f=Object.values(st.favs).filter(f=>!f.del).length;return t+(t===1?' tick':' ticks')+' and '+f+(f===1?' favourite':' favourites')};
+async function ghStart(){
+ const key=$('gk').value.replace(/\s/g,'');if(ghBusy)return;
+ if(!/^github_pat_\w{20,}$/.test(key)){ghDraw(key?'This is not the key. The key starts with github_pat_':'The box is empty. Paste your key in it first.');return}
+ ghBusy=true;ghMsg='';ghDraw('Checking the key…');
+ try{const v=await ghRead(key),q=await ghCall('',key);if(q.ok&&(await q.json()).private===false)throw ghErr(GHR+' is public on GitHub, so nothing was saved. Make it private there first.');if(v&&v.sha!==st.gh?.sha){takeIn(v.j);ghShow()}const g={key,sha:v?v.sha:'',at:0};await ghWrite(g);st.gh=g;store();$('gk').value=''}catch(e){ghMsg=e.plain?e.message:'It did not work. Please try again.'}
+ ghBusy=false;ghDraw();if(!ghMsg)ghSoon();
+}
+function ghDraw(t){
+ if(!GHO)return;const g=st.gh,on=!!g&&!g.bad;$('gh').hidden=false;$('gf').hidden=on;$('gn1').hidden=!on;$('gx').hidden=!g;
+ const when=g&&g.at?new Date(g.at).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true}):'';
+ $('gs').textContent=t||[ghMsg,on?'Automatic backup is on.':'',when?'Last saved: '+when+(on&&!ghMsg?', with '+ghCount()+'.':'.'):''].filter(Boolean).join(' ');
+ $('gw').hidden=on;$('gw').textContent=g?'Automatic backup has stopped. Tap to fix it':'Automatic backup is off. Tap to turn it on';
+}
+if(GHO){
+ $('gr').textContent=GHR;$('gl').href='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:'Audiobook shelf '+new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).replace(/[,:]/g,' '),description:'Saves my audiobook ticks and favourites in '+GHR,target_name:GHO,expires_in:'none',contents:'write'});
+ $('gf').onsubmit=e=>{e.preventDefault();ghStart()};$('gn1').onclick=()=>ghSave(true);
+ $('gx').onclick=()=>{if($('gx').dataset.s){delete st.gh;ghMsg='';store()}$('gx').textContent=$('gx').dataset.s?'Turn off on this phone':'Tap again to turn it off';$('gx').dataset.s=$('gx').dataset.s?'':'1';ghDraw()};
+ $('gw').onclick=()=>{$('gh').open=true;$('gh').scrollIntoView({block:'start',behavior:'smooth'})};
+ addEventListener('online',()=>ghSave());
+ document.addEventListener('visibilitychange',()=>{const g=st.gh;if(g&&(!document.hidden||ghQuick()!==g.quick||Date.now()-g.at>3e5))ghSave()});
 }
 async function sync(){
  try{
@@ -1254,5 +1330,5 @@ new ResizeObserver(()=>{document.body.style.paddingBottom=($('dock').hidden?40:$
 settle();draw();
 $('row').querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
 run('readonly',s=>s.get('mine')).catch(()=>null).then(m=>{if(Array.isArray(m)){mine=m;mine.forEach(reg)}return run('readonly',s=>s.getAllKeys())}).then(k=>{const old=[];for(const i of k){if(by[i]){has[i]=true;old.push(i)}else if(i.startsWith('z:')&&by[i.slice(2)])has[i.slice(2)]=true}ready=true;if(!want){P=null;settle()}draw();moveOld(old)}).catch(e=>{ready=true;draw();gone=e;tell('The page could not open your saved audio. Your files should still be there. Tap Restart. (Message: '+String(e&&(e.message||e.name)).slice(0,90)+')');$('dock').hidden=false;$('dr').hidden=false});
-sync();
+sync();ghDraw();ghSave();
 }</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
