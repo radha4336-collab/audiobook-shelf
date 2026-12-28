@@ -87,7 +87,8 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 </div></header>
 <main class="in page"><details id="order"><summary>Listening order: all 24 books</summary><div id="seq"></div></details><div class="bar" id="bar" role="group" aria-label="Which list"><button id="all"></button><button id="short"></button></div>
 <div id="list"></div><p class="note" id="n"></p>
-<details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites and notes as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details></main>
+<details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites and notes as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details>
+<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, alarm fix. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
 <audio id="au" preload="metadata"></audio>
 <footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="hd"><div><div id="dt"></div><div id="ds"></div></div><button id="ez" role="switch" aria-checked="true" aria-label="Easy listening">Easy<i></i></button></div><div class="k" id="k"></div></div></footer>
 <section id="nt" role="dialog" aria-label="Night mode" hidden><p id="n1"></p><p id="n2" role="status"></p><div><button id="np">Pause</button><button id="nn">Next part</button><button id="nx">Close</button></div></section>
@@ -817,6 +818,9 @@ function place(t,real){
 // An iPhone stops the whole page about 30 seconds after the sound stops on a locked screen, and then the Play button there reaches nobody.
 // So a pause plays silence, which keeps the page awake, for up to REST. Play puts the real sound back at the same place.
 const REST=36e5,MS=navigator.mediaSession;let hushUrl=null;
+// A short diary of stops and starts, kept only on this device, to see what the phone did while it was locked.
+let diary=[];try{diary=JSON.parse(localStorage.getItem(KEY+'-log'))||[]}catch(e){}
+const jot=t=>{diary.push(new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})+(document.hidden?' (locked) ':' (open) ')+t);diary=diary.slice(-60);try{localStorage.setItem(KEY+'-log',JSON.stringify(diary))}catch(e){}if($('lg').open)$('lt').textContent=diary.slice().reverse().join('\n')};
 function silence(){
  if(hushUrl)return hushUrl;const n=8000*60,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
@@ -853,7 +857,9 @@ function fail(){
  want=false;tries=0;loaded=null;drop();if(N)endNight();
  tell('This part could not start. Your files are still saved. Tap Restart, then Play. (Message: '+m+')');$('dr').hidden=false;dock();
 }
+let beat=Date.now();
 setInterval(()=>{
+ const gap=Date.now()-beat;beat=Date.now();if(gap>15000)jot('page was asleep for '+(gap<9e4?Math.round(gap/1000)+' seconds':Math.round(gap/6e4)+' minutes'));
  if(sil&&!au.paused&&Date.now()-sil.at>REST)au.pause();
  if(!want||trying||busyLoad||!P||P.over||!has[P.b]){still=0;return}
  const t=live()?au.currentTime:-1;if(t!==wd){wd=t;still=0;return}
@@ -900,7 +906,7 @@ function count(){
 }
 for(const el of [AU,VD]){
  const on=(n,f)=>el.addEventListener(n,()=>{if(el===au)f()});
- on('loadedmetadata',()=>{if(!sil)prog()});on('playing',spot);
+ on('loadedmetadata',()=>{if(!sil)prog()});on('playing',()=>{spot();if(!sil&&want)cut=null;jot(sil?'silence playing':'playing')});
  on('timeupdate',()=>{
   if(sil||!live()||au.seeking)return;if(want&&seen!==null&&now()>seen+.05){still=0;if(now()-base>1.5&&tries){tries=0;tell('')}}
   if(want||!au.paused)seen=now();count();if(!live())return;
@@ -909,7 +915,7 @@ for(const el of [AU,VD]){
  });
  on('ended',()=>{if(!sil&&live()){count();if(live())finish(true)}});
  on('play',()=>{if(!sil&&P&&!want){want=true;dock()}});
- on('pause',()=>{if(!sil&&want&&!au.ended&&live()&&au.currentTime>0&&au.readyState>1){want=false;mark();dock()}});
+ on('pause',()=>{if(!sil&&want&&!au.ended&&live()&&au.currentTime>0&&au.readyState>1){jot('stopped by the phone');cut={k:key(P),at:Date.now()};want=false;mark();dock()}});
  on('error',()=>{if(sil||!url||!loaded)return;const e=au.error;if(want)recover(Error('player '+(e?e.code+' '+(e.message||''):'')));else{cued=null;loaded=null;drop()}});
 }
 const mark=()=>{if(!live())return;if(!P.fav)bs(P.b).pos=seen!==null?Math.max(seen,P.f):now();if(!by[P.b].mine)touch(P.b)};
@@ -921,8 +927,25 @@ const jump=t=>{if(!live())return;place(t);if(!P.fav){saved=bs(P.b).pos=Math.max(
 // It drops buttons that were set before the sound became the one playing, so they are set again each time sound starts.
 const step=d=>()=>{if(P&&live())jump(Math.min(now()+d,Math.max(P.f,endOf(P)-1)))};
 // A phone call or earphones pulled out can send "pause" too, but those also stop the silence. So wait a moment, and play only if the silence still runs.
+// An alarm or a phone call takes the sound away. If nothing plays afterwards, the phone puts the page to sleep and the Play button reaches nobody.
+// So as soon as the alarm is snoozed or stopped, the sound goes on from the same place. If it was already paused, only the silence goes on.
+// After more than CUT the sound does not start by itself, so opening the app later never starts it by surprise.
+const CUT=6e5,AS=navigator.audioSession;let cut=null,away=0;
+function ended(n){
+ if(away||!P)return;
+ if(sil&&!want){if(au.paused&&Date.now()-sil.at<REST){jot('silence again');const p=au.play();if(p)p.catch(e=>{jot('silence refused: '+e.name);if(n<3)setTimeout(()=>ended(n+1),1500)})}return}
+ const c=cut;if(!c||c.k!==key(P)){cut=null;return}
+ if(want){tries=0;return} // Play was already pressed, or the phone started it again
+ if(Date.now()-c.at>CUT){cut=null;if(document.hidden)rest();return}
+ jot('going on after the alarm');toggle();setTimeout(()=>{if(!want&&cut===c&&n<3)ended(n+1)},1500);
+}
+if(AS&&AS.addEventListener)AS.addEventListener('statechange',()=>{
+ const s=AS.state;jot('phone sound: '+s);
+ if(s==='interrupted')away=Date.now();else if(away){away=0;setTimeout(()=>ended(0),300)}
+});
 const goOn=()=>{const q=sil;if(q&&!au.paused&&Date.now()-q.at>500)setTimeout(()=>{if(sil===q&&!want&&!au.paused)toggle()},300)};
-const keys=()=>{if('mediaSession' in navigator)for(const [n,f] of [['play',()=>{if(!want)toggle()}],['pause',()=>{if(want)toggle();else goOn()}],['nexttrack',step(-15)],['previoustrack',step(15)],['seekbackward',step(-15)],['seekforward',step(15)]])try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};
+const keys=()=>{if('mediaSession' in navigator)for(const [n,f] of [['play',()=>{jot('Play button');if(!want)toggle()}],['pause',()=>{jot('Pause button');if(want)toggle();else goOn()}],['nexttrack',step(-15)],['previoustrack',step(15)],['seekbackward',step(-15)],['seekforward',step(15)]])try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};
+$('lg').addEventListener('toggle',()=>{$('lt').textContent=diary.slice().reverse().join('\n')||'Nothing yet.'});
 keys();for(const el of [AU,VD])el.addEventListener('playing',keys);
 
 // ---- adding files ----
@@ -1135,6 +1158,7 @@ document.addEventListener('click',e=>{
  else if(a=q('[data-del]')){const v=a.dataset.del;if(sure!==v){sure=v;draw();document.querySelector('[data-del]').focus({preventScroll:true});return}
   if(loaded===v){want=false;au.pause();loaded=null;drop();au.removeAttribute('src')}const nm=by[v].t;mine=mine.filter(r=>r.id!==v);if(P&&P.b===v){want=false;P=null}forget(v);delete has[v];editing=sure=null;
   saveMine().then(()=>wipe(v)).then(()=>say(nm+': removed from this page.')).catch(()=>{});if(!want)settle();draw()}
+ else if(id==='lc'){const t=diary.join('\n');try{navigator.clipboard.writeText(t).then(()=>$('lc').textContent='Copied',()=>{})}catch(e){}}
  else if(id==='bc'){const t=backup(),ok=()=>$('bm').textContent='Copied. Paste it in a message to yourself, or in the box on your other page.',no=()=>{$('bt').value=t;$('bt').select();$('bm').textContent='Copy the text in the box above.'};try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}
  else if(id==='br'){
   const v=$('bt').value;if(!v.trim()&&added){$('bm').textContent=added+' It is already added, so you do not need to add it again.';return}
