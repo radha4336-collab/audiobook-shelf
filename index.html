@@ -71,8 +71,8 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 #dock{position:fixed;left:0;right:0;bottom:0;background:#1f1613;color:#fff;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
 #dock .in{padding-top:10px;padding-bottom:12px}
 #dm{margin:0 0 8px;font-weight:700;color:#ffe08a}#dr{border-color:#fff;margin:0 0 10px;width:100%}
-#dt{font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#hd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}#hd>div{flex:1;min-width:0}#ez{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;font-size:15px;color:#fff;border-color:#ffffff59}#ez[hidden]{display:none}#ez i{width:40px;height:24px;border-radius:12px;background:#ffffff40;position:relative}#ez i::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}#ez[aria-checked=true] i{background:#7ed08a}#ez[aria-checked=true] i::after{left:19px;background:#1f1613}
+#gt #dt{font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#hd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}#gt{flex:1;display:block;text-align:left;border:0;border-radius:0;padding:0;min-height:44px;font-weight:500;line-height:1.45;-webkit-tap-highlight-color:#ffffff40}#gt span{display:block}.at{animation:at 1.8s}@keyframes at{0%,60%{background:color-mix(in srgb,var(--c) 45%,var(--bg))}}#ez{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;font-size:15px;color:#fff;border-color:#ffffff59}#ez[hidden]{display:none}#ez i{width:40px;height:24px;border-radius:12px;background:#ffffff40;position:relative}#ez i::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}#ez[aria-checked=true] i{background:#7ed08a}#ez[aria-checked=true] i::after{left:19px;background:#1f1613}
 #ds{font-size:14px;color:#dccdc5;margin:2px 0 10px}
 .k{display:flex;gap:8px;flex-wrap:wrap}.k>*{flex:1 1 20%;border-color:#ffffff59;padding:6px 8px;color:#fff}.k #mom,.k #fs,.k .sl{flex:1 1 28%;font-size:15px;line-height:1.15;min-height:52px}.k .m{background:#fff;color:#1f1613;border-color:#fff;flex-grow:1.6}
 #sk{flex:1 1 100%!important;padding:0!important;height:44px;margin:-8px 0 0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}#sk::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--d,#fff) var(--p,0%),#ffffff40 var(--p,0%))}#sk::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--d,#fff) var(--p,0%),#ffffff40 var(--p,0%))}#sk::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:0}#sk::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0}.sl{display:block;position:relative;border:2px solid #ffffff59;border-radius:10px;padding:0!important}.sl small{position:absolute;left:10px;top:5px;font-size:13px;color:#dccdc5;pointer-events:none}.sl select{font:inherit;font-size:16px;font-weight:700;color:#fff;background:none;border:0;width:100%;height:48px;padding:20px 4px 2px 6px}.sl option{color:#1f1613;background:#fff}
@@ -94,9 +94,9 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 <label for="gk"><b>Step 2.</b> Paste the key here.</label><input id="gu" type="text" autocomplete="username" value="audiobook-shelf" hidden><input id="gk" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button id="gc" type="submit">Turn on automatic backup</button></form>
 <button id="gn1" type="button">Save now</button> <button id="gx" type="button">Turn off on this phone</button></details>
 <details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites and notes as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details>
-<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, 6 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
+<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, 6:15 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
 <audio id="au" preload="metadata"></audio>
-<footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="hd"><div><div id="dt"></div><div id="ds"></div></div><button id="ez" role="switch" aria-checked="true" aria-label="Easy listening">Easy<i></i></button></div><div class="k" id="k"></div></div></footer>
+<footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="hd"><button id="gt"><span id="dt"></span><span id="ds"></span></button><button id="ez" role="switch" aria-checked="true" aria-label="Easy listening">Easy<i></i></button></div><div class="k" id="k"></div></div></footer>
 <section id="nt" role="dialog" aria-label="Night mode" hidden><p id="n1"></p><p id="n2" role="status"></p><div><button id="np">Pause</button><button id="nn">Next part</button><button id="nx">Close</button></div></section>
 <script>{
 const B=[
@@ -1132,6 +1132,7 @@ function dock(){
  if(!i)return;
  const b=by[i.b],ok=has[i.b];d.style.setProperty('--d',b.c);
  $('dt').textContent=i.over?'You have heard all of these sections':i.m?'Moment from '+hms(i.f)+': '+i.t:i.t;
+ $('gt').setAttribute('aria-label','Show in the list: '+$('dt').textContent);
  $('ds').textContent=ok?'':b.s+(i.over?'':', stop at '+(i.e?hms(i.e):'the end'));
  const z=$('ez');z.hidden=i.over||!ok||!WPM[i.b];z.setAttribute('aria-checked',!!st.easy);
  $('k').innerHTML=i.over?'':ok?`<input type="range" id="sk" min="0" max="1000" step="1" aria-label="Move forward or backward in this section"><button id="back">−15s</button><button id="pp" class="m">${want?'Pause':'Play'}</button><button id="fwd">+15s</button><button id="next">Next</button>${i.mine?au===VD&&by[i.b].v?'<button id="fs">Full screen</button>':'':'<button id="mom">Save moment</button>'}<label class="sl"><small>Repeat</small><select id="rp">${REP.map(([v,t])=>`<option value="${v}"${v===rep.n?' selected':''}>${t}</option>`).join('')}</select></label><label class="sl"><small>Speed</small><select id="rate">${RATES.map(r=>`<option value="${r}"${r===st.rate?' selected':''}>${r}x</option>`).join('')}</select></label>`:`<a class="btn m" href="${yt(i)}" target="_blank" rel="noopener">Open on YouTube</a>${i.fav?'':'<button id="next">Done, next</button>'}`;
@@ -1148,6 +1149,27 @@ function prog(){
  $('ds').textContent=by[P.b].s+', '+hms(t)+' of '+hms(len)+(rep.n?', repeat '+rep.c+(rep.n>0?' of '+rep.n:''):qn?', part '+qn+' of '+Q.length:'');
 }
 function star(id,b,x,m){const f=st.favs[id];if(f&&!f.del)st.favs[id]={...f,del:1,at:Date.now()};else st.favs[id]={b,x,m:m?1:0,note:f?.note||'',at:Date.now()};touch(FAV)}
+// Opens the list that the part in the player comes from, and goes to its row. The sound is not touched.
+// A part that has left its list since, such as a removed favourite, is shown in its book.
+function reveal(){
+ const i=P;if(!i)return;
+ const own=by[i.b].v?VIDEO:MINE;let v=!i.fav?i.b:i.q==='n'?NIGHT:i.q==='o'?own:i.q?MORN:FAV,go=i.fav?i.id:i.x;
+ if(SP[v]&&!(v===NIGHT?nightAll().filter(f=>has[f.b]):v===MORN?mornList().concat(dailyList()):LIST[v]()).some(f=>f.id===go)){
+  if(i.mine){v=own;go='o'+i.b}
+  else{v=i.b;const L=by[v].L,s=!i.m&&L.find(s=>s.x===i.x)||L.find(s=>!extra(s)&&i.f>=s.f-1&&i.f<endOf(s));go=s?s.x:null}
+ }
+ const all=by[v]&&st.short&&go!==null&&!listOf(v).some(s=>s.x===go);
+ if(all)st.short=false;
+ const moved=v!==st.view;
+ if(moved){st.view=v;if(by[v])st.book=v;editing=sure=null;if(note&&!/Saving|Reading/.test(note))say('')}
+ if(moved||all){keep();const x=$('row').scrollLeft;draw();$('row').scrollLeft=x;$('row').querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'})}
+ const b=[...document.querySelectorAll('#list [data-go]')].find(b=>b.dataset.go===String(go)),li=b&&b.closest('li');
+ if(!li){scrollTo(0,0);return}
+ // The middle of the space between the tabs and the player, or just under the tabs if there is little space.
+ const t=$('top').offsetHeight,q=li.getBoundingClientRect(),room=innerHeight-t-$('dock').offsetHeight;
+ scrollTo({top:scrollY+q.top-t-Math.max(8,(room-q.height)/2),behavior:moved||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ li.classList.remove('at');void li.offsetWidth;li.classList.add('at');b.focus({preventScroll:true});
+}
 document.addEventListener('click',e=>{
  const q=s=>e.target.closest(s),id=e.target.closest('button')?.id;let a;
  if(a=q('[data-v]')){const sq=!!a.closest('#seq');st.view=a.dataset.v;if(by[st.view])st.book=st.view;editing=sure=null;if(note&&!/Saving|Reading/.test(note))say('');keep();if(!want)settle();const x=$('row').scrollLeft;draw();$('row').scrollLeft=x;const tp=!!a.closest('#top,#list'),c=document.querySelector(a.closest('#top')?'#top [aria-current]':'#row [aria-current]');if(tp){scrollTo(0,0);$('row').querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'})}if(sq){$('order').open=false;c.scrollIntoView({inline:'center',block:'nearest'});scrollTo(0,0)}c.focus({preventScroll:true})}
@@ -1174,6 +1196,7 @@ document.addEventListener('click',e=>{
   if(ok){$('bt').value='';if(!want)settle();draw();const f=favList().length,k=B.filter(b=>Object.keys(bs(b.id).done).length),n=k.reduce((n,b)=>n+b.L.filter(s=>bs(b.id).done[s.x]).length,0);
    added='Done. Here now: '+n+(n===1?' tick':' ticks')+(k.length?' in '+k.map(b=>b.s).slice(0,3).join(', ')+(k.length>3?' and '+(k.length-3)+' more':''):'')+', and '+f+(f===1?' favourite.':' favourites.');$('bm').textContent=added}}
  else if(id==='ez'){st.easy=!st.easy;plain=null;keep();const t=live()?now():null;dock();if(t!==null){place(t);prog()}}
+ else if(id==='gt')reveal();
  else if(id==='gn')startNight();
  else if(id==='dr'){keep();try{location.reload()}catch(e){}}
  else if(id==='np')toggle();
