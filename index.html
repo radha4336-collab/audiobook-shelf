@@ -94,7 +94,7 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 <label for="gk"><b>Step 2.</b> Paste the key here.</label><input id="gu" type="text" autocomplete="username" value="audiobook-shelf" hidden><input id="gk" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button id="gc" type="submit">Turn on automatic backup</button></form>
 <button id="gn1" type="button">Save now</button> <button id="gx" type="button">Turn off on this phone</button></details>
 <details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites and notes as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details>
-<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, 6:15 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
+<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, 8:27 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
 <audio id="au" preload="metadata"></audio>
 <footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="hd"><button id="gt"><span id="dt"></span><span id="ds"></span></button><button id="ez" role="switch" aria-checked="true" aria-label="Easy listening">Easy<i></i></button></div><div class="k" id="k"></div></div></footer>
 <section id="nt" role="dialog" aria-label="Night mode" hidden><p id="n1"></p><p id="n2" role="status"></p><div><button id="np">Pause</button><button id="nn">Next part</button><button id="nx">Close</button></div></section>
@@ -687,7 +687,10 @@ const endOf=i=>i.e||(loaded===i.b&&(I?I.dur:sil?sil.d:Number.isFinite(au.duratio
 const key=i=>i.b+':'+i.x+(i.fav?'f'+i.id:'');
 const listOf=id=>by[id].L.filter(s=>!st.short||s.s);
 const favList=()=>Object.values(st.favs).filter(f=>!f.del&&by[f.b]).sort((a,c)=>B.indexOf(by[a.b])-B.indexOf(by[c.b])||a.x-c.x).map(f=>{const s=by[f.b].L.find(s=>f.m?f.x>=s.f-1&&f.x<endOf(s):f.x===s.x)||{f:f.x,e:f.x+180,k:'',t:''};return{b:f.b,x:f.x,f:f.m?Math.max(f.x,s.f):s.f,e:s.e,k:s.k,t:s.t,m:f.m,note:f.note||'',fav:true,id:(f.m?'m':'s')+f.b+f.x}});
-const nextIn=id=>{const o=bs(id),L=listOf(id);return L.find(s=>s.x===o.sel&&!o.done[s.x])||L.find(s=>!o.done[s.x]&&!extra(s))||null};
+// The part to offer when a book is opened: the one last in the player, else the first one without a tick, else the start of the book.
+const nextIn=id=>{const o=bs(id),L=listOf(id);return L.find(s=>s.x===o.sel)||L.find(s=>!o.done[s.x]&&!extra(s))||L.find(s=>!extra(s))||null};
+// The parts that play after this one. A tick only says that a part was heard, so ticked parts play too.
+const after=i=>{const L=by[i.b].L;return L.slice(L.findIndex(s=>s.x===i.x)+1).filter(s=>(!st.short||s.s)&&!s.w===!i.w)};
 
 // ---- exact times in MP3 files ----
 // Browsers only guess where a time sits inside a long MP3, and can land many seconds away.
@@ -753,9 +756,8 @@ async function hold(i,must){
  }catch(e){if(must)throw e}
 }
 function ahead(){
- const i=P;if(!i||i.over)return[];let L,k;
- if(i.fav){L=(i.q?Q:favList()).filter(f=>has[f.b]);k=L.findIndex(f=>f.id===i.id);if(N)L=L.concat(L)}
- else{const o=bs(i.b);L=listOf(i.b).filter(s=>s.x===i.x||!o.done[s.x]&&!s.w===!i.w);k=L.findIndex(s=>s.x===i.x)}
+ const i=P;if(!i)return[];if(!i.fav)return after(i).slice(0,3);
+ let L=(i.q?Q:favList()).filter(f=>has[f.b]);const k=L.findIndex(f=>f.id===i.id);if(N)L=L.concat(L);
  return L.slice(k+1,k+4);
 }
 let holding=null;
@@ -840,7 +842,7 @@ function rest(){
 }
 function unsil(){if(!sil)return;sil=null;au.loop=false;try{MS.setPositionState();MS.playbackState='none'}catch(e){}}
 // Shows on the lock screen where the part was paused.
-function spot(){if(!sil||!P||P.over)return;try{const d=Math.max(1,endOf(P)-P.f);MS.playbackState='paused';MS.setPositionState({duration:d,position:Math.min(d,Math.max(0,now()-P.f)),playbackRate:1})}catch(e){}}
+function spot(){if(!sil||!P)return;try{const d=Math.max(1,endOf(P)-P.f);MS.playbackState='paused';MS.setPositionState({duration:d,position:Math.min(d,Math.max(0,now()-P.f)),playbackRate:1})}catch(e){}}
 const tell=t=>{$('dm').textContent=t||'';$('dm').hidden=!t;$('dr').hidden=true};
 const go=()=>{const u=url,p=au.play();if(p)p.catch(e=>{
  if(e&&e.name==='AbortError'||u!==url||!want)return;
@@ -849,7 +851,7 @@ const go=()=>{const u=url,p=au.play();if(p)p.catch(e=>{
 // When the sound does not start or stops moving: try again from the same place, first from memory, then from the saved file.
 let tries=0,trying=false,still=0,wd=-2;
 async function recover(why){
- if(trying||!P||P.over||!has[P.b])return;if(why)gone=why;
+ if(trying||!P||!has[P.b])return;if(why)gone=why;
  if(away){jot('waiting for the call or alarm to end');want=false;tries=0;if(!cut)cut={k:key(P),at:Date.now()};mark();dock();night();return}
  if(tries>=3){fail();return}
  trying=true;tries++;if(tries>1)plain=key(P);const i=P,t=seen!==null&&seen>=i.f&&seen<endOf(i)?seen:i.f;tell('The sound stopped. Starting it again.');
@@ -868,7 +870,7 @@ let beat=Date.now();
 setInterval(()=>{
  const gap=Date.now()-beat;beat=Date.now();if(gap>15000)jot('page was asleep for '+(gap<9e4?Math.round(gap/1000)+' seconds':Math.round(gap/6e4)+' minutes'));
  if(sil&&!au.paused&&Date.now()-sil.at>REST)au.pause();
- if(!want||trying||busyLoad||!P||P.over||!has[P.b]){still=0;return}
+ if(!want||trying||busyLoad||!P||!has[P.b]){still=0;return}
  const t=live()?au.currentTime:-1;if(t!==wd){wd=t;still=0;return}
  if(++still>=3){still=0;recover(au.error||Error(live()?'sound not moving':'not ready'))}
 },2000);
@@ -885,7 +887,7 @@ function setItem(i,play,fresh){
 }
 // nat: the part played to its end by itself. Repeat works only then, so Next always moves on.
 function finish(nat){
- const i=P;if(!i||i.over)return;let n;
+ const i=P;if(!i)return;let n;
  if(nat&&i.w&&by[i.b].d){const d=st.daily[i.b]||{n:0,last:''};if(d.last!==today()){st.daily[i.b]={n:d.n+1,last:today()};keep()}}
  if(!i.fav&&has[i.b])heard(bs(i.b),i,nat?1e9:0);
  if(N&&N.left<=0){endNight();return}
@@ -894,13 +896,13 @@ function finish(nat){
  if(i.fav){
   const L=(i.q?Q:favList()).filter(f=>has[f.b]),k=L.findIndex(f=>f.id===i.id);n=L[k+1]||(N?L[0]:null);
   if(!n){want=false;au.pause()}else setItem(n,want,true)}
- else{const o=bs(i.b);o.done[i.x]=1;o.pos=0;const L=listOf(i.b),k=L.findIndex(s=>s.x===i.x);if(nat&&extra(i))for(const s of by[i.b].L)if(!s.w&&s.f>=i.f-1&&endOf(s)<=endOf(i)+1){o.done[s.x]=1;heard(o,s,1e9)}
-  n=L.slice(k+1).find(s=>!o.done[s.x]&&!s.w===!i.w)||null;o.sel=n?n.x:null;touch(i.b);if(n)setItem(n,want,true);else{want=false;au.pause();P=nextIn(i.b);if(P)setItem(P,false);else P={...i,over:true}}}
+ else{const o=bs(i.b);o.done[i.x]=1;o.pos=0;if(nat&&extra(i))for(const s of by[i.b].L)if(!s.w&&s.f>=i.f-1&&endOf(s)<=endOf(i)+1){o.done[s.x]=1;heard(o,s,1e9)}
+  n=after(i)[0]||null;o.sel=n?n.x:null;touch(i.b);if(n)setItem(n,want,true);else{want=false;au.pause();P=nextIn(i.b);if(P)setItem(P,false)}}
  draw();
 }
-const live=()=>P&&!P.over&&loaded===P.b&&cued===key(P);
+const live=()=>P&&loaded===P.b&&cued===key(P);
 // Seconds heard of each part, never more than its length.
-const heard=(o,s,d)=>{const h=o.h||(o.h={}),l=endOf(s)-s.f;h[s.x]=Math.min(l,Math.round(((h[s.x]||0)+d)*10)/10)};
+const heard=(o,s,d)=>{const h=o.h||(o.h={}),l=endOf(s)-s.f;h[s.x]=Math.min(l,Math.round(((h[s.x]??(o.done[s.x]?l:0))+d)*10)/10)};
 const heardOf=(id,s)=>{const o=bs(id),h=o.h&&o.h[s.x];return o.done[s.x]?(h===undefined?endOf(s)-s.f:h):h||0};
 let hAt=0,raw=null;
 function count(){
@@ -1060,7 +1062,7 @@ const heardAll=(id,l)=>{l=l.filter(s=>!extra(s));const w=l.find(s=>s.w),p=l.redu
 const mins=l=>Math.round(total(l)/60);
 const favKey=(b,x)=>'s'+b+x;
 const isFav=(b,x)=>{const f=st.favs[favKey(b,x)];return !!f&&!f.del};
-const same=i=>P&&!P.over&&key(P)===key(i);
+const same=i=>P&&key(P)===key(i);
 function settle(){if(SP[st.view]){Q=st.view===NIGHT?[]:LIST[st.view]();P=Q[0]||null}else P=nextIn(st.view);if(P)setItem(P,false)}
 function shelf(){
  for(const t of document.querySelectorAll('#top button')){const v=t.dataset.v;if((SP[v]?v:'')===(SP[st.view]?st.view:''))t.setAttribute('aria-current','true');else t.removeAttribute('aria-current');if(!SP[v])t.dataset.v=st.book}
@@ -1131,18 +1133,18 @@ function dock(){
  const i=P,d=$('dock');d.hidden=!i;VD.hidden=!(i&&au===VD&&loaded===i.b&&(want||seen>i.f+.2)); // no black box before a video is played
  if(!i)return;
  const b=by[i.b],ok=has[i.b];d.style.setProperty('--d',b.c);
- $('dt').textContent=i.over?'You have heard all of these sections':i.m?'Moment from '+hms(i.f)+': '+i.t:i.t;
+ $('dt').textContent=i.m?'Moment from '+hms(i.f)+': '+i.t:i.t;
  $('gt').setAttribute('aria-label','Show in the list: '+$('dt').textContent);
- $('ds').textContent=ok?'':b.s+(i.over?'':', stop at '+(i.e?hms(i.e):'the end'));
- const z=$('ez');z.hidden=i.over||!ok||!WPM[i.b];z.setAttribute('aria-checked',!!st.easy);
- $('k').innerHTML=i.over?'':ok?`<input type="range" id="sk" min="0" max="1000" step="1" aria-label="Move forward or backward in this section"><button id="back">−15s</button><button id="pp" class="m">${want?'Pause':'Play'}</button><button id="fwd">+15s</button><button id="next">Next</button>${i.mine?au===VD&&by[i.b].v?'<button id="fs">Full screen</button>':'':'<button id="mom">Save moment</button>'}<label class="sl"><small>Repeat</small><select id="rp">${REP.map(([v,t])=>`<option value="${v}"${v===rep.n?' selected':''}>${t}</option>`).join('')}</select></label><label class="sl"><small>Speed</small><select id="rate">${RATES.map(r=>`<option value="${r}"${r===st.rate?' selected':''}>${r}x</option>`).join('')}</select></label>`:`<a class="btn m" href="${yt(i)}" target="_blank" rel="noopener">Open on YouTube</a>${i.fav?'':'<button id="next">Done, next</button>'}`;
+ $('ds').textContent=ok?'':b.s+', stop at '+(i.e?hms(i.e):'the end');
+ const z=$('ez');z.hidden=!ok||!WPM[i.b];z.setAttribute('aria-checked',!!st.easy);
+ $('k').innerHTML=ok?`<input type="range" id="sk" min="0" max="1000" step="1" aria-label="Move forward or backward in this section"><button id="back">−15s</button><button id="pp" class="m">${want?'Pause':'Play'}</button><button id="fwd">+15s</button><button id="next">Next</button>${i.mine?au===VD&&by[i.b].v?'<button id="fs">Full screen</button>':'':'<button id="mom">Save moment</button>'}<label class="sl"><small>Repeat</small><select id="rp">${REP.map(([v,t])=>`<option value="${v}"${v===rep.n?' selected':''}>${t}</option>`).join('')}</select></label><label class="sl"><small>Speed</small><select id="rate">${RATES.map(r=>`<option value="${r}"${r===st.rate?' selected':''}>${r}x</option>`).join('')}</select></label>`:`<a class="btn m" href="${yt(i)}" target="_blank" rel="noopener">Open on YouTube</a>${i.fav?'':'<button id="next">Done, next</button>'}`;
  prog();
  try{if(ok&&'mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:i.t,artist:sil&&!au.paused?'Paused. Press the button to go on.':b.t});}}catch(e){}
 }
 const REP=[[0,'Off'],[3,'3 times'],[5,'5 times'],[10,'10 times'],[21,'21 times'],[-1,'Non-stop']];
 let drag=false;
 function prog(){
- if(!P||!has[P.b]||P.over)return;const sk=$('sk'),e=endOf(P),len=e-P.f,on=live();if(!sk||busyLoad&&!on)return;
+ if(!P||!has[P.b])return;const sk=$('sk'),e=endOf(P),len=e-P.f,on=live();if(!sk||busyLoad&&!on)return;
  if(!drag)sk.value=on?Math.min(1000,(now()-P.f)/len*1000):0;
  const t=Math.max(0,sk.value/1000*len);sk.style.setProperty('--p',sk.value/10+'%');sk.setAttribute('aria-valuetext',hms(t)+' of '+hms(len));
  const qn=P.q&&Q.length>1?Q.findIndex(q=>q.id===P.id)+1:0;
@@ -1176,11 +1178,11 @@ document.addEventListener('click',e=>{
  else if(a=q('[data-go]')){
   const i=SP[st.view]?LIST[st.view===NIGHT?'na':st.view]().concat(st.view===MORN?dailyList():[]).find(f=>f.id===a.dataset.go):by[st.view].L.find(s=>s.x===+a.dataset.go);if(!i)return;
   if(has[i.b]&&i.q)playQ(i,st.view===NIGHT||i.q==='d'?[i]:LIST[st.view]());
-  else if(has[i.b]){if(!i.fav){const o=bs(i.b);if(o.done[i.x]){if(!o.h||o.h[i.x]===undefined)heard(o,i,1e9);delete o.done[i.x]}}setItem(i,true,true);draw()}
+  else if(has[i.b]){setItem(i,true,true);draw()}
   else{if(!want)setItem(i,false);draw();say('Add the audio file for '+by[i.b].t+' first. Then tap the section again.');$('own').scrollIntoView({block:'center',behavior:'smooth'})}
  }
  else if(a=q('[data-star]')){star(a.dataset.star,a.dataset.b,+a.dataset.x,a.dataset.star[0]==='m');const k=a.dataset.star;draw();[...document.querySelectorAll('[data-star]')].find(s=>s.dataset.star===k)?.focus({preventScroll:true})}
- else if(a=q('[data-tick]')){const o=bs(st.view),x=+a.dataset.tick;const s=by[st.view].L.find(s=>s.x===x);if(o.done[x]){delete o.done[x];if(o.h)delete o.h[x]}else{o.done[x]=1;heard(o,s,1e9)}touch(st.view);if(!want)settle();draw();document.querySelector(`[data-tick="${x}"]`)?.focus({preventScroll:true})}
+ else if(a=q('[data-tick]')){const o=bs(st.view),x=+a.dataset.tick;const s=by[st.view].L.find(s=>s.x===x);if(o.done[x]){delete o.done[x];if(o.h)delete o.h[x]}else{o.done[x]=1;heard(o,s,1e9);if(o.sel===x)o.sel=null}touch(st.view);if(!want)settle();draw();document.querySelector(`[data-tick="${x}"]`)?.focus({preventScroll:true})}
  else if(a=q('[data-nt]')){const k=a.dataset.nt;if(st.night.off[k])delete st.night.off[k];else st.night.off[k]=1;keep();draw();document.querySelector(`[data-nt="${k}"]`)?.focus({preventScroll:true})}
  else if(a=q('[data-min]')){st.night.min=+a.dataset.min;keep();draw();document.querySelector(`[data-min="${st.night.min}"]`).focus({preventScroll:true})}
  else if(a=q('[data-mm],[data-mn]')){const w=a.dataset.mm?'mm':'mn',r=mine.find(r=>r.id===a.dataset[w]),f=w==='mm'?'m':'n';r[f]=r[f]?0:1;saveMine().catch(()=>{});draw();document.querySelector(`[data-${w}="${r.id}"]`).focus({preventScroll:true})}
