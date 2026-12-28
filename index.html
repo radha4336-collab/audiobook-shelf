@@ -88,7 +88,7 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 <main class="in page"><details id="order"><summary>Listening order: all 24 books</summary><div id="seq"></div></details><div class="bar" id="bar" role="group" aria-label="Which list"><button id="all"></button><button id="short"></button></div>
 <div id="list"></div><p class="note" id="n"></p>
 <details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites and notes as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details>
-<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, call fix. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
+<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, 11 AM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
 <audio id="au" preload="metadata"></audio>
 <footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="hd"><div><div id="dt"></div><div id="ds"></div></div><button id="ez" role="switch" aria-checked="true" aria-label="Easy listening">Easy<i></i></button></div><div class="k" id="k"></div></div></footer>
 <section id="nt" role="dialog" aria-label="Night mode" hidden><p id="n1"></p><p id="n2" role="status"></p><div><button id="np">Pause</button><button id="nn">Next part</button><button id="nx">Close</button></div></section>
@@ -916,7 +916,7 @@ for(const el of [AU,VD]){
  });
  on('ended',()=>{if(!sil&&live()){count();if(live())finish(true)}});
  on('play',()=>{if(!sil&&P&&!want){want=true;dock()}});
- on('pause',()=>{if(!sil&&want&&!au.ended&&live()&&au.currentTime>0&&au.readyState>1){jot('stopped by the phone');cut={k:key(P),at:Date.now()};want=false;mark();dock()}});
+ on('pause',()=>{if(sil&&!want)jot('silence stopped');if(!sil&&want&&!au.ended&&live()&&au.currentTime>0&&au.readyState>1){jot('stopped by the phone');cut={k:key(P),at:Date.now(),hit:Date.now()-moved<1500};want=false;mark();dock()}});
  on('error',()=>{if(sil||!url||!loaded)return;const e=au.error;if(want)recover(Error('player '+(e?e.code+' '+(e.message||''):'')));else{cued=null;loaded=null;drop()}});
 }
 const mark=()=>{if(!live())return;if(!P.fav)bs(P.b).pos=seen!==null?Math.max(seen,P.f):now();if(!by[P.b].mine)touch(P.b)};
@@ -931,7 +931,7 @@ const step=d=>()=>{if(P&&live())jump(Math.min(now()+d,Math.max(P.f,endOf(P)-1)))
 // So as soon as the alarm or the call is over, the sound goes on from the same place. If it was already paused, only the silence goes on.
 // The phone can refuse for some seconds after a call. The player keeps its sound meanwhile, because without it the lock screen loses its buttons.
 // After more than CUT the sound does not start by itself.
-const CUT=36e5,AS=navigator.audioSession,AGAIN=[700,1500,3000,5000,8000];let cut=null,away=0;
+const CUT=36e5,AS=navigator.audioSession,AGAIN=[700,1500,3000,5000,8000];let cut=null,away=0,moved=0;
 function ended(n){
  if(away||!P||!au.paused)return;const q=sil&&!want;
  if(q?Date.now()-sil.at>REST:!cut||cut.k!==key(P)||Date.now()-cut.at>CUT||!live()||want)return;
@@ -939,10 +939,12 @@ function ended(n){
  if(p)p.then(()=>{if(!q&&u===au.src){want=true;tries=0;tell('');dock();night()}},e=>{jot('not allowed yet: '+e.name);if(u===au.src&&n<AGAIN.length)setTimeout(()=>ended(n+1),AGAIN[n])});
 }
 if(AS&&AS.addEventListener)AS.addEventListener('statechange',()=>{ // a stop from before the call, such as earphones pulled out, stays a stop
- const s=AS.state;jot('phone sound: '+s);
+ const s=AS.state;jot('phone sound: '+(s||'changed'));moved=Date.now();if(cut&&moved-cut.at<1500)cut.hit=true;
  if(s==='interrupted'){away=Date.now();if(cut&&away-cut.at>3000)cut=null}else if(away){away=0;setTimeout(()=>ended(0),300)}
 });
 // A phone call or earphones pulled out can send "pause" too, but those also stop the silence. So wait a moment, and play only if the silence still runs.
+// iPhone does not say what the change was, and about 12 seconds into a call it puts the page to sleep until the app is opened. So when the app is opened within CUT, go on then.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cut&&cut.hit)setTimeout(()=>{if(!document.hidden&&cut&&cut.hit&&!sil)ended(0)},1000)});
 const goOn=()=>{const q=sil;if(q&&!au.paused&&Date.now()-q.at>500)setTimeout(()=>{if(sil===q&&!want&&!au.paused)toggle()},300)};
 const keys=()=>{if('mediaSession' in navigator)for(const [n,f] of [['play',()=>{jot('Play button');if(!want)toggle()}],['pause',()=>{jot('Pause button');if(want)toggle();else goOn()}],['nexttrack',step(-15)],['previoustrack',step(15)],['seekbackward',step(-15)],['seekforward',step(15)]])try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};
 $('lg').addEventListener('toggle',()=>{$('lt').textContent=diary.slice().reverse().join('\n')||'Nothing yet.'});
