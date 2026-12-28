@@ -16,9 +16,9 @@ button,.btn{font:inherit;font-weight:700;color:inherit;background:none;border:2p
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 html{scroll-padding-top:76px}
 #top{position:sticky;top:0;z-index:4;background:#2b1d17;color:#f8efe9}
-#top div{max-width:820px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px}
+#top div{max-width:820px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px}
 #top button{border:0;border-radius:10px;min-height:56px;padding:5px 0;flex-direction:column;gap:2px;font-size:13px;line-height:1.1;white-space:nowrap}
-@media(max-width:389px){#top button{font-size:12px}}
+@media(max-width:439px){#top button{font-size:12px}}@media(max-width:379px){#top button{font-size:11px}}
 #top svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #top [aria-current]{background:#f8efe9;color:#2b1d17}
 #shelf{background:#2b1d17;padding:6px 0 0}
@@ -63,7 +63,7 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 .my .go{grid-column:2/4}.chips{grid-column:2/4;display:flex;gap:8px;flex-wrap:wrap}.chips button{min-height:44px;padding:4px 14px;font-size:15px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #bk{border-top:1px solid var(--line);margin-top:22px;font-size:15px}#bk summary{cursor:pointer;font-weight:700;min-height:48px;padding:12px 0}#bk p{margin:0 0 10px}#bk label{display:block;margin:18px 0 6px}#bk textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:var(--tint);border:2px solid var(--line);border-radius:10px;padding:8px;margin-bottom:10px}#bm{font-weight:700;padding-top:10px}
 #tm{font-weight:700;font-size:19px;margin-bottom:6px!important}
-#vd{display:block;width:100%;max-height:36vh;background:#000}
+#vd{cursor:pointer;display:block;width:100%;max-height:36vh;background:#000}
 #nt{position:fixed;inset:0;z-index:9;background:#000;color:#8d8580;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
 #nt p{margin:0;max-width:22em}#n1{font-size:22px;font-weight:700;line-height:1.25}#nt div{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(320px,100%);margin-top:40px}#nt button{border-color:#3a3532;min-height:64px}#np{grid-column:1/3;min-height:110px!important;font-size:24px}.end #np,.end #nn{display:none}.end #nx{grid-column:1/3}
 .note{color:var(--soft);font-size:15px;margin:22px 0 0}.empty{padding:26px 0;font-size:18px}
@@ -76,7 +76,7 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 .k{display:flex;gap:8px;flex-wrap:wrap}.k>*{flex:1 1 20%;border-color:#ffffff59;padding:6px 8px;color:#fff}.k #mom,.k #fs,.k .sl{flex:1 1 28%;font-size:15px;line-height:1.15;min-height:52px}.k .m{background:#fff;color:#1f1613;border-color:#fff;flex-grow:1.6}
 #sk{flex:1 1 100%!important;padding:0!important;height:44px;margin:-8px 0 0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}#sk::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--d,#fff) var(--p,0%),#ffffff40 var(--p,0%))}#sk::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--d,#fff) var(--p,0%),#ffffff40 var(--p,0%))}#sk::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:0}#sk::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0}.sl{display:block;position:relative;border:2px solid #ffffff59;border-radius:10px;padding:0!important}.sl small{position:absolute;left:10px;top:5px;font-size:13px;color:#dccdc5;pointer-events:none}.sl select{font:inherit;font-size:16px;font-weight:700;color:#fff;background:none;border:0;width:100%;height:48px;padding:20px 4px 2px 6px}.sl option{color:#1f1613;background:#fff}
 </style></head><body>
-<nav id="top" class="page" aria-label="Pages"><div><button data-v="feeling"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 3 15-4 1z"/></svg>Books</button><button data-v="morning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 5v4M4 10l2 2M20 10l-2 2"/></svg>Morning</button><button data-v="night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 0 1 10 4a8.500 8.500 0 1 0 10 10z"/></svg>Night</button><button data-v="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18v3M5 11a7 7 0 0 0 14 0"/><rect x="8.500" y="3" width="7" height="12" rx="3.500"/></svg>My audios</button><button data-v="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg>Favourites</button></div></nav>
+<nav id="top" class="page" aria-label="Pages"><div><button data-v="feeling"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 3 15-4 1z"/></svg>Books</button><button data-v="morning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 5v4M4 10l2 2M20 10l-2 2"/></svg>Morning</button><button data-v="night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 0 1 10 4a8.500 8.500 0 1 0 10 10z"/></svg>Night</button><button data-v="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18v3M5 11a7 7 0 0 0 14 0"/><rect x="8.500" y="3" width="7" height="12" rx="3.500"/></svg>My audios</button><button data-v="video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>My videos</button><button data-v="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg>Favourites</button></div></nav>
 <div id="shelf" class="page"><nav id="row" aria-label="Books"></nav><div id="plank"></div></div>
 <header id="head" class="page"><div class="in">
 <h1 id="h"></h1><p id="by"></p>
@@ -601,7 +601,7 @@ for(const b of B){by[b.id]=b;let p='';b.L=[];for(const r of b.S)typeof r==='stri
 const extra=s=>!!s.w&&!by[s.b].d;
 // iPhone and iPad (WebKit) keep the files of a page inside another page only until the app that shows it is closed.
 const SHORT=self!==top&&(/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)?'Safari or the Claude app':'';
-const RATES=[.5,.6,.7,.8,.9,1,1.1,1.25,1.5,1.75,2],FAV='fav',NIGHT='night',MORN='morning',MINE='mine',SP={fav:1,night:1,morning:1,mine:1},AU=$('au'),VD=$('vd');
+const RATES=[.5,.6,.7,.8,.9,1,1.1,1.25,1.5,1.75,2],FAV='fav',NIGHT='night',MORN='morning',MINE='mine',VIDEO='video',SP={fav:1,night:1,morning:1,mine:1,video:1},AU=$('au'),VD=$('vd');
 let au=AU; // the element in use: sound, or the picture box for the person's own videos
 // st: view, book (last one opened), short, rate, night{min,off}, morn{day,salt,keys,last}, books{id:{done,sel,pos,at,h:{start:seconds heard}}}, favs{key:{b,x,t,note,at,del}}
 let st={view:B[0].id,book:B[0].id,night:{min:30,off:{}},daily:{},morn:{day:'',salt:0,keys:[],last:{}},short:false,rate:1,easy:true,books:{},favs:{},favAt:0};
@@ -934,7 +934,8 @@ const qi=(s,q)=>({...s,fav:true,q,id:q+s.b+s.x});
 let mine=[],ready=false; // mine: {id,t,v,len,size,m,n,tmp}
 const lenM=n=>n<=0?'0 min':n<60?'under 1 min':n<3570?Math.round(n/60)+' min':Math.floor(Math.round(n/60)/60)+' h'+(Math.round(n/60)%60?' '+Math.round(n/60)%60+' min':'');
 const myItem=(r,q)=>({b:r.id,x:0,f:0,e:0,k:'',t:r.t,p:'',mine:true,fav:true,q,id:q+r.id});
-const myList=()=>mine.map(r=>myItem(r,'o'));
+// The person's own files: sound in My audios, films in My videos.
+const myList=()=>mine.filter(r=>!r.v).map(r=>myItem(r,'o')),vidList=()=>mine.filter(r=>r.v).map(r=>myItem(r,'o'));
 const nightAll=()=>NL.map(part).map(s=>qi(s,'n')).concat(mine.filter(r=>r.n).map(r=>myItem(r,'n')));
 const nightList=()=>nightAll().filter(i=>has[i.b]&&!st.night.off[i.b+':'+i.x]);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -954,7 +955,7 @@ function mix(again){
 const mornList=()=>{mix();return mine.filter(r=>r.m).map(r=>myItem(r,'m')).concat(st.morn.keys.map(part).filter(s=>s&&has[s.b]).map(s=>qi(s,'m')))};
 const dailyList=()=>B.filter(b=>b.d).map(b=>({...qi(b.L[0],'d'),t:b.t}));
 const dayText=id=>{const d=st.daily[id];return d&&d.n?(d.last===today()?', heard today':', not heard today yet')+', '+d.n+(d.n>1?' days':' day')+' so far':', not heard today yet'};
-const LIST={fav:favList,night:nightList,morning:mornList,mine:myList,na:nightAll};
+const LIST={fav:favList,night:nightList,morning:mornList,mine:myList,video:vidList,na:nightAll};
 function playQ(i,list){Q=list;setItem(i,true,true);draw()}
 function startNight(){
  const L=nightList();if(!L.length)return;
@@ -976,10 +977,10 @@ const probe=f=>new Promise(ok=>{
  const end=()=>{if(done)return;done=true;const o={d:Number.isFinite(v.duration)?v.duration:0,v:v.videoWidth>0,ok:v.readyState>0};URL.revokeObjectURL(u);v.removeAttribute('src');ok(o)};
  v.preload='metadata';v.muted=true;v.playsInline=true;v.onerror=end;v.onloadedmetadata=()=>{if(Number.isFinite(v.duration))end();else{v.ondurationchange=()=>{if(Number.isFinite(v.duration))end()};v.currentTime=1e7;setTimeout(end,5000)}};setTimeout(end,20000);v.src=u;v.load()});
 async function addMine(files){
- const out=[];
+ const out=[],view=st.view,where=v=>(v?VIDEO:MINE)===view?'':' It is in '+(v?'My videos.':'My audios.');
  for(const f of files){
   say(out.concat('Saving '+f.name+'. Keep this page open.').join('\n'));
-  if(mine.some(r=>r.name===f.name&&r.size===f.size)){out.push(f.name+': is already here.');continue}
+  const old=mine.find(r=>r.name===f.name&&r.size===f.size);if(old){out.push(f.name+': is already saved.'+where(old.v));continue}
   let x=null;try{x=await scan(f)}catch(e){}
   const p=x?{d:x.dur,ok:true}:await probe(f);
   if(!p.ok){out.push(f.name+': this device cannot open it. Choose an audio or video file.');continue}
@@ -989,7 +990,7 @@ async function addMine(files){
   try{
    if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
    const g=await save(id,f,q=>say(out.concat('Saving '+f.name+': '+Math.round(q*100)+'%. Keep this page open.').join('\n')));await run('readwrite',s=>s.put(x||{size:f.size},'i:'+id));forget(id);mem[id]=g;mine.push(r);reg(r);await saveMine();
-   out.push(r.t+': saved.');
+   out.push(r.t+': saved.'+where(r.v));
   }catch(e){r.tmp=1;if(!mine.includes(r))mine.push(r);reg(r);wipe(id).catch(()=>{});out.push(r.t+': ready to play now, but this device had no room to keep it. You will need to choose it again next time.')}
  }
  say(out.join('\n'));$('file').value='';if(!want){P=null;settle()}draw();
@@ -1006,7 +1007,7 @@ async function add(files){
   if(!d){out.push(f.name+': could not be opened. Choose an audio or video file.');continue}
   let b=B.filter(b=>Math.abs(b.len-d)<=90).sort((a,c)=>Math.abs(a.len-d)-Math.abs(c.len-d))[0],off=false;
   if(!b&&files.length===1&&by[view]&&!has[view]){b=by[view];off=true}
-  if(!b){out.push(f.name+': its length ('+hms(d)+') does not match any book here. To keep your own audio or video, open My audios at the top.');continue}
+  if(!b){out.push(f.name+': its length ('+hms(d)+') does not match any book here. To keep your own audio or video, open My audios or My videos at the top.');continue}
   forget(b.id);mem[b.id]=f;has[b.id]=true;tell('');if(loaded===b.id){want=false;au.pause();loaded=null;drop()}first=first||b.id;
   try{
    if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
@@ -1052,7 +1053,7 @@ function row(i){
  if(i.mine)return myRow(i);
  return`<li class="${d?'done ':''}${i.q==='n'?(st.night.off[i.b+':'+i.x]?'off ':'inn '):''}${same(i)?'cur':''}">${i.q==='n'?tickN(i):i.fav?`<i class="dot" style="--b:${by[i.b].c}"></i>`:`<button class="tick" data-tick="${i.x}" aria-pressed="${!!d}" aria-label="Done: ${esc(t)}">✓</button>`}<button class="go" data-go="${i.fav?i.id:i.x}"><b>${esc(t)}</b><span>${esc(sub)}</span></button><button class="star" data-star="${fk}" data-b="${i.b}" data-x="${i.x}" aria-pressed="${on}" aria-label="Favourite: ${esc(t)}">${on?'★':'☆'}</button>${i.fav&&!i.q?`<input data-note="${i.id}" id="nt-${i.id}" aria-label="Your note" placeholder="Add a note" maxlength="300" value="${esc(i.note)}">`:''}</li>`;
 }
-const HEAD={fav:['Favourites','From every book, in one list','#ffe08a'],night:['Night','A dark screen that stops by itself','#171c33'],morning:['Morning 10 minutes','','#ff9e7a'],mine:['My audios','Your own audio and video files','#8ecfc0']};
+const HEAD={fav:['Favourites','From every book, in one list','#ffe08a'],night:['Night','A dark screen that stops by itself','#171c33'],morning:['Morning 10 minutes','','#ff9e7a'],mine:['My audios','Your own audio files','#8ecfc0'],video:['My videos','Your own videos, to watch any time','#f2a6c8']};
 function draw(){
  const V=st.view,sp=SP[V],F=V===FAV,b=by[V],R=document.documentElement.style;shelf();
  R.setProperty('--c',sp?HEAD[V][2]:b.c);R.setProperty('--hc',V===NIGHT?'#f3efff':'#1f1613');R.colorScheme=V===NIGHT?'dark':'';
@@ -1068,15 +1069,15 @@ function draw(){
   const L=nightAll().filter(i=>has[i.b]),on=nightList(),miss=[...new Set(NL.map(k=>part(k).b))].filter(id=>!has[id]);
   $('w').textContent='Plays only bedtime parts. In the last 1½ minutes the sound goes down slowly, then it stops.';
   $('list').innerHTML=L.length?`<h2>Stop after</h2><div class="bar tight" role="group" aria-label="Stop after">${[15,30,45,60].map(m=>`<button data-min="${m}" aria-pressed="${st.night.min===m}">${m} min</button>`).join('')}</div><div class="bar"><button id="gn" class="big"${on.length?'':' disabled'}>Start night mode</button></div><h2>What plays: ${lenM(on.reduce((n,i)=>n+dur(i),0))}, then again from the top</h2>${ol(L)}`:'<p class="empty">Add the audio of a book with bedtime parts first. Feeling Is the Secret has the most.</p>';
-  $('n').textContent=(L.length?'Untick a part to leave it out. ':'')+'To hear your own affirmations here, open My audios and tap Night beside each one.'+(miss.length?' More bedtime parts are ready in: '+miss.map(id=>by[id].s).join(', ')+'. Add their audio to use them.':'');
+  $('n').textContent=(L.length?'Untick a part to leave it out. ':'')+'To hear your own affirmations here, open My audios or My videos and tap Night beside each one.'+(miss.length?' More bedtime parts are ready in: '+miss.map(id=>by[id].s).join(', ')+'. Add their audio to use them.':'');
  }else if(V===MORN){
   const L=mornList(),D=dailyList();$('w').textContent=L.length?'The mix: '+L.length+' parts, '+lenM(L.reduce((n,i)=>n+dur(i),0)):'';
   $('list').innerHTML=(ready?'<h2>Every day</h2>'+D.map(i=>has[i.b]?ol([i]):`<p>${esc(i.t)}, ${lenM(dur(i))}. Add its audio once, then play it here every day.</p><button data-v="${i.b}">Open ${esc(i.t)}</button>`).join('')+'<h2>Today\'s mix</h2>':'')+(L.length?`<div class="bar"><button id="gm" class="big">Play this morning</button></div><div class="sp"></div>${ol(L)}<div class="bar"><button id="mx">Give me another mix</button></div>`:ready?noAudio:'');
   $('n').textContent='The mix uses only books whose audio is saved here, so it gets better as you add more. To start with your own affirmation, open My audios and tap Morning beside it.';
- }else if(V===MINE){
-  const L=myList();$('w').textContent=L.length?L.length+(L.length>1?' files, ':' file, ')+lenM(mine.reduce((n,r)=>n+r.len,0)):'';
-  $('list').innerHTML=L.length?`<div class="bar"><button id="gp">Play all</button></div><div class="sp"></div>${ol(L)}`:`<p class="empty">Nothing here yet. Choose your affirmation audios or videos above. You can add more any time.</p>`;
-  $('n').textContent='Tap Morning or Night to add a file to that list too. Files stay on this device only, so add them once on your phone and once on your computer. Keep your original files as well.';
+ }else if(V===MINE||V===VIDEO){
+  const L=LIST[V](),vid=V===VIDEO;$('w').textContent=L.length?L.length+(vid?L.length>1?' videos, ':' video, ':L.length>1?' files, ':' file, ')+lenM(L.reduce((n,i)=>n+by[i.b].len,0)):'';
+  $('list').innerHTML=L.length?`<div class="bar"><button id="gp">Play all</button></div><div class="sp"></div>${ol(L)}`:`<p class="empty">Nothing here yet. Choose your ${vid?'videos':'affirmation audios'} above. You can add more any time.</p>`;
+  $('n').textContent=(vid?'Tap the picture while a video plays to see it in full screen. ':'')+'Tap Morning or Night to add a file to that list too. '+(vid?'At night, only the sound of a video plays. ':'')+'Files stay on this device only, so add them once on your phone and once on your computer. Keep your original files as well.';
  }else{
   const o=bs(b.id),L=listOf(b.id),A=b.L.filter(s=>!extra(s)),H=A.filter(s=>s.s);
   $('w').textContent=b.w;time();
@@ -1087,15 +1088,17 @@ function draw(){
   $('list').innerHTML=h+'</ol>'+(Object.keys(o.done).length||Object.keys(o.h||{}).length?'<p><button id="reset">Clear my ticks and time for this book</button></p>':'');
   $('n').textContent='The full recording is '+lenM(b.len)+'. '+(b.n||'')+(has[b.id]?'':' Add this book\'s audio file above, then tap any section to play it. Until then, the button below opens the section on YouTube, which will not stop by itself.');
  }
- const S=B.filter(b=>has[b.id]),ask=V===MINE||(F?!S.length:!has[V]),g=$('mng');
- $('fl').textContent=V===MINE?'Add an audio or video':F?(S.length?S.length+' of '+B.length+' books have audio here':'Add my audio files'):ask?'Add the audio file':'Audio is saved on this device';
- $('fp').textContent=V===MINE?'Choose one or many files together. They stay here until you remove them.':'Choose one or many files together. The page finds the right book by its length, and keeps the file on this device.';
+ const own=V===MINE||V===VIDEO,S=B.filter(b=>has[b.id]),ask=own||(F?!S.length:!has[V]),g=$('mng');
+ $('fl').textContent=V===VIDEO?'Add a video':V===MINE?'Add an audio':F?(S.length?S.length+' of '+B.length+' books have audio here':'Add my audio files'):ask?'Add the audio file':'Audio is saved on this device';
+ if(V===VIDEO)$('file').accept='video/*,.mp4,.mov,.m4v';else $('file').removeAttribute('accept');
+ $('fp').textContent=own?'Choose one or many files together. They are kept only on this device, until you remove them.':'Choose one or many files together. The page finds the right book by its length, and keeps the file on this device.';
  g.className=ask?'ask':'';const k=V+ask;if(g.dataset.k!==k){g.dataset.k=k;g.open=ask}
  $('rm').hidden=sp||ask;$('mt').textContent=sp||ask?'':b.t+(mem[b.id]?', '+Math.max(1,Math.round(mem[b.id].size/1048576))+' MB':'')+', is saved here'+(SHORT?' until you close '+SHORT:'')+'.';
  dock();
 }
 function dock(){
- const i=P,d=$('dock');d.hidden=!i;VD.hidden=!(i&&au===VD&&loaded===i.b);if(!i)return;
+ const i=P,d=$('dock');d.hidden=!i;VD.hidden=!(i&&au===VD&&loaded===i.b&&(want||seen>i.f+.2)); // no black box before a video is played
+ if(!i)return;
  const b=by[i.b],ok=has[i.b];d.style.setProperty('--d',b.c);
  $('dt').textContent=i.over?'You have heard all of these sections':i.m?'Moment from '+hms(i.f)+': '+i.t:i.t;
  $('ds').textContent=ok?'':b.s+(i.over?'':', stop at '+(i.e?hms(i.e):'the end'));
@@ -1146,7 +1149,7 @@ document.addEventListener('click',e=>{
  else if(id==='nx')closeNight();
  else if(id==='gm'||id==='gp'){const L=LIST[st.view]();if(L[0])playQ(L[0],L)}
  else if(id==='mx'){if(P&&P.q==='m'){want=false;au.pause()}mix(true);if(!want)settle();draw();scrollTo(0,0)}
- else if(id==='fs'){try{const f=VD.requestFullscreen||VD.webkitEnterFullscreen;const p=f&&f.call(VD);if(p)p.catch(()=>{})}catch(e){}}
+ else if(id==='fs'||e.target===VD){try{const f=VD.requestFullscreen||VD.webkitEnterFullscreen;const p=f&&!document.fullscreenElement&&f.call(VD);if(p)p.catch(()=>{})}catch(e){}}
  else if(id==='pp')toggle();
  else if(id==='next'){finish();$('next')?.focus({preventScroll:true})}
  else if(id==='back')jump(now()-15);
@@ -1164,7 +1167,7 @@ document.addEventListener('input',e=>{if(e.target.id==='sk'){drag=true;prog()}})
 document.addEventListener('change',e=>{if(e.target.id==='sk'){drag=false;if(live())jump(P.f+e.target.value/1000*(endOf(P)-P.f))}
  if(e.target.id==='rp'){rep={n:+e.target.value,c:1};prog()}
  if(e.target.id==='rate'){st.rate=+e.target.value;au.playbackRate=au.defaultPlaybackRate=pace(P?P.b:'');keep()}});
-$('file').onchange=e=>{const f=[...e.target.files];if(f.length)(st.view===MINE?addMine:add)(f)};
+$('file').onchange=e=>{const f=[...e.target.files];if(f.length)(st.view===MINE||st.view===VIDEO?addMine:add)(f)};
 
 // ---- ticks and favourites follow the person to their other devices ----
 let root=null,timer=0,busy=false;
