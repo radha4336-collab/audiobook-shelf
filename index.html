@@ -94,7 +94,7 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 <label for="gk"><b>Step 2.</b> Paste the key here.</label><input id="gu" type="text" autocomplete="username" value="audiobook-shelf" hidden><input id="gk" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button id="gc" type="submit">Turn on automatic backup</button></form>
 <button id="gn1" type="button">Save now</button> <button id="gx" type="button">Turn off on this phone</button></details>
 <details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites and notes as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details>
-<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, 8:27 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
+<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, 8:45 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
 <audio id="au" preload="metadata"></audio>
 <footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="hd"><button id="gt"><span id="dt"></span><span id="ds"></span></button><button id="ez" role="switch" aria-checked="true" aria-label="Easy listening">Easy<i></i></button></div><div class="k" id="k"></div></div></footer>
 <section id="nt" role="dialog" aria-label="Night mode" hidden><p id="n1"></p><p id="n2" role="status"></p><div><button id="np">Pause</button><button id="nn">Next part</button><button id="nx">Close</button></div></section>
@@ -686,7 +686,12 @@ let G=[];const now=()=>{if(sil)return seen===null?P?P.f:0:seen;const c=au.curren
 const endOf=i=>i.e||(loaded===i.b&&(I?I.dur:sil?sil.d:Number.isFinite(au.duration)&&au.duration))||by[i.b].len;
 const key=i=>i.b+':'+i.x+(i.fav?'f'+i.id:'');
 const listOf=id=>by[id].L.filter(s=>!st.short||s.s);
-const favList=()=>Object.values(st.favs).filter(f=>!f.del&&by[f.b]).sort((a,c)=>B.indexOf(by[a.b])-B.indexOf(by[c.b])||a.x-c.x).map(f=>{const s=by[f.b].L.find(s=>f.m?f.x>=s.f-1&&f.x<endOf(s):f.x===s.x)||{f:f.x,e:f.x+180,k:'',t:''};return{b:f.b,x:f.x,f:f.m?Math.max(f.x,s.f):s.f,e:s.e,k:s.k,t:s.t,m:f.m,note:f.note||'',fav:true,id:(f.m?'m':'s')+f.b+f.x}});
+// Favourites go book by book, as on the shelf, and inside a book by their time in the recording.
+const favOrder=(a,c)=>B.indexOf(by[a.b])-B.indexOf(by[c.b])||a.f-c.f||endOf(c)-endOf(a)||(a.id>c.id)-(a.id<c.id);
+const favList=()=>Object.values(st.favs).filter(f=>!f.del&&by[f.b]).map(f=>{const s=by[f.b].L.find(s=>f.m?f.x>=s.f-1&&f.x<endOf(s):f.x===s.x)||{f:f.x,e:f.x+180,k:'',t:''};return{b:f.b,x:f.x,f:f.m?Math.max(f.x,s.f):s.f,e:s.e,k:s.k,t:s.t,m:f.m,note:f.note||'',fav:true,id:(f.m?'m':'s')+f.b+f.x}}).sort(favOrder);
+// The favourites that play after this one, also when it has lost its star meanwhile.
+// on: the sound goes on by itself, so a favourite that lies inside the one just heard is not played a second time.
+const favAfter=(i,on)=>favList().filter(f=>has[f.b]&&favOrder(f,i)>0&&!(on&&f.b===i.b&&endOf(f)<=endOf(i)+1));
 // The part to offer when a book is opened: the one last in the player, else the first one without a tick, else the start of the book.
 const nextIn=id=>{const o=bs(id),L=listOf(id);return L.find(s=>s.x===o.sel)||L.find(s=>!o.done[s.x]&&!extra(s))||L.find(s=>!extra(s))||null};
 // The parts that play after this one. A tick only says that a part was heard, so ticked parts play too.
@@ -756,8 +761,8 @@ async function hold(i,must){
  }catch(e){if(must)throw e}
 }
 function ahead(){
- const i=P;if(!i)return[];if(!i.fav)return after(i).slice(0,3);
- let L=(i.q?Q:favList()).filter(f=>has[f.b]);const k=L.findIndex(f=>f.id===i.id);if(N)L=L.concat(L);
+ const i=P;if(!i)return[];if(!i.fav)return after(i).slice(0,3);if(!i.q)return favAfter(i,true).slice(0,3);
+ let L=Q.filter(f=>has[f.b]);const k=L.findIndex(f=>f.id===i.id);if(N)L=L.concat(L);
  return L.slice(k+1,k+4);
 }
 let holding=null;
@@ -894,8 +899,9 @@ function finish(nat){
  if(nat&&rep.n&&!N){if(rep.n<0||rep.c<rep.n){rep.c++;place(i.f);prog();return}}
  rep={n:0,c:1};
  if(i.fav){
-  const L=(i.q?Q:favList()).filter(f=>has[f.b]),k=L.findIndex(f=>f.id===i.id);n=L[k+1]||(N?L[0]:null);
-  if(!n){want=false;au.pause()}else setItem(n,want,true)}
+  if(!i.q)n=favAfter(i,nat)[0];
+  else{const L=Q.filter(f=>has[f.b]),k=L.findIndex(f=>f.id===i.id);n=L[k+1]||(N?L[0]:null)}
+  if(n)setItem(n,want,true);else{want=false;au.pause();const f=!i.q&&favList().find(f=>has[f.b]);if(f)setItem(f,false)}} // after the last favourite, the first one waits
  else{const o=bs(i.b);o.done[i.x]=1;o.pos=0;if(nat&&extra(i))for(const s of by[i.b].L)if(!s.w&&s.f>=i.f-1&&endOf(s)<=endOf(i)+1){o.done[s.x]=1;heard(o,s,1e9)}
   n=after(i)[0]||null;o.sel=n?n.x:null;touch(i.b);if(n)setItem(n,want,true);else{want=false;au.pause();P=nextIn(i.b);if(P)setItem(P,false)}}
  draw();
@@ -1063,7 +1069,7 @@ const mins=l=>Math.round(total(l)/60);
 const favKey=(b,x)=>'s'+b+x;
 const isFav=(b,x)=>{const f=st.favs[favKey(b,x)];return !!f&&!f.del};
 const same=i=>P&&key(P)===key(i);
-function settle(){if(SP[st.view]){Q=st.view===NIGHT?[]:LIST[st.view]();P=Q[0]||null}else P=nextIn(st.view);if(P)setItem(P,false)}
+function settle(){if(SP[st.view]){Q=st.view===NIGHT?[]:LIST[st.view]();P=(st.view===FAV&&Q.find(f=>has[f.b]))||Q[0]||null}else P=nextIn(st.view);if(P)setItem(P,false)}
 function shelf(){
  for(const t of document.querySelectorAll('#top button')){const v=t.dataset.v;if((SP[v]?v:'')===(SP[st.view]?st.view:''))t.setAttribute('aria-current','true');else t.removeAttribute('aria-current');if(!SP[v])t.dataset.v=st.book}
  $('row').innerHTML=B.map(b=>{const o=bs(b.id),l=b.L.filter(s=>!extra(s)),n=l.filter(s=>o.done[s.x]).length;return`<button data-v="${b.id}" style="--b:${b.c}"${st.view===b.id?' aria-current="true"':''} aria-label="${B.indexOf(b)+1}. ${esc(b.t)}${has[b.id]?', audio saved':''}"><u>${B.indexOf(b)+1}</u>${esc(b.s)}${has[b.id]?'<b class="a"></b>':''}<i style="width:${n/l.length*100}%"></i></button>`}).join('');
@@ -1082,11 +1088,11 @@ function time(){
 function row(i){
  const d=!i.fav&&bs(i.b).done[i.x],e=i.e?hms(i.e):'end';
  const t=i.m?'Moment from '+hms(i.f):i.t,fk=i.fav&&!i.q?i.id:favKey(i.b,i.x),on=i.fav&&!i.q||isFav(i.b,i.x);
- const sub=i.q?(i.q==='d'?by[i.b].by.split(',')[0]:by[i.b].s)+', '+hms(dur(i))+(i.q==='d'?dayText(i.b):''):i.fav?by[i.b].s+', '+hms(i.f)+(i.m?', in: '+i.t:''):`${hms(i.f)} to ${e}, ${i.k.toLowerCase()}`;
+ const sub=i.q?(i.q==='d'?by[i.b].by.split(',')[0]:by[i.b].s)+', '+hms(dur(i))+(i.q==='d'?dayText(i.b):''):i.fav?hms(i.f)+' to '+e+(i.m&&i.t?', in: '+i.t:''):`${hms(i.f)} to ${e}, ${i.k.toLowerCase()}`;
  if(i.mine)return myRow(i);
  return`<li class="${d?'done ':''}${i.q==='n'?(st.night.off[i.b+':'+i.x]?'off ':'inn '):''}${same(i)?'cur':''}">${i.q==='n'?tickN(i):i.fav?`<i class="dot" style="--b:${by[i.b].c}"></i>`:`<button class="tick" data-tick="${i.x}" aria-pressed="${!!d}" aria-label="Done: ${esc(t)}">✓</button>`}<button class="go" data-go="${i.fav?i.id:i.x}"><b>${esc(t)}</b><span>${esc(sub)}</span></button><button class="star" data-star="${fk}" data-b="${i.b}" data-x="${i.x}" aria-pressed="${on}" aria-label="Favourite: ${esc(t)}">${on?'★':'☆'}</button>${i.fav&&!i.q?`<input data-note="${i.id}" id="nt-${i.id}" aria-label="Your note" placeholder="Add a note" maxlength="300" value="${esc(i.note)}">`:''}</li>`;
 }
-const HEAD={fav:['Favourites','From every book, in one list','#ffe08a'],night:['Night','A dark screen that stops by itself','#171c33'],morning:['Morning 10 minutes','','#ff9e7a'],mine:['My audios','Your own audio files','#8ecfc0'],video:['My videos','Your own videos, to watch any time','#f2a6c8']};
+const HEAD={fav:['Favourites','Book by book, each in the order of its recording','#ffe08a'],night:['Night','A dark screen that stops by itself','#171c33'],morning:['Morning 10 minutes','','#ff9e7a'],mine:['My audios','Your own audio files','#8ecfc0'],video:['My videos','Your own videos, to watch any time','#f2a6c8']};
 function draw(){
  const V=st.view,sp=SP[V],F=V===FAV,b=by[V],R=document.documentElement.style;shelf();
  R.setProperty('--c',sp?HEAD[V][2]:b.c);R.setProperty('--hc',V===NIGHT?'#f3efff':'#1f1613');R.colorScheme=V===NIGHT?'dark':'';
@@ -1096,8 +1102,8 @@ function draw(){
  const ol=L=>`<ol>${L.map(row).join('')}</ol>`,noAudio='<p class="empty">Add the audio of at least 1 book first. Tap Books, open a book and choose its file.</p>';
  if(F){
   const L=favList();$('w').textContent='';
-  $('list').innerHTML=L.length?`<div class="bar"><button id="pf">Play all my favourites</button></div><h2>${L.length} saved</h2>${ol(L)}`:`<p class="empty">Nothing here yet. Tap the star beside a section, or tap Save moment while a book is playing.</p>`;
-  $('n').textContent='A saved moment starts 10 seconds before you tapped. Play all moves only through books whose audio is saved here.';
+  $('list').innerHTML=L.length?`<div class="bar"><button id="pf">Play all my favourites</button></div>${B.filter(b=>L.some(f=>f.b===b.id)).map(b=>`<h2>${B.indexOf(b)+1}. ${esc(b.t)}${has[b.id]?'':' (no audio here yet)'}</h2>${ol(L.filter(f=>f.b===b.id))}`).join('')}`:`<p class="empty">Nothing here yet. Tap the star beside a section, or tap Save moment while a book is playing.</p>`;
+  $('n').textContent=(L.length?L.length+' saved. ':'')+'Play all starts at the first favourite and goes on down the list. Tap any favourite to go on from there. A saved moment starts 10 seconds before you tapped. Books without audio here are passed over.';
  }else if(V===NIGHT){
   const L=nightAll().filter(i=>has[i.b]),on=nightList(),miss=[...new Set(NL.map(k=>part(k).b))].filter(id=>!has[id]);
   $('w').textContent='Plays only bedtime parts. In the last 1½ minutes the sound goes down slowly, then it stops.';
@@ -1133,7 +1139,7 @@ function dock(){
  const i=P,d=$('dock');d.hidden=!i;VD.hidden=!(i&&au===VD&&loaded===i.b&&(want||seen>i.f+.2)); // no black box before a video is played
  if(!i)return;
  const b=by[i.b],ok=has[i.b];d.style.setProperty('--d',b.c);
- $('dt').textContent=i.m?'Moment from '+hms(i.f)+': '+i.t:i.t;
+ $('dt').textContent=i.m?'Moment from '+hms(i.f)+(i.t?': '+i.t:''):i.t;
  $('gt').setAttribute('aria-label','Show in the list: '+$('dt').textContent);
  $('ds').textContent=ok?'':b.s+', stop at '+(i.e?hms(i.e):'the end');
  const z=$('ez');z.hidden=!ok||!WPM[i.b];z.setAttribute('aria-checked',!!st.easy);
@@ -1147,8 +1153,8 @@ function prog(){
  if(!P||!has[P.b])return;const sk=$('sk'),e=endOf(P),len=e-P.f,on=live();if(!sk||busyLoad&&!on)return;
  if(!drag)sk.value=on?Math.min(1000,(now()-P.f)/len*1000):0;
  const t=Math.max(0,sk.value/1000*len);sk.style.setProperty('--p',sk.value/10+'%');sk.setAttribute('aria-valuetext',hms(t)+' of '+hms(len));
- const qn=P.q&&Q.length>1?Q.findIndex(q=>q.id===P.id)+1:0;
- $('ds').textContent=by[P.b].s+', '+hms(t)+' of '+hms(len)+(rep.n?', repeat '+rep.c+(rep.n>0?' of '+rep.n:''):qn?', part '+qn+' of '+Q.length:'');
+ const fl=P.fav&&!P.q?favList().filter(f=>has[f.b]):[],fn=fl.findIndex(f=>f.id===P.id)+1,qn=P.q&&Q.length>1?Q.findIndex(q=>q.id===P.id)+1:0;
+ $('ds').textContent=by[P.b].s+', '+hms(t)+' of '+hms(len)+(rep.n?', repeat '+rep.c+(rep.n>0?' of '+rep.n:''):qn?', part '+qn+' of '+Q.length:fn?', favourite '+fn+' of '+fl.length:'');
 }
 function star(id,b,x,m){const f=st.favs[id];if(f&&!f.del)st.favs[id]={...f,del:1,at:Date.now()};else st.favs[id]={b,x,m:m?1:0,note:f?.note||'',at:Date.now()};touch(FAV)}
 // Opens the list that the part in the player comes from, and goes to its row. The sound is not touched.
