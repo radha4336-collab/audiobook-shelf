@@ -60,6 +60,10 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 .big{min-height:60px!important;font-size:19px;background:var(--ink);color:var(--bg);border-color:var(--ink)}.big:disabled{opacity:.4}
 .tight{gap:6px;padding-top:6px}.tight button{padding:6px 2px}.sp{height:16px}
 .inn .tick{background:var(--ink);border-color:var(--ink);color:var(--bg)}.off .go{opacity:.6}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 4px}.sh h2{margin:0}.sh button{flex:none;border:0;padding:0 0 0 14px;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:4px}.he{margin:0 0 10px!important}.he button,.rm,.bb{font-size:15px;min-height:44px;padding:4px 12px}
+.ed li{grid-template-columns:44px minmax(0,1fr) auto}.rl li{grid-template-columns:minmax(0,1fr) auto}.rl p{margin:0;line-height:1.25}.rl p span{display:block;color:var(--soft);font-size:14px}
+#rd{border-top:1px solid var(--line);margin-top:22px}#rd summary{cursor:pointer;font-weight:700;min-height:48px;padding:12px 0}#rd>p{font-size:15px;margin:0 0 10px}
+#un{position:fixed;left:0;right:0;bottom:var(--dh,0px);z-index:6;background:#ffe08a;color:#1f1613}#un .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px}#un p{margin:0;font-weight:700;line-height:1.25;overflow-wrap:anywhere}#un button{flex:none;border-color:#1f1613}
 .my .go{grid-column:2/4}.chips{grid-column:2/4;display:flex;gap:8px;flex-wrap:wrap}.chips button{min-height:44px;padding:4px 14px;font-size:15px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #bk{border-top:1px solid var(--line);margin-top:22px;font-size:15px}#bk summary{cursor:pointer;font-weight:700;min-height:48px;padding:12px 0}#bk p{margin:0 0 10px}#bk label{display:block;margin:18px 0 6px}#bk textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:var(--tint);border:2px solid var(--line);border-radius:10px;padding:8px;margin-bottom:10px}#bm{font-weight:700;padding-top:10px}
 #gh{border-top:1px solid var(--line);margin-top:22px;font-size:15px}#gh summary{cursor:pointer;font-weight:700;min-height:48px;padding:12px 0}#gh p{margin:0 0 10px}#gs{font-weight:700}#gs:empty{display:none}#gh label{display:block;margin:18px 0 6px}#gk{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:var(--tint);border:2px solid var(--line);border-radius:10px;padding:8px;min-height:48px;margin-bottom:10px}#gh+#bk{margin-top:0}#gw{width:100%;margin-top:18px;font-size:16px}#gw[hidden]{display:none}
@@ -89,13 +93,14 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 <main class="in page"><details id="order"><summary>Listening order: all 24 books</summary><div id="seq"></div></details><div class="bar" id="bar" role="group" aria-label="Which list"><button id="all"></button><button id="short"></button></div>
 <button id="gw" hidden></button><div id="list"></div><p class="note" id="n"></p>
 <details id="gh" hidden><summary>Automatic backup to GitHub</summary><p id="gs" role="status"></p>
-<form id="gf"><p>Your ticks, time listened, favourites and notes can save by themselves in your private GitHub repository. If the icon is ever removed, do these steps again and everything comes back. Audio and video files are not included.</p>
+<form id="gf"><p>Your ticks, time listened, favourites, notes and removed parts can save by themselves in your private GitHub repository. If the icon is ever removed, do these steps again and everything comes back. Audio and video files are not included.</p>
 <p><b>Step 1.</b> Tap the button. On the GitHub page, under Repository access, choose <b>Only select repositories</b> and pick <b id="gr"></b>. Then tap Generate token and copy the key.</p><a class="btn" id="gl" target="_blank" rel="noopener">Get my key from GitHub</a>
 <label for="gk"><b>Step 2.</b> Paste the key here.</label><input id="gu" type="text" autocomplete="username" value="audiobook-shelf" hidden><input id="gk" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button id="gc" type="submit">Turn on automatic backup</button></form>
 <button id="gn1" type="button">Save now</button> <button id="gx" type="button">Turn off on this phone</button></details>
-<details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites and notes as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details>
-<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 28 December, 8:45 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
+<details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites, notes and removed parts as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details>
+<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 29 December, 3 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
 <audio id="au" preload="metadata"></audio>
+<div id="un" class="page" hidden><div class="in"><p id="ut" role="status"></p><button id="ub">Undo</button></div></div>
 <footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="hd"><button id="gt"><span id="dt"></span><span id="ds"></span></button><button id="ez" role="switch" aria-checked="true" aria-label="Easy listening">Easy<i></i></button></div><div class="k" id="k"></div></div></footer>
 <section id="nt" role="dialog" aria-label="Night mode" hidden><p id="n1"></p><p id="n2" role="status"></p><div><button id="np">Pause</button><button id="nn">Next part</button><button id="nx">Close</button></div></section>
 <script>{
@@ -610,13 +615,13 @@ const extra=s=>!!s.w&&!by[s.b].d;
 const SHORT=self!==top&&(/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)?'Safari or the Claude app':'';
 const RATES=[.5,.6,.7,.8,.9,1,1.1,1.25,1.5,1.75,2],FAV='fav',NIGHT='night',MORN='morning',MINE='mine',VIDEO='video',SP={fav:1,night:1,morning:1,mine:1,video:1},AU=$('au'),VD=$('vd');
 let au=AU; // the element in use: sound, or the picture box for the person's own videos
-// st: view, book (last one opened), short, rate, night{min,off}, morn{day,salt,keys,last}, books{id:{done,sel,pos,at,h:{start:seconds heard}}}, favs{key:{b,x,t,note,at,del}}
-let st={view:B[0].id,book:B[0].id,night:{min:30,off:{}},daily:{},morn:{day:'',salt:0,keys:[],last:{}},short:false,rate:1,easy:true,books:{},favs:{},favAt:0};
+// st: view, book (last one opened), short, rate, night{min,off}, morn{day,salt,keys,last}, books{id:{done,sel,pos,at,h:{start:seconds heard}}}, favs{key:{b,x,t,note,at,del}}, hide{'book:start':{at,del}} (parts the person removed; del: brought back)
+let st={view:B[0].id,book:B[0].id,night:{min:30,off:{}},daily:{},morn:{day:'',salt:0,keys:[],last:{}},short:false,rate:1,easy:true,books:{},favs:{},favAt:0,hide:{}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.books&&o.favs)st={...st,...o}}catch(e){}
 if(!SP[st.view]&&!by[st.view])st.view=B[0].id;
 if(by[st.view])st.book=st.view;else if(!by[st.book])st.book=B[0].id;
 if(!st.daily||typeof st.daily!=='object')st.daily={};if(!st.night||!st.night.off)st.night={min:30,off:{}};if(!st.morn||!st.morn.last||!Array.isArray(st.morn.keys))st.morn={day:'',salt:0,keys:[],last:{}};
-if(!RATES.includes(st.rate))st.rate=1;
+if(!RATES.includes(st.rate))st.rate=1;if(!st.hide||typeof st.hide!=='object')st.hide={};
 // Easy listening. WPM: words a minute of each speaker, counted from the captions. All are brought to about EASY words a minute, but never slower than 0.7x.
 const EASY=140,WPM={magic:188,lead:187,feeling:136,outworld:142,invisible:156,itworks:167,nightingale:161,habitforce:142,awareness:133,paradigm:171,tagr:151,subconscious:159,awakened:132,gameoflife:153,babylon:180,dynamic:151,getrich:169,barnum:170,lawfail:160,thinketh:153,pma:137,tenrules:131,acres:183,promote:164};
 const easy=id=>!!st.easy&&!!WPM[id],slow=id=>easy(id)?Math.round(Math.max(.7,Math.min(1,EASY/WPM[id]))*100)/100:1,pace=id=>Math.round(st.rate*slow(id)*100)/100;
@@ -685,7 +690,9 @@ let sil=null;
 let G=[];const now=()=>{if(sil)return seen===null?P?P.f:0:seen;const c=au.currentTime;let x=0;for(const g of G){if(c<=g.m)break;x+=Math.min(g.d,c-g.m)}return base+c-x};
 const endOf=i=>i.e||(loaded===i.b&&(I?I.dur:sil?sil.d:Number.isFinite(au.duration)&&au.duration))||by[i.b].len;
 const key=i=>i.b+':'+i.x+(i.fav?'f'+i.id:'');
-const listOf=id=>by[id].L.filter(s=>!st.short||s.s);
+// Parts the person removed. They stay in the recording and can be brought back; no list plays them, except a favourite with its star.
+const hidK=k=>{const h=st.hide[k];return !!h&&!h.del},hid=s=>hidK(s.b+':'+s.x),vis=id=>by[id].L.filter(s=>!hid(s));
+const listOf=id=>vis(id).filter(s=>!st.short||s.s);
 // Favourites go book by book, as on the shelf, and inside a book by their time in the recording.
 const favOrder=(a,c)=>B.indexOf(by[a.b])-B.indexOf(by[c.b])||a.f-c.f||endOf(c)-endOf(a)||(a.id>c.id)-(a.id<c.id);
 const favList=()=>Object.values(st.favs).filter(f=>!f.del&&by[f.b]).map(f=>{const s=by[f.b].L.find(s=>f.m?f.x>=s.f-1&&f.x<endOf(s):f.x===s.x)||{f:f.x,e:f.x+180,k:'',t:''};return{b:f.b,x:f.x,f:f.m?Math.max(f.x,s.f):s.f,e:s.e,k:s.k,t:s.t,m:f.m,note:f.note||'',fav:true,id:(f.m?'m':'s')+f.b+f.x}}).sort(favOrder);
@@ -695,7 +702,7 @@ const favAfter=(i,on)=>favList().filter(f=>has[f.b]&&favOrder(f,i)>0&&!(on&&f.b=
 // The part to offer when a book is opened: the one last in the player, else the first one without a tick, else the start of the book.
 const nextIn=id=>{const o=bs(id),L=listOf(id);return L.find(s=>s.x===o.sel)||L.find(s=>!o.done[s.x]&&!extra(s))||L.find(s=>!extra(s))||null};
 // The parts that play after this one. A tick only says that a part was heard, so ticked parts play too.
-const after=i=>{const L=by[i.b].L;return L.slice(L.findIndex(s=>s.x===i.x)+1).filter(s=>(!st.short||s.s)&&!s.w===!i.w)};
+const after=i=>{const L=by[i.b].L;return L.slice(L.findIndex(s=>s.x===i.x)+1).filter(s=>!hid(s)&&(!st.short||s.s)&&!s.w===!i.w)};
 
 // ---- exact times in MP3 files ----
 // Browsers only guess where a time sits inside a long MP3, and can land many seconds away.
@@ -891,6 +898,7 @@ function setItem(i,play,fresh){
  else{au.pause();load(i.b).then(ok=>{if(P!==i)return;if(ok)go();else if(has[i.b]&&want){recover();return}else want=false;draw()})}
 }
 // nat: the part played to its end by itself. Repeat works only then, so Next always moves on.
+const nextQ=i=>Q.slice(Q.findIndex(f=>f.id===i.id)+1).find(f=>has[f.b]&&!hid(f))||null;
 function finish(nat){
  const i=P;if(!i)return;let n;
  if(nat&&i.w&&by[i.b].d){const d=st.daily[i.b]||{n:0,last:''};if(d.last!==today()){st.daily[i.b]={n:d.n+1,last:today()};keep()}}
@@ -900,7 +908,7 @@ function finish(nat){
  rep={n:0,c:1};
  if(i.fav){
   if(!i.q)n=favAfter(i,nat)[0];
-  else{const L=Q.filter(f=>has[f.b]),k=L.findIndex(f=>f.id===i.id);n=L[k+1]||(N?L[0]:null)}
+  else n=nextQ(i)||(N?Q.find(f=>has[f.b]&&!hid(f)):null)
   if(n)setItem(n,want,true);else{want=false;au.pause();const f=!i.q&&favList().find(f=>has[f.b]);if(f)setItem(f,false)}} // after the last favourite, the first one waits
  else{const o=bs(i.b);o.done[i.x]=1;o.pos=0;if(nat&&extra(i))for(const s of by[i.b].L)if(!s.w&&s.f>=i.f-1&&endOf(s)<=endOf(i)+1){o.done[s.x]=1;heard(o,s,1e9)}
   n=after(i)[0]||null;o.sel=n?n.x:null;touch(i.b);if(n)setItem(n,want,true);else{want=false;au.pause();P=nextIn(i.b);if(P)setItem(P,false)}}
@@ -975,7 +983,7 @@ const lenM=n=>n<=0?'0 min':n<60?'under 1 min':n<3570?Math.round(n/60)+' min':Mat
 const myItem=(r,q)=>({b:r.id,x:0,f:0,e:0,k:'',t:r.t,p:'',mine:true,fav:true,q,id:q+r.id});
 // The person's own files: sound in My audios, films in My videos.
 const myList=()=>mine.filter(r=>!r.v).map(r=>myItem(r,'o')),vidList=()=>mine.filter(r=>r.v).map(r=>myItem(r,'o'));
-const nightAll=()=>NL.map(part).map(s=>qi(s,'n')).concat(mine.filter(r=>r.n).map(r=>myItem(r,'n')));
+const nightAll=()=>NL.map(part).filter(s=>!hid(s)).map(s=>qi(s,'n')).concat(mine.filter(r=>r.n).map(r=>myItem(r,'n')));
 const nightList=()=>nightAll().filter(i=>has[i.b]&&!st.night.off[i.b+':'+i.x]);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1540483477);return(h^h>>>15)>>>0};
@@ -984,15 +992,15 @@ const dur=i=>endOf(i)-i.f;
 function mix(again){
  const m=st.morn,d=today(),ok=k=>{const s=part(k);return s&&has[s.b]},tot=()=>m.keys.reduce((n,k)=>n+dur(part(k)),0),n=B.filter(b=>has[b.id]).length;
  if(!ready)return;
- if(!again&&m.day===d&&m.keys.length&&m.keys.every(ok)&&(tot()>=480||m.n===n))return;
- m.salt=m.day===d?m.salt+1:0;const tag=d+'#'+String(m.salt).padStart(3,'0'),rank=L=>L.filter(ok).sort((a,c)=>(m.last[a]||'').localeCompare(m.last[c]||'')||hash(tag+a)-hash(tag+c));
+ if(!again&&m.day===d&&m.keys.some(k=>!hidK(k))&&m.keys.every(ok)&&(tot()>=480||m.n===n))return;
+ m.salt=m.day===d?m.salt+1:0;const tag=d+'#'+String(m.salt).padStart(3,'0'),rank=L=>L.filter(k=>ok(k)&&!hidK(k)).sort((a,c)=>(m.last[a]||'').localeCompare(m.last[c]||'')||hash(tag+a)-hash(tag+c));
  const pool=rank(B.flatMap(b=>b.L).filter(s=>s.s&&!/^(Summary|Checklist)/.test(s.k)&&dur(s)<=200).map(s=>s.b+':'+s.x).filter(k=>!NL.includes(k)&&!ML.includes(k)));
  const out=rank(ML).slice(0,1),used=new Set(out.map(k=>part(k).b));let t=out.reduce((n,k)=>n+dur(part(k)),0);
  for(const pass of [0,1])for(const k of pool.concat(pass?rank(ML):[])){if(t>=540)break;const s=part(k);if(out.includes(k)||!pass&&used.has(s.b)||t+dur(s)>660)continue;out.push(k);used.add(s.b);t+=dur(s)}
  m.day=d;m.keys=out;m.n=n;for(const k of out)m.last[k]=tag;keep();
 }
-const mornList=()=>{mix();return mine.filter(r=>r.m).map(r=>myItem(r,'m')).concat(st.morn.keys.map(part).filter(s=>s&&has[s.b]).map(s=>qi(s,'m')))};
-const dailyList=()=>B.filter(b=>b.d).map(b=>({...qi(b.L[0],'d'),t:b.t}));
+const mornList=()=>{mix();return mine.filter(r=>r.m).map(r=>myItem(r,'m')).concat(st.morn.keys.map(part).filter(s=>s&&has[s.b]&&!hid(s)).map(s=>qi(s,'m')))};
+const dailyList=()=>B.filter(b=>b.d&&!hid(b.L[0])).map(b=>({...qi(b.L[0],'d'),t:b.t}));
 const dayText=id=>{const d=st.daily[id];return d&&d.n?(d.last===today()?', heard today':', not heard today yet')+', '+d.n+(d.n>1?' days':' day')+' so far':', not heard today yet'};
 const LIST={fav:favList,night:nightList,morning:mornList,mine:myList,video:vidList,na:nightAll};
 function playQ(i,list){Q=list;setItem(i,true,true);draw()}
@@ -1072,10 +1080,40 @@ const same=i=>P&&key(P)===key(i);
 function settle(){if(SP[st.view]){Q=st.view===NIGHT?[]:LIST[st.view]();P=(st.view===FAV&&Q.find(f=>has[f.b]))||Q[0]||null}else P=nextIn(st.view);if(P)setItem(P,false)}
 function shelf(){
  for(const t of document.querySelectorAll('#top button')){const v=t.dataset.v;if((SP[v]?v:'')===(SP[st.view]?st.view:''))t.setAttribute('aria-current','true');else t.removeAttribute('aria-current');if(!SP[v])t.dataset.v=st.book}
- $('row').innerHTML=B.map(b=>{const o=bs(b.id),l=b.L.filter(s=>!extra(s)),n=l.filter(s=>o.done[s.x]).length;return`<button data-v="${b.id}" style="--b:${b.c}"${st.view===b.id?' aria-current="true"':''} aria-label="${B.indexOf(b)+1}. ${esc(b.t)}${has[b.id]?', audio saved':''}"><u>${B.indexOf(b)+1}</u>${esc(b.s)}${has[b.id]?'<b class="a"></b>':''}<i style="width:${n/l.length*100}%"></i></button>`}).join('');
+ $('row').innerHTML=B.map(b=>{const o=bs(b.id),l=vis(b.id).filter(s=>!extra(s)),n=l.filter(s=>o.done[s.x]).length;return`<button data-v="${b.id}" style="--b:${b.c}"${st.view===b.id?' aria-current="true"':''} aria-label="${B.indexOf(b)+1}. ${esc(b.t)}${has[b.id]?', audio saved':''}"><u>${B.indexOf(b)+1}</u>${esc(b.s)}${has[b.id]?'<b class="a"></b>':''}<i style="width:${n/(l.length||1)*100}%"></i></button>`}).join('');
 }
 const tickN=i=>{const k=i.b+':'+i.x,on=!st.night.off[k];return`<button class="tick" data-nt="${k}" aria-pressed="${on}" aria-label="Play at night: ${esc(i.t)}">✓</button>`};
-let editing=null,sure=null;
+let editing=null,sure=null,ed=null,undo=null,undoT=0; // ed: the heading whose parts show Remove; undo: what the last removal took away
+const hk=i=>i.b+':'+i.x,nParts=n=>n+(n===1?' part':' parts');
+// A heading with its Edit button, and under it the parts. In a book the whole section can go at once.
+function sect(t,k,L,whole){
+ const on=ed===k;
+ return`<div class="sh"><h2>${esc(t)}</h2><button data-sec="${esc(k)}" aria-expanded="${on}" aria-label="${on?'Done with':'Edit'}: ${esc(t)}">${on?'Done':'Edit'}</button></div>${on&&whole?`<p class="he"><button data-hs="${esc(t)}">Remove this whole section</button></p>`:''}<ol${on?' class="ed"':''}>${L.map(i=>row(i,on)).join('')}</ol>`;
+}
+// The parts removed from a book, by section, each with a way back.
+function removed(b){
+ const L=b.L.filter(hid);if(!L.length)return'';
+ const li=(ks,t,sub)=>`<li><p><b>${esc(t)}</b><span>${esc(sub)}</span></p><button class="bb" data-bb="${ks}" aria-label="Bring back: ${esc(t)}">Bring back</button></li>`;
+ const G=[...new Set(L.map(s=>s.p))].map(p=>{const g=L.filter(s=>s.p===p),all=b.L.filter(s=>s.p===p).length===g.length&&g.length>1;return`<h2>${esc(p)}</h2><ol class="rl">${all?li(g.map(hk).join(' '),'The whole section',nParts(g.length)):''}${g.map(s=>li(hk(s),s.t,hms(s.f)+' to '+(s.e?hms(s.e):'end'))).join('')}</ol>`}).join('');
+ return`<details id="rd" data-b="${b.id}"${$('rd')?.open&&$('rd').dataset.b===b.id?' open':''}><summary>Removed: ${nParts(L.length)}</summary><p>These do not play in this book, at night or in the morning mix. A removed part with a star still plays in Favourites.${vis(b.id).some(s=>s.w)?' A whole talk is one piece, so it still plays everything.':''}</p>${G}</details>`;
+}
+const setHid=(ks,on)=>{for(const k of ks)st.hide[k]={at:Date.now(),...(on?{}:{del:1})};keep()};
+function toast(t,u){clearTimeout(undoT);undo=u||null;$('ut').textContent=t;$('ub').hidden=!u;$('un').hidden=!t;if(t)undoT=setTimeout(()=>toast(''),u?20000:4000)}
+// Removes parts. If one of them is in the player, the next part takes its place.
+function remove(ks,name){
+ const i=P,hit=i&&!i.mine&&(!i.fav||i.q)&&ks.includes(hk(i)),u={ks,name};
+ if(hit){mark();u.p=i;u.at=bs(i.b).pos}
+ setHid(ks,true);
+ if(hit){const n=i.q?nextQ(i):after(i)[0];Q=Q.filter(f=>!hid(f));if(n)setItem(n,want,true);else{want=false;au.pause();P=null;settle()}u.n=P&&key(P)}
+ draw();toast('Removed: '+name,u);
+}
+function bringBack(ks,u){
+ setHid(ks,false);
+ // Undo while the next part is still in the player: the removed one comes back to the player, at the same place.
+ if(u&&u.p&&(P?key(P):null)===u.n){if(u.p.q)Q=LIST[u.p.q==='n'?NIGHT:MORN]();else{const o=bs(u.p.b);o.sel=u.p.x;o.pos=u.at}setItem(u.p,want,false)}
+ else if(!P)settle();
+ draw();
+}
 function myRow(i){
  const r=mine.find(r=>r.id===i.b),q=i.q==='o',sub=(r.v?'My video':'My audio')+(r.len?', '+hms(r.len):'')+(r.tmp?', not kept on this device':'');
  return`<li class="${i.q==='n'?(st.night.off[r.id+':0']?'off ':'inn '):''}${same(i)?'cur':''} my">${i.q==='n'?tickN(i):`<i class="dot" style="--b:#8ecfc0"></i>`}<button class="go" data-go="${i.id}"><b>${esc(r.t)}</b><span>${sub}</span></button>${q?`<div class="chips"><button data-mm="${r.id}" aria-pressed="${!!r.m}">Morning</button><button data-mn="${r.id}" aria-pressed="${!!r.n}">Night</button><button data-ed="${r.id}" aria-expanded="${editing===r.id}">Edit</button></div>${editing===r.id?`<input data-nm="${r.id}" id="nm" aria-label="Name" maxlength="80" value="${esc(r.t)}"><div class="chips"><button data-ed="${r.id}">Done</button><button data-del="${r.id}">${sure===r.id?'Tap again to remove':'Remove'}</button></div>`:''}`:''}</li>`;
@@ -1085,12 +1123,12 @@ function time(){
  if(SP[st.view])return;const L=listOf(st.view),h=heardAll(st.view,L),t=total(L);
  $('tm').textContent='Listened '+lenM(h>=t-1?t:h)+' of '+lenM(t);
 }
-function row(i){
+function row(i,cutting){
  const d=!i.fav&&bs(i.b).done[i.x],e=i.e?hms(i.e):'end';
  const t=i.m?'Moment from '+hms(i.f):i.t,fk=i.fav&&!i.q?i.id:favKey(i.b,i.x),on=i.fav&&!i.q||isFav(i.b,i.x);
  const sub=i.q?(i.q==='d'?by[i.b].by.split(',')[0]:by[i.b].s)+', '+hms(dur(i))+(i.q==='d'?dayText(i.b):''):i.fav?hms(i.f)+' to '+e+(i.m&&i.t?', in: '+i.t:''):`${hms(i.f)} to ${e}, ${i.k.toLowerCase()}`;
  if(i.mine)return myRow(i);
- return`<li class="${d?'done ':''}${i.q==='n'?(st.night.off[i.b+':'+i.x]?'off ':'inn '):''}${same(i)?'cur':''}">${i.q==='n'?tickN(i):i.fav?`<i class="dot" style="--b:${by[i.b].c}"></i>`:`<button class="tick" data-tick="${i.x}" aria-pressed="${!!d}" aria-label="Done: ${esc(t)}">✓</button>`}<button class="go" data-go="${i.fav?i.id:i.x}"><b>${esc(t)}</b><span>${esc(sub)}</span></button><button class="star" data-star="${fk}" data-b="${i.b}" data-x="${i.x}" aria-pressed="${on}" aria-label="Favourite: ${esc(t)}">${on?'★':'☆'}</button>${i.fav&&!i.q?`<input data-note="${i.id}" id="nt-${i.id}" aria-label="Your note" placeholder="Add a note" maxlength="300" value="${esc(i.note)}">`:''}</li>`;
+ return`<li class="${d?'done ':''}${i.q==='n'?(st.night.off[i.b+':'+i.x]?'off ':'inn '):''}${same(i)?'cur':''}">${i.q==='n'?tickN(i):i.fav?`<i class="dot" style="--b:${by[i.b].c}"></i>`:`<button class="tick" data-tick="${i.x}" aria-pressed="${!!d}" aria-label="Done: ${esc(t)}">✓</button>`}<button class="go" data-go="${i.fav?i.id:i.x}"><b>${esc(t)}</b><span>${esc(sub)}</span></button>${cutting?`<button class="rm" data-rm="${hk(i)}" aria-label="Remove: ${esc(t)}">Remove</button>`:`<button class="star" data-star="${fk}" data-b="${i.b}" data-x="${i.x}" aria-pressed="${on}" aria-label="Favourite: ${esc(t)}">${on?'★':'☆'}</button>`}${i.fav&&!i.q?`<input data-note="${i.id}" id="nt-${i.id}" aria-label="Your note" placeholder="Add a note" maxlength="300" value="${esc(i.note)}">`:''}</li>`;
 }
 const HEAD={fav:['Favourites','Book by book, each in the order of its recording','#ffe08a'],night:['Night','A dark screen that stops by itself','#171c33'],morning:['Morning 10 minutes','','#ff9e7a'],mine:['My audios','Your own audio files','#8ecfc0'],video:['My videos','Your own videos, to watch any time','#f2a6c8']};
 function draw(){
@@ -1098,34 +1136,34 @@ function draw(){
  R.setProperty('--c',sp?HEAD[V][2]:b.c);R.setProperty('--hc',V===NIGHT?'#f3efff':'#1f1613');R.colorScheme=V===NIGHT?'dark':'';
  $('h').textContent=sp?HEAD[V][0]:b.t;$('shelf').hidden=$('order').hidden=$('tape').hidden=$('tm').hidden=$('bar').hidden=!!sp;$('own').hidden=V===NIGHT||V===MORN;
  $('by').textContent=V===MORN?new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long'})+', a new mix every day':sp?HEAD[V][1]:b.by+'. Book '+(B.indexOf(b)+1)+' of '+B.length;
- $('seq').innerHTML=STEPS.map(([h,L])=>`<h3>${esc(h)}</h3>`+L.map(id=>{const x=by[id],hd=heardAll(id,x.L);return`<button data-v="${id}"${V===id?' aria-current="true"':''}><i class="dot" style="--b:${x.c}"></i><span><b>${B.indexOf(x)+1}. ${esc(x.t)}</b><small>${hd?'Listened '+lenM(hd)+' of ':''}${lenM(total(x.L))}${has[id]?', audio saved':''}</small></span></button>`}).join('')).join('');
+ $('seq').innerHTML=STEPS.map(([h,L])=>`<h3>${esc(h)}</h3>`+L.map(id=>{const x=by[id],hd=heardAll(id,vis(id));return`<button data-v="${id}"${V===id?' aria-current="true"':''}><i class="dot" style="--b:${x.c}"></i><span><b>${B.indexOf(x)+1}. ${esc(x.t)}</b><small>${hd?'Listened '+lenM(hd)+' of ':''}${lenM(total(vis(id)))}${has[id]?', audio saved':''}</small></span></button>`}).join('')).join('');
  const ol=L=>`<ol>${L.map(row).join('')}</ol>`,noAudio='<p class="empty">Add the audio of at least 1 book first. Tap Books, open a book and choose its file.</p>';
  if(F){
   const L=favList();$('w').textContent='';
   $('list').innerHTML=L.length?`<div class="bar"><button id="pf">Play all my favourites</button></div>${B.filter(b=>L.some(f=>f.b===b.id)).map(b=>`<h2>${B.indexOf(b)+1}. ${esc(b.t)}${has[b.id]?'':' (no audio here yet)'}</h2>${ol(L.filter(f=>f.b===b.id))}`).join('')}`:`<p class="empty">Nothing here yet. Tap the star beside a section, or tap Save moment while a book is playing.</p>`;
   $('n').textContent=(L.length?L.length+' saved. ':'')+'Play all starts at the first favourite and goes on down the list. Tap any favourite to go on from there. A saved moment starts 10 seconds before you tapped. Books without audio here are passed over.';
  }else if(V===NIGHT){
-  const L=nightAll().filter(i=>has[i.b]),on=nightList(),miss=[...new Set(NL.map(k=>part(k).b))].filter(id=>!has[id]);
+  const L=nightAll().filter(i=>has[i.b]),on=nightList(),miss=[...new Set(NL.filter(k=>!hidK(k)).map(k=>part(k).b))].filter(id=>!has[id]);
   $('w').textContent='Plays only bedtime parts. In the last 1½ minutes the sound goes down slowly, then it stops.';
   $('list').innerHTML=L.length?`<h2>Stop after</h2><div class="bar tight" role="group" aria-label="Stop after">${[15,30,45,60].map(m=>`<button data-min="${m}" aria-pressed="${st.night.min===m}">${m} min</button>`).join('')}</div><div class="bar"><button id="gn" class="big"${on.length?'':' disabled'}>Start night mode</button></div><h2>What plays: ${lenM(on.reduce((n,i)=>n+dur(i),0))}, then again from the top</h2>${ol(L)}`:'<p class="empty">Add the audio of a book with bedtime parts first. Feeling Is the Secret has the most.</p>';
   $('n').textContent=(L.length?'Untick a part to leave it out. ':'')+'To hear your own affirmations here, open My audios or My videos and tap Night beside each one.'+(miss.length?' More bedtime parts are ready in: '+miss.map(id=>by[id].s).join(', ')+'. Add their audio to use them.':'');
  }else if(V===MORN){
   const L=mornList(),D=dailyList();$('w').textContent=L.length?'The mix: '+L.length+' parts, '+lenM(L.reduce((n,i)=>n+dur(i),0)):'';
-  $('list').innerHTML=(ready?'<h2>Every day</h2>'+D.map(i=>has[i.b]?ol([i]):`<p>${esc(i.t)}, ${lenM(dur(i))}. Add its audio once, then play it here every day.</p><button data-v="${i.b}">Open ${esc(i.t)}</button>`).join('')+'<h2>Today\'s mix</h2>':'')+(L.length?`<div class="bar"><button id="gm" class="big">Play this morning</button></div><div class="sp"></div>${ol(L)}<div class="bar"><button id="mx">Give me another mix</button></div>`:ready?noAudio:'');
+  $('list').innerHTML=(ready?(D.length?'<h2>Every day</h2>':'')+D.map(i=>has[i.b]?ol([i]):`<p>${esc(i.t)}, ${lenM(dur(i))}. Add its audio once, then play it here every day.</p><button data-v="${i.b}">Open ${esc(i.t)}</button>`).join('')+(L.length?'':'<h2>Today\'s mix</h2>'):'')+(L.length?`<div class="bar"><button id="gm" class="big">Play this morning</button></div>${sect("Today's mix",'mix',L)}<div class="bar"><button id="mx">Give me another mix</button></div>`:ready?noAudio:'');
   $('n').textContent='The mix uses only books whose audio is saved here, so it gets better as you add more. To start with your own affirmation, open My audios and tap Morning beside it.';
  }else if(V===MINE||V===VIDEO){
   const L=LIST[V](),vid=V===VIDEO;$('w').textContent=L.length?L.length+(vid?L.length>1?' videos, ':' video, ':L.length>1?' files, ':' file, ')+lenM(L.reduce((n,i)=>n+by[i.b].len,0)):'';
   $('list').innerHTML=L.length?`<div class="bar"><button id="gp">Play all</button></div><div class="sp"></div>${ol(L)}`:`<p class="empty">Nothing here yet. Choose your ${vid?'videos':'affirmation audios'} above. You can add more any time.</p>`;
   $('n').textContent=(vid?'Tap the picture while a video plays to see it in full screen. ':'')+'Tap Morning or Night to add a file to that list too. '+(vid?'At night, only the sound of a video plays. ':'')+'Files stay on this device only, so add them once on your phone and once on your computer. Keep your original files as well.';
  }else{
-  const o=bs(b.id),L=listOf(b.id),A=b.L.filter(s=>!extra(s)),H=A.filter(s=>s.s);
+  const o=bs(b.id),L=listOf(b.id),A=vis(b.id).filter(s=>!extra(s)),H=A.filter(s=>s.s);
   $('w').textContent=b.w;time();
   $('tape').innerHTML=L.filter(s=>!extra(s)).map(s=>`<i class="${o.done[s.x]?'d':''}" style="left:${s.f/b.len*100}%;width:${(endOf(s)-s.f)/b.len*100}%"></i>`).join('');
   $('all').textContent='All '+A.length+', '+mins(A)+' min';$('short').textContent='Best '+H.length+', '+mins(H)+' min';
   $('all').setAttribute('aria-pressed',!st.short);$('short').setAttribute('aria-pressed',st.short);
-  let h='',p=null;for(const s of L){if(s.p!==p){h+=(p===null?'':'</ol>')+`<h2>${esc(s.p)}</h2><ol>`;p=s.p}h+=row(s)}
-  $('list').innerHTML=h+'</ol>'+(Object.keys(o.done).length||Object.keys(o.h||{}).length?'<p><button id="reset">Clear my ticks and time for this book</button></p>':'');
-  $('n').textContent='The full recording is '+lenM(b.len)+'. '+(b.n||'')+(has[b.id]?'':' Add this book\'s audio file above, then tap any section to play it. Until then, the button below opens the section on YouTube, which will not stop by itself.');
+  const h=[...new Set(L.map(s=>s.p))].map(p=>sect(p,b.id+'|'+p,L.filter(s=>s.p===p),true)).join('')||`<p class="empty">${vis(b.id).length?'No Best part is left here. Tap All above to see the others.':'You removed every part of this book. Bring back any part below.'}</p>`;
+  $('list').innerHTML=h+removed(b)+(Object.keys(o.done).length||Object.keys(o.h||{}).length?'<p><button id="reset">Clear my ticks and time for this book</button></p>':'');
+  $('n').textContent='To remove parts you do not need, tap Edit beside a heading. The full recording is '+lenM(b.len)+'. '+(b.n||'')+(has[b.id]?'':' Add this book\'s audio file above, then tap any section to play it. Until then, the button below opens the section on YouTube, which will not stop by itself.');
  }
  const own=V===MINE||V===VIDEO,S=B.filter(b=>has[b.id]),ask=own||(F?!S.length:!has[V]),g=$('mng');
  $('fl').textContent=V===VIDEO?'Add a video':V===MINE?'Add an audio':F?(S.length?S.length+' of '+B.length+' books have audio here':'Add my audio files'):ask?'Add the audio file':'Audio is saved on this device';
@@ -1164,12 +1202,12 @@ function reveal(){
  const own=by[i.b].v?VIDEO:MINE;let v=!i.fav?i.b:i.q==='n'?NIGHT:i.q==='o'?own:i.q?MORN:FAV,go=i.fav?i.id:i.x;
  if(SP[v]&&!(v===NIGHT?nightAll().filter(f=>has[f.b]):v===MORN?mornList().concat(dailyList()):LIST[v]()).some(f=>f.id===go)){
   if(i.mine){v=own;go='o'+i.b}
-  else{v=i.b;const L=by[v].L,s=!i.m&&L.find(s=>s.x===i.x)||L.find(s=>!extra(s)&&i.f>=s.f-1&&i.f<endOf(s));go=s?s.x:null}
+  else{v=i.b;const L=vis(v),s=!i.m&&L.find(s=>s.x===i.x)||L.find(s=>!extra(s)&&i.f>=s.f-1&&i.f<endOf(s));go=s?s.x:null}
  }
- const all=by[v]&&st.short&&go!==null&&!listOf(v).some(s=>s.x===go);
+ const all=by[v]&&st.short&&go!==null&&!listOf(v).some(s=>s.x===go)&&vis(v).some(s=>s.x===go);
  if(all)st.short=false;
  const moved=v!==st.view;
- if(moved){st.view=v;if(by[v])st.book=v;editing=sure=null;if(note&&!/Saving|Reading/.test(note))say('')}
+ if(moved){st.view=v;if(by[v])st.book=v;editing=sure=ed=null;if(note&&!/Saving|Reading/.test(note))say('')}
  if(moved||all){keep();const x=$('row').scrollLeft;draw();$('row').scrollLeft=x;$('row').querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'})}
  const b=[...document.querySelectorAll('#list [data-go]')].find(b=>b.dataset.go===String(go)),li=b&&b.closest('li');
  if(!li){scrollTo(0,0);return}
@@ -1180,13 +1218,18 @@ function reveal(){
 }
 document.addEventListener('click',e=>{
  const q=s=>e.target.closest(s),id=e.target.closest('button')?.id;let a;
- if(a=q('[data-v]')){const sq=!!a.closest('#seq');st.view=a.dataset.v;if(by[st.view])st.book=st.view;editing=sure=null;if(note&&!/Saving|Reading/.test(note))say('');keep();if(!want)settle();const x=$('row').scrollLeft;draw();$('row').scrollLeft=x;const tp=!!a.closest('#top,#list'),c=document.querySelector(a.closest('#top')?'#top [aria-current]':'#row [aria-current]');if(tp){scrollTo(0,0);$('row').querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'})}if(sq){$('order').open=false;c.scrollIntoView({inline:'center',block:'nearest'});scrollTo(0,0)}c.focus({preventScroll:true})}
+ if(a=q('[data-v]')){const sq=!!a.closest('#seq');st.view=a.dataset.v;if(by[st.view])st.book=st.view;editing=sure=ed=null;if(note&&!/Saving|Reading/.test(note))say('');keep();if(!want)settle();const x=$('row').scrollLeft;draw();$('row').scrollLeft=x;const tp=!!a.closest('#top,#list'),c=document.querySelector(a.closest('#top')?'#top [aria-current]':'#row [aria-current]');if(tp){scrollTo(0,0);$('row').querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'})}if(sq){$('order').open=false;c.scrollIntoView({inline:'center',block:'nearest'});scrollTo(0,0)}c.focus({preventScroll:true})}
  else if(a=q('[data-go]')){
   const i=SP[st.view]?LIST[st.view===NIGHT?'na':st.view]().concat(st.view===MORN?dailyList():[]).find(f=>f.id===a.dataset.go):by[st.view].L.find(s=>s.x===+a.dataset.go);if(!i)return;
   if(has[i.b]&&i.q)playQ(i,st.view===NIGHT||i.q==='d'?[i]:LIST[st.view]());
   else if(has[i.b]){setItem(i,true,true);draw()}
   else{if(!want)setItem(i,false);draw();say('Add the audio file for '+by[i.b].t+' first. Then tap the section again.');$('own').scrollIntoView({block:'center',behavior:'smooth'})}
  }
+ else if(a=q('[data-sec]')){const k=a.dataset.sec;ed=ed===k?null:k;draw();[...document.querySelectorAll('[data-sec]')].find(s=>s.dataset.sec===k)?.focus({preventScroll:true})}
+ else if(a=q('[data-rm]')){const L=[...document.querySelectorAll('[data-rm]')],n=L.indexOf(a),s=part(a.dataset.rm);remove([a.dataset.rm],s.t);const M=document.querySelectorAll('[data-rm]');(M[Math.min(n,M.length-1)]||$('ub')).focus({preventScroll:true})}
+ else if(a=q('[data-hs]')){const p=a.dataset.hs,L=vis(st.view).filter(s=>s.p===p);ed=null;remove(L.map(hk),p+' ('+nParts(L.length)+')');$('ub').focus({preventScroll:true})}
+ else if(a=q('[data-bb]')){bringBack(a.dataset.bb.split(' '));toast('It is back in the list.');($('rd')?.querySelector('summary')||$('list').querySelector('[data-go]'))?.focus({preventScroll:true})}
+ else if(id==='ub'){const u=undo;if(u){bringBack(u.ks,u);toast('Back in the list: '+u.name)}}
  else if(a=q('[data-star]')){star(a.dataset.star,a.dataset.b,+a.dataset.x,a.dataset.star[0]==='m');const k=a.dataset.star;draw();[...document.querySelectorAll('[data-star]')].find(s=>s.dataset.star===k)?.focus({preventScroll:true})}
  else if(a=q('[data-tick]')){const o=bs(st.view),x=+a.dataset.tick;const s=by[st.view].L.find(s=>s.x===x);if(o.done[x]){delete o.done[x];if(o.h)delete o.h[x]}else{o.done[x]=1;heard(o,s,1e9);if(o.sel===x)o.sel=null}touch(st.view);if(!want)settle();draw();document.querySelector(`[data-tick="${x}"]`)?.focus({preventScroll:true})}
  else if(a=q('[data-nt]')){const k=a.dataset.nt;if(st.night.off[k])delete st.night.off[k];else st.night.off[k]=1;keep();draw();document.querySelector(`[data-nt="${k}"]`)?.focus({preventScroll:true})}
@@ -1241,6 +1284,7 @@ async function flush(){
  busy=false;
 }
 function mergeFavs(o){let ch=false;for(const [k,f] of Object.entries(o||{})){if(!f||!by[f.b]||!Number.isFinite(f.x)||!/^[ms][a-z]+\d+$/.test(k))continue;const m=st.favs[k];if(!m||(+f.at||0)>m.at){st.favs[k]={b:f.b,x:f.x,m:f.m?1:0,note:String(f.note||'').slice(0,300),at:+f.at||0,...(f.del?{del:1}:{})};ch=true}}return ch}
+function mergeHide(o){let ch=false;for(const [k,h] of Object.entries(o||{})){if(!h||!/^[a-z]+:\d+$/.test(k)||!part(k))continue;const m=st.hide[k],at=+h.at||0;if(!m||at>m.at){st.hide[k]={at,...(h.del?{del:1}:{})};ch=true}}return ch}
 // Takes in one book's saved state after checking it. add: join it with what is here, else the newer one wins.
 function takeBook(id,j,at,add){
  const b=B.find(b=>b.id===id);if(!b||!j||typeof j.done!=='object'||!j.done)return false;const o=bs(id);if(!add&&at<=o.at)return false;
@@ -1252,7 +1296,7 @@ function takeBook(id,j,at,add){
 // ---- backup as a line of text, to keep or to move to another page ----
 const CODE='SHELF1:';let added='';
 const pick=()=>{const k={};for(const b of B){const o=st.books[b.id];if(o&&(Object.keys(o.done).length||Object.keys(o.h||{}).length||o.pos))k[b.id]=o}
- return {books:k,favs:st.favs,short:st.short,rate:st.rate,easy:st.easy,night:st.night,daily:st.daily}};
+ return {books:k,favs:st.favs,short:st.short,rate:st.rate,easy:st.easy,night:st.night,daily:st.daily,hide:st.hide}};
 const b64=t=>{let s='';for(const c of new TextEncoder().encode(t))s+=String.fromCharCode(c);return btoa(s)};
 const backup=()=>CODE+b64(JSON.stringify(pick()));
 // Finds the backup inside pasted text, also when the phone added spaces, line breaks, hidden characters or other words around it.
@@ -1269,7 +1313,7 @@ const restore=t=>takeIn(readBackup(t));
 function takeIn(j){
  let n=0;
  for(const [id,o] of Object.entries(j.books||{}))if(takeBook(id,o,+o.at||0,true)){n++;touch(id)}
- mergeFavs(j.favs);touch(FAV);if(RATES.includes(j.rate))st.rate=j.rate;st.short=!!j.short;if(typeof j.easy==='boolean')st.easy=j.easy;
+ mergeFavs(j.favs);mergeHide(j.hide);touch(FAV);if(RATES.includes(j.rate))st.rate=j.rate;st.short=!!j.short;if(typeof j.easy==='boolean')st.easy=j.easy;
  if(j.night&&[15,30,45,60].includes(j.night.min)&&j.night.off)st.night={min:j.night.min,off:Object.fromEntries(Object.keys(j.night.off).slice(0,99).map(k=>[k,1]))};
  for(const b of B){const d=b.d&&j.daily&&j.daily[b.id];if(d&&+d.n>0&&/^\d{4}-\d\d-\d\d$/.test(d.last)&&+d.n>(st.daily[b.id]||{n:0}).n)st.daily[b.id]={n:Math.round(+d.n),last:d.last}}
  keep();return n;
@@ -1281,7 +1325,7 @@ const GHO=/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname)?.[1],GHR='audiob
 const ghUrl='https://api.github.com/repos/'+GHO+'/'+GHR,ghErr=(m,o)=>Object.assign(Error(m),{plain:true,...o});
 const ghHash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)+t.length};
 // quick: what the person did by hand, saved within seconds. all: with listening time and place too, saved every 15 minutes.
-const ghQuick=()=>ghHash(JSON.stringify([Object.entries(st.books).map(([k,o])=>[k,Object.keys(o.done)]).filter(x=>x[1].length),st.favs,st.short,st.rate,st.easy,st.night]));
+const ghQuick=()=>ghHash(JSON.stringify([Object.entries(st.books).map(([k,o])=>[k,Object.keys(o.done)]).filter(x=>x[1].length),st.favs,st.short,st.rate,st.easy,st.night,st.hide]));
 const ghAll=()=>ghHash(JSON.stringify(pick()));
 function ghSoon(){
  if(!GHO||!st.gh||st.gh.bad)return;const fast=ghQuick()!==st.gh.quick;if(ghT&&(!fast||ghFast))return;
@@ -1302,7 +1346,7 @@ async function ghRead(key){
  return {sha:v.sha,j};
 }
 // Another device saved in between: for each book and favourite, the newer one wins.
-const ghJoin=j=>{let ch=mergeFavs(j.favs);for(const [id,o] of Object.entries(j.books))ch=takeBook(id,o,+o?.at||0)||ch;return ch};
+const ghJoin=j=>{let ch=mergeFavs(j.favs);ch=mergeHide(j.hide)||ch;for(const [id,o] of Object.entries(j.books))ch=takeBook(id,o,+o?.at||0)||ch;return ch};
 async function ghWrite(g){
  for(let n=0;;n++){
   const quick=ghQuick(),all=ghAll(),body=JSON.stringify({message:'Shelf backup',content:b64(JSON.stringify(pick(),null,1)),...(g.sha?{sha:g.sha}:{})});
@@ -1356,7 +1400,7 @@ async function sync(){
  }catch(e){}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){mark();if(root)flush()}else if(sil&&au===VD&&!want&&live())place(now(),true);else if(st.view===MORN&&!want&&ready&&st.morn.day!==today()){settle();draw()}});
-new ResizeObserver(()=>{document.body.style.paddingBottom=($('dock').hidden?40:$('dock').offsetHeight+30)+'px'}).observe($('dock'));
+new ResizeObserver(()=>{document.body.style.paddingBottom=($('dock').hidden?40:$('dock').offsetHeight+30)+'px';document.documentElement.style.setProperty('--dh',$('dock').offsetHeight+'px')}).observe($('dock'));
 
 settle();draw();
 $('row').querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
