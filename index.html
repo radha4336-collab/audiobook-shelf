@@ -88,7 +88,7 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 <div id="tape" role="img" aria-label="Where the chosen sections sit in the recording"></div>
 <p id="tm"></p><p id="w"></p>
 <section id="own"><label for="file" id="fl"></label>
-<details id="mng"><summary>Add or remove audio files</summary><p id="fp"></p><input id="file" type="file" multiple><p id="mt"></p><button id="rm">Remove this book's audio</button></details><p id="msg" role="status"></p><details id="ezh"><summary>Easy listening</summary><p>The Easy switch is beside the title of the part that plays. When it is on, fast speakers are slowed down so that every book has about the same steady pace, and the pauses between phrases are longer. The voice and the words stay the same. Turn it off to hear the normal recording. If it is still too fast, choose a lower Speed too. Your own audios are not changed.</p></details><details id="ear"><summary>Earphone button</summary><p>Press the middle button once to pause or play. Press it 2 times quickly to go back 15 seconds. Press it 3 times quickly to go forward 15 seconds.</p></details></section>
+<details id="mng"><summary>Add or remove audio files</summary><p id="fp"></p><input id="file" type="file" multiple><p id="mt"></p><button id="rm">Remove this book's audio</button></details><p id="msg" role="status"></p><details id="ezh"><summary>Easy listening</summary><p>The Easy switch is beside the title of the part that plays. When it is on, fast speakers are slowed down so that every book has about the same steady pace, and the pauses between phrases are longer. The 30-Day Challenge is an old recording, so it is only slowed down, with no longer pauses. The voice and the words stay the same. Turn it off to hear the normal recording. If it is still too fast, choose a lower Speed too. Your own audios are not changed.</p></details><details id="ear"><summary>Earphone button</summary><p>Press the middle button once to pause or play. Press it 2 times quickly to go back 15 seconds. Press it 3 times quickly to go forward 15 seconds.</p></details></section>
 </div></header>
 <main class="in page"><details id="order"><summary>Listening order: all 24 books</summary><div id="seq"></div></details><div class="bar" id="bar" role="group" aria-label="Which list"><button id="all"></button><button id="short"></button></div>
 <button id="gw" hidden></button><div id="list"></div><p class="note" id="n"></p>
@@ -99,7 +99,7 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 <label for="gk"><b>Step 2.</b> Paste the key here.</label><input id="gu" type="text" autocomplete="username" value="audiobook-shelf" hidden><input id="gk" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button id="gc" type="submit">Turn on automatic backup</button></form>
 <button id="gn1" type="button">Save now</button> <button id="gx" type="button">Turn off on this phone</button></details>
 <details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites, notes and removed parts as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details>
-<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 31 December, 5 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
+<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 31 December, 6 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
 <audio id="au" preload="metadata"></audio>
 <div id="un" class="page" hidden><div class="in"><p id="ut" role="status"></p><button id="ub">Undo</button></div></div>
 <footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="hd"><button id="gt"><span id="dt"></span><span id="ds"></span></button><button id="ez" role="switch" aria-checked="true" aria-label="Easy listening">Easy<i></i></button></div><div class="k" id="k"></div></div></footer>
@@ -625,6 +625,8 @@ if(!st.daily||typeof st.daily!=='object')st.daily={};if(!st.night||!st.night.off
 if(!RATES.includes(st.rate))st.rate=1;if(!st.hide||typeof st.hide!=='object')st.hide={};
 // Easy listening. WPM: words a minute of each speaker, counted from the captions. All are brought to about EASY words a minute, but never slower than 0.7x.
 const EASY=140,WPM={magic:188,lead:187,feeling:136,outworld:142,invisible:156,itworks:167,nightingale:161,habitforce:142,awareness:133,paradigm:171,tagr:151,subconscious:159,awakened:132,gameoflife:153,babylon:180,dynamic:151,getrich:169,barnum:170,lawfail:160,thinketh:153,pma:137,tenrules:131,acres:183,promote:164};
+// Old recordings with hiss behind the voice: soft words look like silence there, so these books are only slowed down, with no added pauses.
+const NOGAP={nightingale:1};
 const easy=id=>!!st.easy&&!!WPM[id],slow=id=>easy(id)?Math.round(Math.max(.7,Math.min(1,EASY/WPM[id]))*100)/100:1,pace=id=>Math.round(st.rate*slow(id)*100)/100;
 const bs=id=>st.books[id]||(st.books[id]={done:{},sel:null,pos:0,at:0,h:{}});
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},keep=()=>{store();ghSoon()};
@@ -835,7 +837,7 @@ function place(t,real){
   if(!h&&!L&&F.saved){ // not in memory yet: read it, then come back here
    const i=P,n=++turn;cued=null;if(!sil)au.pause();drop();
    hold(i,true).then(()=>{if(P===i&&n===turn&&loaded===i.b){place(t);prog()}}).catch(e=>{if(P!==i||n!==turn)return;gone=e;if(e&&e.missing)lost(i.b);else if(want)recover(e)});return}
-  turn++;drop();const y=h&&easy(P.b)&&plain!==key(P)?airy(h,a,z):null;G=y?y.g:[];
+  turn++;drop();const y=h&&easy(P.b)&&!NOGAP[P.b]&&plain!==key(P)?airy(h,a,z):null;G=y?y.g:[];
   url=URL.createObjectURL(y?new Blob(y.out,{type:'audio/mpeg'}):h?new Blob([h.b.subarray(a.o-h.o,z.o-h.o)],{type:'audio/mpeg'}):L?L.blob.slice(a.o-L.o,z.o-L.o,'audio/mpeg'):F.slice(a.o,z.o,'audio/mpeg'));base=a.t;unsil();au.src=url}
  else{
   if(sil){unsil();au.src=url}
