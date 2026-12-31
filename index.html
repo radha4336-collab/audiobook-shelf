@@ -99,7 +99,7 @@ li input{grid-column:2/4;width:100%;font:inherit;font-size:16px;color:inherit;ba
 <label for="gk"><b>Step 2.</b> Paste the key here.</label><input id="gu" type="text" autocomplete="username" value="audiobook-shelf" hidden><input id="gk" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button id="gc" type="submit">Turn on automatic backup</button></form>
 <button id="gn1" type="button">Save now</button> <button id="gx" type="button">Turn off on this phone</button></details>
 <details id="bk"><summary>Back up or move my ticks and favourites</summary><p>This copies your ticks, time listened, favourites, notes and removed parts as one text. Your audio files are not in it.</p><button id="bc">Copy my backup</button><label for="bt">Already have a backup? Paste it here.</label><textarea id="bt" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="br">Add this backup</button><p id="bm" role="status"></p></details>
-<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 30 December, 9 AM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
+<details id="lg"><summary>Sound log, if Play stops working</summary><p>Version: 31 December, 5 PM. This lists when the sound stopped and started on this phone. It is never sent anywhere.</p><button id="lc">Copy the log</button><p id="lt" role="status" style="white-space:pre-line;font-size:14px"></p></details></main>
 <audio id="au" preload="metadata"></audio>
 <div id="un" class="page" hidden><div class="in"><p id="ut" role="status"></p><button id="ub">Undo</button></div></div>
 <footer id="dock" class="page"><video id="vd" playsinline preload="metadata" hidden></video><div class="in"><p id="dm" role="status" hidden></p><button id="dr" hidden>Restart</button><div id="hd"><button id="gt"><span id="dt"></span><span id="ds"></span></button><button id="ez" role="switch" aria-checked="true" aria-label="Easy listening">Easy<i></i></button></div><div class="k" id="k"></div></div></footer>
@@ -705,6 +705,12 @@ const nextIn=id=>{const o=bs(id),L=listOf(id);return L.find(s=>s.x===o.sel)||L.f
 // The parts that play after this one. A tick only says that a part was heard, so ticked parts play too.
 const after=i=>{const L=by[i.b].L;return L.slice(L.findIndex(s=>s.x===i.x)+1).filter(s=>!hid(s)&&(!st.short||s.s)&&!s.w===!i.w)};
 
+// The parts that play before this one, nearest first: the same lists as above, read backwards.
+const before=i=>{
+ if(i.q)return Q.slice(0,Math.max(0,Q.findIndex(f=>f.id===i.id))).filter(f=>has[f.b]&&!hid(f)).reverse();
+ if(i.fav){const L=favList().filter(f=>has[f.b]&&favOrder(f,i)<0);return L.filter((f,k)=>!L.slice(0,k).some(g=>g.b===f.b&&endOf(f)<=endOf(g)+1)).reverse()}
+ const L=by[i.b].L;return L.slice(0,Math.max(0,L.findIndex(s=>s.x===i.x))).filter(s=>!hid(s)&&(!st.short||s.s)&&!s.w===!i.w).reverse()};
+
 // ---- exact times in MP3 files ----
 // Browsers only guess where a time sits inside a long MP3, and can land many seconds away.
 // So the page reads the file once, notes where each moment is, and plays each section as its own small piece.
@@ -764,7 +770,7 @@ async function hold(i,must){
  try{
   if(!must&&by[i.b].v)return;const {f,x}=await prep(i.b);if(!x||bufs.has(bk(i)))return;const o=at(i.f,false,x).o,z=at(i.e||x.dur,true,x).o;if(z-o>MAXB/2){if(must&&!(big&&big.k===bk(i)))big={k:bk(i),o,z,blob:await asBlob(f,o,z,'audio/mpeg')};return}
   const b=new Uint8Array(await f.slice(o,z).arrayBuffer());if(b.length!==z-o)throw Error('file too short');bufs.set(bk(i),{b,o});
-  let n=0;for(const v of bufs.values())n+=v.b.length;const keepK=new Set([P,...ahead()].filter(Boolean).map(bk));
+  let n=0;for(const v of bufs.values())n+=v.b.length;const keepK=new Set([P,...ahead(),...before(P).slice(0,1)].filter(Boolean).map(bk));
   for(const [k,v] of [...bufs])if(n>MAXB||bufs.size>8)if(!keepK.has(k)){bufs.delete(k);n-=v.b.length}
  }catch(e){if(must)throw e}
 }
@@ -774,7 +780,7 @@ function ahead(){
  return L.slice(k+1,k+4);
 }
 let holding=null;
-async function holdAll(){const t=holding={};for(const i of [P,...ahead()]){if(holding!==t||!i||!has[i.b])return;await hold(i)}}
+async function holdAll(){const t=holding={};for(const i of [P,...ahead(),...(P?before(P).slice(0,1):[])]){if(holding!==t||!i||!has[i.b])return;await hold(i)}}
 // ---- easy listening: a little more silence where the speaker already stops ----
 // Reads the MP3 frames of a part, finds the quiet places between phrases, and says where silent frames can go in.
 // The words themselves are not changed. Returns {g:[{o: byte place, c: frames to add, n: frame number}], fd: seconds in a frame}.
@@ -841,7 +847,7 @@ function place(t,real){
 const REST=36e5,MS=navigator.mediaSession;let hushUrl=null;
 // A short diary of stops and starts, kept only on this device, to see what the phone did while it was locked.
 let diary=[];try{diary=JSON.parse(localStorage.getItem(KEY+'-log'))||[]}catch(e){}
-const jot=t=>{diary.push(new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})+(document.hidden?' (locked) ':' (open) ')+t);diary=diary.slice(-60);try{localStorage.setItem(KEY+'-log',JSON.stringify(diary))}catch(e){}if($('lg').open)$('lt').textContent=diary.slice().reverse().join('\n')};
+const jot=t=>{diary.push(new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})+(document.hidden?' (locked) ':' (open) ')+t);diary=diary.slice(-120);try{localStorage.setItem(KEY+'-log',JSON.stringify(diary))}catch(e){}if($('lg').open)$('lt').textContent=diary.slice().reverse().join('\n')};
 function silence(){
  if(hushUrl)return hushUrl;const n=8000*60,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
@@ -888,12 +894,13 @@ setInterval(()=>{
  if(++still>=3){still=0;recover(au.error||Error(live()?'sound not moving':'not ready'))}
 },2000);
 let last=null,rep={n:0,c:1},Q=[],N=null;
-function setItem(i,play,fresh){
+// t: the time to start at, when it is not the start or the saved place.
+function setItem(i,play,fresh,t=null){
  if(!i||!P||key(i)!==key(P)){rep={n:0,c:1};tries=0}
- P=i;want=!!play;cued=null;saved=0;seen=null;if(!i)return;if(play)tell('');
- if(!i.fav){const o=bs(i.b);if(o.sel!==i.x||fresh){o.sel=i.x;o.pos=0;if(play)touch(i.b)}}
+ P=i;want=!!play;cued=null;saved=0;seen=t;if(!i)return;if(play)tell('');
+ if(!i.fav){const o=bs(i.b);if(o.sel!==i.x||fresh){o.sel=i.x;o.pos=t||0;if(play)touch(i.b)}}
  if(!has[i.b])return;
- const go=()=>{const p=i.fav||fresh?0:bs(i.b).pos;place(p>i.f&&p<endOf(i)-2?p:i.f)},el=elFor(i.b);
+ const go=()=>{if(t!==null){place(t);return}const p=i.fav||fresh?0:bs(i.b).pos;place(p>i.f&&p<endOf(i)-2?p:i.f)},el=elFor(i.b);
  if(loaded===i.b&&au===el)go();
  else if(pack[i.b]){use(i.b,el);go()}
  else{au.pause();load(i.b).then(ok=>{if(P!==i)return;if(ok)go();else if(has[i.b]&&want){recover();return}else want=false;draw()})}
@@ -945,11 +952,25 @@ for(const el of [AU,VD]){
 const mark=()=>{if(!live())return;if(!P.fav)bs(P.b).pos=seen!==null?Math.max(seen,P.f):now();if(!by[P.b].mine)touch(P.b)};
 // Play after a pause builds the sound again from memory, because phones often drop the old one while it waits.
 const toggle=()=>{if(!P)return;want=!want;if(want){tries=0;tell('');if(live()&&au===elFor(P.b)){if(I||sil)place(seen!==null?seen:now());else{still=0;go()}}else setItem(P,true)}else{mark();rest()}dock();night()};
-const jump=t=>{if(!live())return;place(t);if(!P.fav){saved=bs(P.b).pos=Math.max(P.f,t);touch(P.b)}prog()};
+// Where the player is now, also while a part is still being read or the sound is only starting. Null when nothing is ready.
+const where=()=>!P||loaded!==P.b?null:live()&&(sil||au.readyState>0||seen===null)?now():seen;
+const jump=t=>{if(where()===null)return;place(t);if(!P.fav){saved=bs(P.b).pos=Math.max(P.f,t);touch(P.b)}prog()};
+// Back d seconds, as the ear heard it: near the start of a part it goes on into the end of the part before, and over a very short one to the one before that.
+// While a part repeats, it stays in that part.
+function back(d){
+ const t=where();if(t===null)return;let r=d-(t-P.f),i=P,p=null,x=0;
+ if(r>0&&!rep.n)for(const q of before(P)){
+  const e=endOf(q),z=q.b===i.b&&i.fav&&!i.q&&e>=endOf(i)&&i.f>=q.f?i.f:e;p=i=q;x=z-r;if(x>=q.f)break;r=q.f-x;x=q.f}
+ if(p){setItem(p,want,true,x);draw()}else jump(t-d);
+}
 // Earphone button and lock screen. iPhone sends 2 quick presses as "next track" and 3 as "previous track", so here they mean back 15 and forward 15 seconds.
 // While paused with silence, iPhone thinks sound is playing, so one press of the button comes as "pause" and here means play.
 // It drops buttons that were set before the sound became the one playing, so they are set again each time sound starts.
-const step=d=>()=>{if(P&&live())jump(Math.min(now()+d,Math.max(P.f,endOf(P)-1)))};
+const step=(d,n)=>()=>{
+ const t=where(),k=P&&P.f,w=()=>hms(Math.max(0,where()-P.f))+' of '+hms(endOf(P)-P.f),a=t===null?'':w();
+ if(t!==null){if(d<0)back(-d);else jump(Math.min(t+d,Math.max(P.f,endOf(P)-1)))}
+ jot((d<0?'Back':'Forward')+' button ('+n+'): '+(t===null?'nothing ready to move':'from '+a+' to '+(P.f===k?'':'another part, ')+(where()===null?'loading':w())+(want?'':', paused')));
+};
 // An alarm or a phone call takes the sound away. If nothing plays afterwards, the phone puts the page to sleep and the Play button reaches nobody.
 // So as soon as the alarm or the call is over, the sound goes on from the same place. If it was already paused, only the silence goes on.
 // The phone can refuse for some seconds after a call. The player keeps its sound meanwhile, because without it the lock screen loses its buttons.
@@ -969,7 +990,7 @@ if(AS&&AS.addEventListener)AS.addEventListener('statechange',()=>{ // a stop fro
 // iPhone does not say what the change was, and about 12 seconds into a call it puts the page to sleep until the app is opened. So when the app is opened within CUT, go on then.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cut&&cut.hit)setTimeout(()=>{if(!document.hidden&&cut&&cut.hit&&!sil)ended(0)},1000)});
 const goOn=()=>{const q=sil;if(q&&!au.paused&&Date.now()-q.at>500)setTimeout(()=>{if(sil===q&&!want&&!au.paused)toggle()},300)};
-const keys=()=>{if('mediaSession' in navigator)for(const [n,f] of [['play',()=>{jot('Play button');if(!want)toggle()}],['pause',()=>{jot('Pause button');if(want)toggle();else goOn()}],['nexttrack',step(-15)],['previoustrack',step(15)],['seekbackward',step(-15)],['seekforward',step(15)]])try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};
+const keys=()=>{if('mediaSession' in navigator)for(const [n,f] of [['play',()=>{jot('Play button');if(!want)toggle()}],['pause',()=>{jot('Pause button');if(want)toggle();else goOn()}],['nexttrack',step(-15,'nexttrack')],['previoustrack',step(15,'previoustrack')],['seekbackward',step(-15,'seekbackward')],['seekforward',step(15,'seekforward')]])try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};
 $('lg').addEventListener('toggle',()=>{$('lt').textContent=diary.slice().reverse().join('\n')||'Nothing yet.'});
 keys();for(const el of [AU,VD])el.addEventListener('playing',keys);
 
@@ -1261,8 +1282,8 @@ document.addEventListener('click',e=>{
  else if(q('#yl')){const w=want;want=false;cut=null;if(w)mark();au.pause();if(sil)sil.at=0;jot('opened YouTube');dock()} // a full stop, without the silence, so it does not take the sound from YouTube
  else if(id==='pp')toggle();
  else if(id==='next'){finish();$('next')?.focus({preventScroll:true})}
- else if(id==='back')jump(now()-15);
- else if(id==='fwd')jump(now()+15);
+ else if(id==='back')back(15);
+ else if(id==='fwd'){const t=where();if(t!==null)jump(t+15)}
  else if(id==='mom'){const x=Math.round(Math.max(P.f,(live()?now():P.f)-10));const k='m'+P.b+x;if(!st.favs[k]||st.favs[k].del)star(k,P.b,x,true);$('mom').textContent='Saved ★';setTimeout(()=>{if($('mom'))$('mom').textContent='Save moment'},1600);if(st.view===FAV)draw()}
  else if(id==='all'||id==='short'){st.short=id==='short';keep();if(!want)settle();draw()}
  else if(id==='reset'){st.books[st.view]={done:{},sel:null,pos:0,at:0,h:{}};touch(st.view);if(P?.b===st.view||!want){want=false;au.pause();settle()}draw()}
